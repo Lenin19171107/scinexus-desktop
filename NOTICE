@@ -10,9 +10,9 @@ Synthetic Sciences or Magpie (喜鹊).
 
 Upstream source: https://github.com/synthetic-sciences/openscience/tree/v2.0.156
 Independent public repositories (2026-12-26 formal release):
-  - Desktop (v0.4.0): https://github.com/Lenin19171107/scinexus-desktop
-  - Windows installer (unsigned): https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.0/SciNexus-0.4.0-Windows-x64.exe
-  - Companion Magpie Agent plugin (v0.2.0): https://github.com/Lenin19171107/magpie-agent-scinexus
+  - Desktop (v0.4.1): https://github.com/Lenin19171107/scinexus-desktop
+  - Windows installer (unsigned): https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe
+  - Companion Magpie Agent plugin (v0.2.1): https://github.com/Lenin19171107/magpie-agent-scinexus
   - Magpie plugin entry: https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus
 
 The matching OpenScience 2.0.156 Windows x64 CLI/sidecar runtime is obtained
@@ -29,9 +29,9 @@ provenance, compatibility identifier, and intellectual property notices.
 [中文说明]
 
 **SciNexus · 科研枢纽**（原 `OpenScience 科研增强版` / `OpenScience Enhanced`，当前正式版
-**`v0.4.0`**，2026-12-26，未进行 Authenticode 代码签名；Windows 11 x64 安装包
-`SciNexus-0.4.0-Windows-x64.exe`；配套喜鹊 Agent 插件 **`v0.2.0`**，
-`magpie-agent-scinexus-0.2.0.zip`）是基于
+**`v0.4.1`**，2026-12-26，未进行 Authenticode 代码签名；Windows 11 x64 安装包
+`SciNexus-0.4.1-Windows-x64.exe`；配套喜鹊 Agent 插件 **`v0.2.1`**，
+`magpie-agent-scinexus-0.2.1.zip`）是基于
 Synthetic Sciences 上游 **OpenScience 2.0.156**
 （https://github.com/synthetic-sciences/openscience/tree/v2.0.156）按 Apache-2.0 许可
 独立维护的 Windows 11 x64 社区衍生版，非上游官方产品，与 Synthetic Sciences 或喜鹊
@@ -65,8 +65,8 @@ Synthetic Sciences 上游 **OpenScience 2.0.156**
 2. `artwork/`（本版原创品牌资产）
    - 本公开仓库仅包含 SciNexus 原创图形：`scinexus.svg`、`scinexus-24.svg`、
      `scinexus-small.svg`、`scinexus-cover.svg`、`build-icons.cjs`、`preview.png`、
-     `README.md` 及 `exports/scinexus-*.png`（深色银边圆角方块内含白银网络“N”形连线、
-     蓝色枢纽与连接节点，寓意“连接模型、工具与研究”，不复用上游原子标志或喜鹊官方标志）。
+     `README.md` 及 `exports/scinexus-*.png`（深空蓝背景中的导航星与三条星际航道，
+     寓意“连接模型、工具与研究”，不复用上游原子标志或喜鹊官方标志）。
    - 旧版 `0.1.0`–`0.3.0` 本地预览曾使用的原子衍生过渡稿（`openscience-mark*.svg` 与
      `archive/0.1.1-verdigris/`）未纳入本公开仓库。
 
@@ -155,9 +155,9 @@ Synthetic Sciences 上游 **OpenScience 2.0.156**
 [English Description]
 
 **SciNexus** (Chinese: **科研枢纽**, formerly **OpenScience Enhanced**; formal release
-**`v0.4.0`**, 2026-12-26, unsigned Windows 11 x64 installer
-`SciNexus-0.4.0-Windows-x64.exe`; companion Magpie Agent plugin **`v0.2.0`**,
-`magpie-agent-scinexus-0.2.0.zip`) is an independently maintained Windows 11 x64 community edition derived from
+**`v0.4.1`**, 2026-12-26, unsigned Windows 11 x64 installer
+`SciNexus-0.4.1-Windows-x64.exe`; companion Magpie Agent plugin **`v0.2.1`**,
+`magpie-agent-scinexus-0.2.1.zip`) is an independently maintained Windows 11 x64 community edition derived from
 Synthetic Sciences' **OpenScience 2.0.156**
 (https://github.com/synthetic-sciences/openscience/tree/v2.0.156) under Apache-2.0. It is not
 an official upstream release and has no affiliation with or endorsement from Synthetic Sciences
@@ -189,8 +189,8 @@ are explicitly registered below.
      (`7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`) at build time.
    - `artwork/`: Contains only original SciNexus artwork (`scinexus.svg`, `scinexus-24.svg`,
      `scinexus-small.svg`, `scinexus-cover.svg`, `build-icons.cjs`, `preview.png`, `README.md`,
-     and `exports/scinexus-*.png`; silver-bordered dark square with a white/silver network N,
-     blue hub, and connected nodes). Legacy `0.1.0`-`0.3.0` transitional atom icons
+     and `exports/scinexus-*.png`; a guiding star and three interstellar routes
+     on a deep blue sky). Legacy `0.1.0`-`0.3.0` transitional atom icons
      (`openscience-mark*.svg` and `archive/0.1.1-verdigris/`) are excluded from this public repo.
    - `desktop/` (derived from upstream `frontend/desktop/`):
      - Modified upstream files: `desktop/package.json`, `desktop/electron-builder.mjs`,

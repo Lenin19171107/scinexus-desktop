@@ -1,10 +1,16 @@
 # 更新日志（SciNexus · 科研枢纽）
 
-本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前版本为 **`0.4.0`**（2026-12-26，未进行代码签名）；`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的完整历史记录保留在下方。
+本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前版本为 **`0.4.1`**（2026-12-26，未进行代码签名）；`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的完整历史记录保留在下方。
 
 本项目衍生自 Synthetic Sciences 的 OpenScience `v2.0.156`（`Apache-2.0`，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)），完整保留上游版权、第三方署名与知识产权声明（见 [TRADEMARKS.md](TRADEMARKS.md)）。自 `0.1.2` 起默认以自带密钥（BYOK）模式运行，默认隐藏上游账号登录与 Ace 托管入口，需要时可在高级选项中显式开启。
 
 ---
+
+## [0.4.1] - 2026-12-26
+
+- **换装「星航·暮蓝（Starways Twilight）」原创图标（仅本次图标改动）**：主程序与配套喜鹊插件统一采用深空靛蓝底色、中央月白四芒导航星与三条汇向中央的星际航道（连接模型、研究与工具三颗星点，呼应仓库封面构图）；同步更新 `artwork/` 原稿（`scinexus.svg`、`scinexus-24.svg`、`scinexus-small.svg`）、`artwork/exports/scinexus-*.png`、`artwork/preview.png`、`desktop/build/icon.{png,ico}`、`desktop/src/runtime/openscience.ico` 与 `desktop/src/splash/brand.svg`（此前 `v0.4.0` 使用的 N 形标志保留于 Git 标签 `v0.4.0`）。
+- **同步桌面端 `v0.4.1` 与喜鹊插件 `v0.2.1` 发布包与链接**：Windows 11 x64 安装包更新为 [`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)（[最新发布页](https://github.com/Lenin19171107/scinexus-desktop/releases/latest)，未进行代码签名），配套喜鹊插件仓库 [`Lenin19171107/magpie-agent-scinexus`](https://github.com/Lenin19171107/magpie-agent-scinexus) 同步发布 `v0.2.1`（[`magpie-agent-scinexus-0.2.1.zip`](https://github.com/Lenin19171107/magpie-agent-scinexus/releases/download/v0.2.1/magpie-agent-scinexus-0.2.1.zip)，入口 [`https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus`](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)）；主程序兼容标识、安全边界与功能逻辑保持不变，不宣称已完成全部实机桌面升级或真实付费模型实测。
+- **更新对外首页与日志**：在 [README.md](README.md) 与 [README.en.md](README.en.md) 同步 `v0.4.1` / `v0.2.1` 版本、下载链接及「星航·暮蓝（Starways Twilight）」图标说明。
 
 ## [0.4.0] - 2026-12-26
 
@@ -123,11 +129,17 @@
 
 # Changelog (SciNexus · 科研枢纽)
 
-This file tracks changes in **SciNexus · 科研枢纽** (formerly **OpenScience Enhanced** / **OpenScience 科研增强版**) for **Windows 11 x64**. Current version is **`0.4.0`** (2026-12-26, unsigned); historical records for `0.4.0-rc.1` and `0.1.0`–`0.3.0` are preserved below.
+This file tracks changes in **SciNexus · 科研枢纽** (formerly **OpenScience Enhanced** / **OpenScience 科研增强版**) for **Windows 11 x64**. Current version is **`0.4.1`** (2026-12-26, unsigned); historical records for `0.4.0`, `0.4.0-rc.1`, and `0.1.0`–`0.3.0` are preserved below.
 
 Derived from Synthetic Sciences' OpenScience `v2.0.156` under `Apache-2.0` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), this edition preserves upstream copyright notices, third-party attributions, and trademark/IP notices (see [TRADEMARKS.md](TRADEMARKS.md)). Since `0.1.2`, it runs in BYOK mode by default with upstream sign-in and Ace hosted entries hidden unless explicitly enabled in advanced settings.
 
 ---
+
+## [0.4.1] - 2026-12-26
+
+- **Starways Twilight (星航·暮蓝) icon refresh (icon-only release)**: Adopted a deep-space indigo backdrop, a moon-white four-point guiding star, and three converging interstellar routes connecting models, research, and tools across the desktop app and companion Magpie plugin; updated `artwork/` sources (`scinexus.svg`, `scinexus-24.svg`, `scinexus-small.svg`), `artwork/exports/scinexus-*.png`, `artwork/preview.png`, `desktop/build/icon.{png,ico}`, `desktop/src/runtime/openscience.ico`, and `desktop/src/splash/brand.svg` (the earlier `v0.4.0` N-mark remains preserved under Git tag `v0.4.0`).
+- **Aligned desktop `v0.4.1` and Magpie plugin `v0.2.1` release links**: Updated the Windows 11 x64 installer link to [`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe) ([Latest Release](https://github.com/Lenin19171107/scinexus-desktop/releases/latest), unsigned) and companion Magpie plugin [`Lenin19171107/magpie-agent-scinexus`](https://github.com/Lenin19171107/magpie-agent-scinexus) to `v0.2.1` ([`magpie-agent-scinexus-0.2.1.zip`](https://github.com/Lenin19171107/magpie-agent-scinexus/releases/download/v0.2.1/magpie-agent-scinexus-0.2.1.zip); discovery URL unchanged at [`https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus`](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)). Core app behavior, compatibility identifiers, and unverified live-desktop/paid-model boundaries remain unchanged.
+- **Updated bilingual homepages**: Synced [README.md](README.md) and [README.en.md](README.en.md) with `v0.4.1` / `v0.2.1` versions, download links, and Starways Twilight icon notes.
 
 ## [0.4.0] - 2026-12-26
 

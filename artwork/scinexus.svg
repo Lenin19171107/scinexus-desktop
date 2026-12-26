@@ -1,123 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024" role="img" aria-label="SciNexus">
-  <title>SciNexus</title>
-  <desc>Dark silver-bordered square with a white and silver network N, blue hub, and connected nodes.</desc>
+  <title>SciNexus · 星航</title>
+  <desc>Three starlit routes connect models, tools and research to a single guiding star.</desc>
   <defs>
-    <linearGradient id="scBg" x1="42" y1="10" x2="220" y2="250" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#303744"/>
-      <stop offset=".5" stop-color="#171b23"/>
-      <stop offset="1" stop-color="#07090d"/>
+    <clipPath id="sky"><rect x="2" y="2" width="252" height="252" rx="38"/></clipPath>
+    <linearGradient id="night" x1="30" y1="0" x2="224" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132a48"/>
+      <stop offset=".4" stop-color="#0b1b32"/>
+      <stop offset="1" stop-color="#060f20"/>
     </linearGradient>
-    <radialGradient id="scTopSheen" cx="0" cy="0" r="1" gradientTransform="translate(108 24) rotate(90) scale(130 82)" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#c1ccd9" stop-opacity=".27"/>
-      <stop offset=".55" stop-color="#8b97a7" stop-opacity=".06"/>
-      <stop offset="1" stop-color="#8b97a7" stop-opacity="0"/>
+    <radialGradient id="dust">
+      <stop stop-color="#3b70ac" stop-opacity=".38"/>
+      <stop offset=".34" stop-color="#24508b" stop-opacity=".29"/>
+      <stop offset=".71" stop-color="#163966" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#152a4a" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="scHubGlow" cx="0" cy="0" r="1" gradientTransform="translate(128 128) scale(72)" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1f86ff" stop-opacity=".34"/>
-      <stop offset=".52" stop-color="#1f7af2" stop-opacity=".11"/>
-      <stop offset="1" stop-color="#1f7af2" stop-opacity="0"/>
+    <radialGradient id="halo">
+      <stop stop-color="#92bce3" stop-opacity=".65"/>
+      <stop offset=".22" stop-color="#689fd5" stop-opacity=".43"/>
+      <stop offset=".48" stop-color="#497dbb" stop-opacity=".23"/>
+      <stop offset=".76" stop-color="#35598e" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#1e4172" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="scSilverRail" x1="70" y1="68" x2="186" y2="188" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".34" stop-color="#d7e0ea"/>
-      <stop offset=".7" stop-color="#8f9baa"/>
-      <stop offset="1" stop-color="#eef3f8"/>
-    </linearGradient>
-    <linearGradient id="scSilverNode" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".36" stop-color="#d8e0ea"/>
-      <stop offset=".72" stop-color="#8f9aa9"/>
-      <stop offset="1" stop-color="#edf2f7"/>
-    </linearGradient>
-    <linearGradient id="scBlueNode" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9be8ff"/>
-      <stop offset=".45" stop-color="#2f9cff"/>
-      <stop offset="1" stop-color="#0752e2"/>
-    </linearGradient>
-    <radialGradient id="scBlueHub" cx=".34" cy=".28" r=".8">
-      <stop offset="0" stop-color="#b5ecff"/>
-      <stop offset=".42" stop-color="#329fff"/>
-      <stop offset=".78" stop-color="#126be9"/>
-      <stop offset="1" stop-color="#0649cc"/>
+    <radialGradient id="horizon">
+      <stop stop-color="#5b6ea6" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#294780" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="scSilverEdge" x1="38" y1="6" x2="218" y2="250" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".2" stop-color="#cdd7e2"/>
-      <stop offset=".42" stop-color="#778392"/>
-      <stop offset=".62" stop-color="#e7eef5"/>
-      <stop offset=".82" stop-color="#8793a2"/>
-      <stop offset="1" stop-color="#f0f4f8"/>
+    <linearGradient id="starlight" x1="0" y1="0" x2=".58" y2="1">
+      <stop stop-color="#86b0d5"/>
+      <stop offset=".42" stop-color="#c6def4"/>
+      <stop offset=".65" stop-color="#aecfeb"/>
+      <stop offset="1" stop-color="#709ed0"/>
     </linearGradient>
-    <linearGradient id="scTopShine" x1="38" y1="0" x2="218" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset=".45" stop-color="#ffffff" stop-opacity=".92"/>
-      <stop offset=".72" stop-color="#ffffff" stop-opacity=".45"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="blue" x1="120" y1="126" x2="127" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#538dc1"/><stop offset=".43" stop-color="#85b9dd"/><stop offset="1" stop-color="#5098c8"/>
     </linearGradient>
-    <clipPath id="scBody">
-      <rect x="5" y="5" width="246" height="246" rx="11"/>
-    </clipPath>
+    <linearGradient id="ice" x1="120" y1="126" x2="127" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5d8cc7"/><stop offset=".5" stop-color="#73abe0"/><stop offset="1" stop-color="#a6c8ed"/>
+    </linearGradient>
+    <linearGradient id="lilac" x1="120" y1="126" x2="127" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6686bd"/><stop offset=".48" stop-color="#839ed5"/><stop offset="1" stop-color="#92a8d9"/>
+    </linearGradient>
+    <linearGradient id="wake" x1="94" y1="104" x2="185" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#395e8a" stop-opacity=".05"/><stop offset=".5" stop-color="#79a6d6" stop-opacity=".52"/><stop offset="1" stop-color="#567fae" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#6992bd" stop-opacity=".38"/><stop offset=".53" stop-color="#4774a6" stop-opacity=".19"/><stop offset="1" stop-color="#526794" stop-opacity=".25"/>
+    </linearGradient>
+    <path id="lane" d="M122 122C86 96 88 47 128 40C96 54 96 88 122 122Z"/>
+    <path id="spark" d="M0-4Q.35-.4 3.5 0Q.35.4 0 4Q-.35.4-3.5 0Q-.35-.4 0-4Z"/>
+    <g id="orbit">
+      <path d="M91 103C67 47 127 8 191 56M114 118C89 75 114 30 157 42M97 104C76 54 114 18 174 45" fill="none" stroke="url(#wake)" stroke-width=".85"/>
+      <path d="M123 41Q165 27 201 67Q178 45 150 43Q135 42 123 41" fill="url(#wake)" opacity=".9"/>
+      <path d="M69 57L83 28L128 40L158 27L187 54" fill="none" stroke="#689ed4" stroke-width=".8" opacity=".22"/>
+      <g fill="#7394bc">
+        <circle cx="69" cy="57" r="1.7"/><circle cx="83" cy="28" r="1.25"/><circle cx="158" cy="27" r="1.6"/>
+      </g>
+    </g>
   </defs>
-
-  <g clip-path="url(#scBody)">
-    <rect x="5" y="5" width="246" height="246" fill="url(#scBg)"/>
-    <rect x="5" y="5" width="246" height="246" fill="url(#scTopSheen)"/>
-    <rect x="5" y="5" width="246" height="246" fill="url(#scHubGlow)"/>
-
-    <path d="M128 128L186 68M128 128L70 188" fill="none" stroke="#1d7eff" stroke-opacity=".24" stroke-width="19" stroke-linecap="round"/>
-    <path d="M128 128L186 68M128 128L70 188" fill="none" stroke="#2f98ff" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M128 128L186 68M128 128L70 188" fill="none" stroke="#b9ebff" stroke-opacity=".88" stroke-width="1.7" stroke-linecap="round" transform="translate(-.6 -1.1)"/>
-
-    <path d="M70 68V188M186 68V188M70 68L186 188" fill="none" stroke="#020408" stroke-opacity=".72" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M70 68V188M186 68V188M70 68L186 188" fill="none" stroke="url(#scSilverRail)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M70 68V188M186 68V188M70 68L186 188" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.1 -2.3)"/>
-
-    <g>
-      <circle cx="70" cy="128" r="7.4" fill="#07101a"/>
-      <circle cx="70" cy="128" r="4.6" fill="url(#scBlueNode)"/>
-      <circle cx="186" cy="128" r="7.4" fill="#07101a"/>
-      <circle cx="186" cy="128" r="4.6" fill="url(#scBlueNode)"/>
+  <g clip-path="url(#sky)">
+    <path fill="url(#night)" d="M0 0H256V256H0Z"/>
+    <ellipse cx="129" cy="132" rx="169" ry="147" fill="url(#dust)"/>
+    <ellipse cx="56" cy="184" rx="115" ry="61" transform="rotate(-38 56 184)" fill="url(#horizon)" opacity=".66"/>
+    <ellipse cx="167" cy="89" rx="155" ry="47" transform="rotate(-36 167 89)" fill="url(#dust)" opacity=".46"/>
+    <g fill="#90b6dd" opacity=".72">
+      <g opacity=".6">
+        <circle cx="37" cy="44" r=".85"/><circle cx="57" cy="73" r="1"/><circle cx="24" cy="101" r=".7"/>
+        <circle cx="60" cy="23" r=".57"/><circle cx="167" cy="57" r=".87"/><circle cx="194" cy="26" r=".54"/>
+        <circle cx="208" cy="44" r=".96"/><circle cx="225" cy="79" r="1.25"/><circle cx="241" cy="115" r=".7"/>
+        <circle cx="190" cy="124" r=".81"/><circle cx="204" cy="142" r=".68"/><circle cx="231" cy="211" r=".66"/>
+        <circle cx="209" cy="220" r=".88"/><circle cx="155" cy="223" r="1"/><circle cx="119" cy="238" r=".72"/>
+        <circle cx="102" cy="193" r=".57"/><circle cx="71" cy="225" r=".83"/><circle cx="37" cy="201" r="1.08"/>
+        <circle cx="21" cy="184" r=".6"/><circle cx="38" cy="152" r=".61"/><circle cx="71" cy="119" r="1"/>
+      </g>
+      <use href="#spark" transform="translate(48 56) scale(.84)"/>
+      <use href="#spark" transform="translate(209 72) scale(.7)"/>
+      <use href="#spark" transform="translate(178 221) scale(.64)"/>
+      <use href="#spark" transform="translate(19 125) scale(.49)"/>
+      <use href="#spark" transform="translate(78 151) scale(.57)"/>
     </g>
-
-    <g>
-      <circle cx="70" cy="68" r="22" fill="#020509" opacity=".72"/>
-      <circle cx="70" cy="68" r="19" fill="#070b11"/>
-      <circle cx="70" cy="68" r="16.2" fill="url(#scSilverNode)"/>
-      <circle cx="70" cy="68" r="6.2" fill="#ffffff" opacity=".92"/>
+    <g fill="none" stroke="#548cc3" opacity=".76">
+      <circle cx="128" cy="128" r="88" opacity=".22" stroke-width=".85"/>
+      <circle cx="128" cy="128" r="97" opacity=".24" stroke-width="1" stroke-dasharray="1 6"/>
+      <path d="M28 132A100 100 0 0 1 54 61M193 50A101 101 0 0 1 229 125M168 221A101 101 0 0 1 66 208" opacity=".4" stroke-width=".95"/>
     </g>
-    <g>
-      <circle cx="186" cy="188" r="22" fill="#020509" opacity=".72"/>
-      <circle cx="186" cy="188" r="19" fill="#070b11"/>
-      <circle cx="186" cy="188" r="16.2" fill="url(#scSilverNode)"/>
-      <circle cx="186" cy="188" r="6.2" fill="#ffffff" opacity=".92"/>
+    <g fill="none" stroke="#6897c6" opacity=".69">
+      <ellipse cx="128" cy="128" rx="132" ry="53" transform="rotate(-32 128 128)" stroke-width=".58" opacity=".32"/>
+      <path d="M15 183Q44 103 173 42M121 217Q170 207 213 157" stroke-width=".67" stroke-dasharray="1 3.6" opacity=".43"/>
     </g>
-    <g>
-      <circle cx="70" cy="188" r="23" fill="#020509" opacity=".72"/>
-      <circle cx="70" cy="188" r="19.6" fill="#07101a"/>
-      <circle cx="70" cy="188" r="16.5" fill="url(#scBlueNode)"/>
-      <circle cx="65.7" cy="183.7" r="4.1" fill="#e3f7ff" opacity=".92"/>
+    <use href="#orbit"/>
+    <use href="#orbit" transform="rotate(120 128 128)"/>
+    <use href="#orbit" transform="rotate(240 128 128)"/>
+    <use href="#lane" fill="url(#blue)"/>
+    <use href="#lane" fill="url(#ice)" transform="rotate(120 128 128)"/>
+    <use href="#lane" fill="url(#lilac)" transform="rotate(240 128 128)"/>
+    <g fill="url(#halo)">
+      <circle cx="128" cy="40" r="21"/>
+      <circle cx="204.21" cy="172" r="21"/>
     </g>
-    <g>
-      <circle cx="186" cy="68" r="23" fill="#020509" opacity=".72"/>
-      <circle cx="186" cy="68" r="19.6" fill="#07101a"/>
-      <circle cx="186" cy="68" r="16.5" fill="url(#scBlueNode)"/>
-      <circle cx="181.7" cy="63.7" r="4.1" fill="#e3f7ff" opacity=".92"/>
+    <circle cx="51.79" cy="172" r="22" fill="url(#horizon)"/>
+    <circle cx="128" cy="40" r="7.4" fill="#7bbce5"/>
+    <circle cx="204.21" cy="172" r="7.6" fill="#a6cff1"/>
+    <circle cx="51.79" cy="172" r="7.4" fill="#98afe1"/>
+    <g fill="#c1ddf6" opacity=".64">
+      <use href="#spark" transform="translate(128 40) scale(3.8)" opacity=".74"/>
+      <use href="#spark" transform="translate(51.79 172) scale(3.3)" opacity=".82"/>
+      <use href="#spark" transform="translate(204.21 172) scale(3.5)" opacity=".82"/>
+      <circle cx="128" cy="40" r="4"/><circle cx="51.79" cy="172" r="4"/><circle cx="204.21" cy="172" r="5"/>
     </g>
-
-    <g>
-      <circle cx="128" cy="128" r="41" fill="url(#scHubGlow)"/>
-      <circle cx="128" cy="128" r="32.5" fill="#02050a" opacity=".78"/>
-      <circle cx="128" cy="128" r="29" fill="#070d16"/>
-      <circle cx="128" cy="128" r="26.2" fill="url(#scSilverNode)"/>
-      <circle cx="128" cy="128" r="21" fill="#09121e"/>
-      <circle cx="128" cy="128" r="18" fill="url(#scBlueHub)"/>
-      <circle cx="128" cy="128" r="6.4" fill="#dcf5ff"/>
-      <circle cx="118.8" cy="116.8" r="3.2" fill="#ffffff" opacity=".7"/>
-    </g>
+    <circle cx="128" cy="128" r="42" fill="url(#halo)"/>
+    <path fill="url(#starlight)" d="M128 79C132 117 137 122 173 128C137 133 132 140 128 177C124 140 119 133 83 128C119 122 124 117 128 79Z"/>
   </g>
-
-  <rect x="5" y="5" width="246" height="246" rx="11" fill="none" stroke="#010307" stroke-opacity=".8" stroke-width="8"/>
-  <rect x="5" y="5" width="246" height="246" rx="11" fill="none" stroke="url(#scSilverEdge)" stroke-width="5"/>
-  <rect x="10.5" y="10.5" width="235" height="235" rx="6.5" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.4"/>
-  <path d="M38 6.6H216" fill="none" stroke="url(#scTopShine)" stroke-width="2" stroke-linecap="round"/>
+  <rect x="2.75" y="2.75" width="250.5" height="250.5" rx="37.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
 </svg>

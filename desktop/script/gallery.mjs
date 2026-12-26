@@ -1665,7 +1665,7 @@ async function buildDemoState(language, pageName) {
       tools: false,
     },
   ];
-  let appVersion = '0.4.0';
+  let appVersion = '0.4.1';
   let runtimeVersion = '2.0.156';
   try {
     const updatesModule = await import(

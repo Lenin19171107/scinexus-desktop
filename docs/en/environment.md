@@ -1,6 +1,6 @@
 # Windows Setup Primer
 
-> Audience: everyday researchers using **SciNexus · 科研枢纽** (Research Agent Workspace, formerly `OpenScience Enhanced`; **`v0.4.0`** release of `2026-12-26`, unsigned, [download installer](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.0/SciNexus-0.4.0-Windows-x64.exe)) on Windows 11 x64. An independently maintained Windows community edition based on OpenScience 2.0.156 by Synthetic Sciences. Not an official upstream release.  
+> Audience: everyday researchers using **SciNexus · 科研枢纽** (Research Agent Workspace, formerly `OpenScience Enhanced`; **`v0.4.1`** release of `2026-12-26`, unsigned, [download installer](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)) on Windows 11 x64. An independently maintained Windows community edition based on OpenScience 2.0.156 by Synthetic Sciences. Not an official upstream release.<br>
 > This is a preparation and verification guide, not an automatic installer. Every external link is an official source and was checked on 2026-12-20.
 
 Related: [Getting started](guide.md) · [Data and privacy](privacy.md) · [Trademarks & Notices](../../TRADEMARKS.md) · [简体中文](../zh-CN/environment.md)

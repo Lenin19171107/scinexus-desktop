@@ -15,14 +15,23 @@ const outputs = {
 }
 const fullSizes = [16, 20, 24, 32, 40, 48, 64, 128, 256, 512, 1024]
 const icoSizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
-const smallCutoff = 28
+// 16 uses the tiny pixel art; 20–40 reuse the 24px source; 48+ uses the full master.
 const tinyCutoff = 18
+const compactCutoff = 40
 
 app.commandLine.appendSwitch("force-device-scale-factor", "1")
 app.disableHardwareAcceleration()
 app.on("window-all-closed", () => {})
 
 const readSvg = (name) => fs.readFile(name, "utf8")
+
+// Resize only the root tag so viewBox alignment and stroke geometry stay intact.
+function resizeSvg(svg, size) {
+  const match = svg.match(/^((?:\uFEFF)?\s*)<svg\b([^>]*)>/)
+  if (!match) throw new Error("SVG root element is missing")
+  const attrs = match[2].replace(/\s(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/g, "")
+  return `${match[1]}<svg${attrs} width="${size}" height="${size}">${svg.slice(match[0].length)}`
+}
 
 async function openRenderer() {
   const win = new BrowserWindow({
@@ -43,10 +52,7 @@ async function openRenderer() {
 }
 
 async function renderSvg(win, svg, size) {
-  const sizedSvg = svg
-    .replace(/\swidth="[^"]*"/, "")
-    .replace(/\sheight="[^"]*"/, "")
-    .replace("<svg ", `<svg width="${size}" height="${size}" `)
+  const sizedSvg = resizeSvg(svg, size)
   const source = Buffer.from(sizedSvg, "utf8").toString("base64")
   const result = await win.webContents.executeJavaScript(`(async () => {
     const size = ${size};
@@ -140,32 +146,62 @@ function encodeIco(renderedIcons) {
   return Buffer.concat([directory, ...entryBuffers, ...entries.map((entry) => entry.payload)])
 }
 
-async function writePreview(win, icons) {
+async function writePreview(icons) {
   const dataUrls = new Map(
     icons.map((icon) => [icon.size, `data:image/png;base64,${icon.png.toString("base64")}`]),
   )
-  const columns = [
-    [256],
-    [128, 32],
-    [64, 40, 16],
-    [48, 24, 20],
+  const image = (px, shown = px, pixel = false) =>
+    `<img src="${dataUrls.get(px)}" width="${shown}" height="${shown}" alt=""${pixel ? ' class="pixel"' : ""} style="width:${shown}px;height:${shown}px">`
+  const actualSizes = [
+    [16, "16 像素稿"],
+    [20, "24 像素稿"],
+    [24, "24 像素稿"],
+    [32, "24 中尺寸稿"],
+    [40, "24 中尺寸稿"],
+    [48, "主稿"],
+    [64, "主稿"],
   ]
-  const cell = (px) => {
-    const zoom = px <= 24 ? 4 : px <= 48 ? 2 : 1
-    const shown = px * zoom
-    return `<div class="cell"><div class="stage dark"><img src="${dataUrls.get(px)}" width="${shown}" height="${shown}" class="${zoom > 1 ? "pixel" : ""}" style="width:${shown}px;height:${shown}px"></div><div class="stage light"><img src="${dataUrls.get(px)}" width="${px}" height="${px}" style="width:${px}px;height:${px}px"></div><span>${px}px${zoom > 1 ? ` · ${zoom}× 像素放大` : ""}</span></div>`
-  }
-  const cols = columns.map((sizes) => `<div class="col">${sizes.map(cell).join("")}</div>`).join("")
+  const actualRows = actualSizes
+    .map(
+      ([px, source]) =>
+        `<div class="size-row"><div class="size-meta"><strong>${px} px</strong><span>${source}</span></div><div class="stage dark spot">${image(px)}</div><div class="stage light spot">${image(px)}</div></div>`,
+    )
+    .join("")
+  const zoomSizes = [
+    [16, 8],
+    [24, 6],
+    [32, 4],
+    [48, 3],
+  ]
+  const zoomCards = zoomSizes
+    .map(
+      ([px, scale]) =>
+        `<div class="zoom-card"><div class="zoom-meta"><strong>${px} px</strong><span>${scale}×</span></div><div class="stage dark zoom-stage">${image(px, px * scale, true)}</div><div class="stage light zoom-stage">${image(px, px * scale, true)}</div></div>`,
+    )
+    .join("")
   const html = `<!doctype html><meta charset="utf-8"><style>
-    *{box-sizing:border-box}body{margin:0;padding:32px;background:#e8eaed;color:#16181d;font:14px/1.4 "Segoe UI",sans-serif}
-    h1{font-size:22px;margin:0 0 4px}p{margin:0 0 24px;color:#4b5563}
-    .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1416px;align-items:start}
-    .col{display:flex;flex-direction:column;gap:14px}
-    .cell{background:#ffffff;border:1px solid #d1d5db;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
-    .stage{border-radius:10px;display:grid;place-items:center;min-width:136px;padding:14px}.dark{background:#1f2023}.light{background:#f3f4f6}
-    img{display:block}.pixel{image-rendering:pixelated}span{font-weight:600;letter-spacing:.01em}
-  </style><h1>SciNexus · 科研枢纽图标校样</h1><p>同一母题的深色 / 浅色背景实尺与放大检查</p><div class="cols">${cols}</div>`
-  win.destroy()
+    *{box-sizing:border-box}body{margin:0;padding:28px 32px 24px;background:#e8eaed;color:#16181d;font:14px/1.4 "Segoe UI",sans-serif}
+    h1{font-size:22px;line-height:1.25;margin:0 0 4px}p{margin:0;color:#4b5563}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.legend span{padding:4px 9px;border:1px solid #cbd2db;border-radius:999px;background:#f7f8fa;color:#3c4654;font-size:12px;font-weight:600}
+    .cols{display:grid;grid-template-columns:0.98fr 1.12fr 1.16fr;gap:14px;align-items:start}
+    .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .panel{min-width:0;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:14px}
+    .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .panel-head h2{font-size:14px;line-height:1.4;margin:0;color:#252b33}.panel-note{color:#687383;font-size:12px}
+    .hero-stack,.pair,.size-list{display:flex;flex-direction:column;gap:8px}.hero-stack,.pair{gap:10px}
+    .pair{flex-direction:row}.pair .stage{flex:1}
+    .stage{border-radius:10px;display:grid;place-items:center;min-width:0}
+    .dark{background:#10141b}.light{background:#f3f5f8}
+    .hero-stage,.pair-stage{padding:14px}
+    .size-row{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+    .size-meta{display:flex;flex-direction:column;justify-content:center;line-height:1.25}.size-meta strong{font-size:14px;color:#202730}.size-meta span{font-size:11.5px;color:#687383;margin-top:2px}
+    .spot{padding:8px;min-height:72px}
+    .zooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .zoom-card{min-width:0;padding:10px;border:1px solid #d6dce4;border-radius:10px;background:#fafbfc;display:flex;flex-direction:column;gap:8px}
+    .zoom-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.zoom-meta strong{font-size:13px;color:#202730}.zoom-meta span{color:#687383;font-size:11.5px;font-weight:600}
+    .zoom-stage{padding:8px}
+    img{display:block}.pixel{image-rendering:pixelated}
+  </style><h1>SciNexus · 科研枢纽图标校样</h1><p>深空靛蓝 · 月白导航星 · 三向星轨｜深 / 浅背景下真实尺寸与像素放大检查</p><div class="legend"><span>16 px → 16 像素稿</span><span>20 / 24 px → 24 像素稿</span><span>32–40 px → 24 中尺寸稿</span><span>48 px+ → 完整主稿</span></div><div class="cols"><div class="col"><section class="panel"><div class="panel-head"><h2>完整主稿</h2><span class="panel-note">256 px · 深 / 浅底</span></div><div class="hero-stack"><div class="stage dark hero-stage">${image(256)}</div><div class="stage light hero-stage">${image(256)}</div></div></section><section class="panel"><div class="panel-head"><h2>中号预览</h2><span class="panel-note">128 px · 实际尺寸</span></div><div class="pair"><div class="stage dark pair-stage">${image(128)}</div><div class="stage light pair-stage">${image(128)}</div></div></section></div><div class="col"><section class="panel"><div class="panel-head"><h2>真实尺寸</h2><span class="panel-note">深底 / 浅底</span></div><div class="size-list">${actualRows}</div></section></div><div class="col"><section class="panel"><div class="panel-head"><h2>像素放大</h2><span class="panel-note">整数倍 · 非平滑采样</span></div><div class="zooms">${zoomCards}</div></section></div></div>`
   const sheet = new BrowserWindow({
     width: 1480,
     height: 1120,
@@ -189,7 +225,7 @@ app.whenReady().then(async () => {
     const icons = []
     for (const size of fullSizes) {
       const win = await openRenderer()
-      const source = size <= tinyCutoff ? smallSvg : size <= smallCutoff ? mediumSvg : fullSvg
+      const source = size <= tinyCutoff ? smallSvg : size <= compactCutoff ? mediumSvg : fullSvg
       const icon = await renderSvg(win, source, size)
       win.destroy()
       icons.push(icon)
@@ -204,7 +240,7 @@ app.whenReady().then(async () => {
     const ico = encodeIco(icons.filter((icon) => icoSizes.includes(icon.size)))
     await fs.writeFile(outputs.winIcon, ico)
     await fs.writeFile(outputs.runtimeIco, ico)
-    await writePreview(await openRenderer(), icons)
+    await writePreview(icons)
     await fs.rm(outputs.errorLog, { force: true })
     app.exit(0)
   } catch (error) {

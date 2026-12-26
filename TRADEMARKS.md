@@ -1,6 +1,6 @@
 # 商标、来源与知识产权声明（SciNexus · 科研枢纽）
 
-本文档说明 **SciNexus · 科研枢纽**（展示描述：**科研智能体工作台 / Research Agent Workspace**；寓意：“连接模型、工具与研究”；原本地预览名：**OpenScience 科研增强版 / OpenScience Enhanced**；当前正式版 **`v0.4.0`**，2026-12-26，未签名 Windows 安装包 `SciNexus-0.4.0-Windows-x64.exe`；配套喜鹊插件 **`v0.2.0`**）在商标使用、品牌来源、兼容标识、开源许可及知识产权方面的原则与立场。
+本文档说明 **SciNexus · 科研枢纽**（展示描述：**科研智能体工作台 / Research Agent Workspace**；寓意：“连接模型、工具与研究”；原本地预览名：**OpenScience 科研增强版 / OpenScience Enhanced**；当前正式版 **`v0.4.1`**，2026-12-26，未签名 Windows 安装包 `SciNexus-0.4.1-Windows-x64.exe`；配套喜鹊插件 **`v0.2.1`**）在商标使用、品牌来源、兼容标识、开源许可及知识产权方面的原则与立场。
 
 ## 七项核心声明
 
@@ -14,7 +14,7 @@
    本项目选用 **SciNexus · 科研枢纽** 作为独立展示名称，用于表达“连接模型、工具与研究”的定位。我们知悉 GitHub 及开源社区中已存在同名 “SciNexus” 开源库；商标数据库尚未完成全面核实，本项目**不主张对 “SciNexus” 或 “科研枢纽” 享有独占或注册商标权**，也不暗示与任何既有同名项目存在隶属或关联关系。本项目通过仓库全称（`Lenin19171107/scinexus-desktop`、`Lenin19171107/magpie-agent-scinexus`）及“科研智能体工作台 / Research Agent Workspace”描述进行清晰区分。
 
 4. **品牌图标来源与历史记录**  
-   - **原创图标资产**：本公开仓库的 `artwork/` 仅包含 SciNexus 原创图形（`scinexus.svg`、`scinexus-24.svg`、`scinexus-small.svg`、`scinexus-cover.svg` 及导出的 PNG/ICO 资产：深色银边圆角方块内含白银网络“N”形连线、蓝色枢纽与连接节点），不复用上游原子标志或喜鹊官方标志。
+   - **原创图标资产**：本仓库 `artwork/` 中的 SciNexus 星航图标、封面和导出图形以导航星和三组星际航道表达科研要素的联系，不复用上游原子标志或喜鹊官方标志。
    - **历史说明**：早期本地预览（`0.1.0`–`0.3.0`）曾使用衍生自上游 `frontend/landing/public/favicon.svg` 的过渡图标；这些过渡稿件及上游 macOS 图标 `icon.icns` 均未纳入本公开仓库。
 
 5. **保留的技术兼容标识不代表品牌背书**  
@@ -38,7 +38,7 @@
 
 # Trademarks, Provenance, and Intellectual Property Notice (SciNexus)
 
-This document states the principles and commitments of **SciNexus** (Chinese: **科研枢纽**; display descriptor: **Research Agent Workspace / 科研智能体工作台**; meaning: "Connecting models, tools, and research"; previously previewed locally as **OpenScience Enhanced / OpenScience 科研增强版**; current formal release **`v0.4.0`**, 2026-12-26, unsigned Windows installer `SciNexus-0.4.0-Windows-x64.exe`; companion Magpie plugin **`v0.2.0`**) regarding trademarks, brand provenance, compatibility identifiers, open-source licensing, and intellectual property.
+This document states the principles and commitments of **SciNexus** (Chinese: **科研枢纽**; display descriptor: **Research Agent Workspace / 科研智能体工作台**; meaning: "Connecting models, tools, and research"; previously previewed locally as **OpenScience Enhanced / OpenScience 科研增强版**; current formal release **`v0.4.1`**, 2026-12-26, unsigned Windows installer `SciNexus-0.4.1-Windows-x64.exe`; companion Magpie plugin **`v0.2.1`**) regarding trademarks, brand provenance, compatibility identifiers, open-source licensing, and intellectual property.
 
 ## Seven Core Statements
 
@@ -52,7 +52,7 @@ This document states the principles and commitments of **SciNexus** (Chinese: **
    This project adopts **SciNexus** (**科研枢纽**) as its independent display name to convey connecting models, tools, and research. We acknowledge that other open-source repositories named "SciNexus" already exist elsewhere, and comprehensive trademark-registry clearance has not been completed; this project **claims no exclusive or registered trademark rights** in "SciNexus" or "科研枢纽" and implies no affiliation with any other project using a similar name. It is distinguished by its full repository names (`Lenin19171107/scinexus-desktop` and `Lenin19171107/magpie-agent-scinexus`) and its descriptor ("Research Agent Workspace").
 
 4. **Brand Artwork Provenance and History**  
-   - **Original artwork**: `artwork/` in this public repository contains only original SciNexus artwork (`scinexus.svg`, `scinexus-24.svg`, `scinexus-small.svg`, `scinexus-cover.svg`, and exported PNG/ICO assets: a dark silver-bordered rounded square featuring a white/silver network "N", blue hub, and connected nodes). It does not reuse the upstream atom mark or Magpie's official logo.
+   - **Original artwork**: The SciNexus Starways icon, cover and exports in `artwork/` use a guiding star and three interstellar routes to connect models, tools and research. They do not reuse the upstream atom mark or Magpie's official logo.
    - **History**: Earlier local previews (`0.1.0`-`0.3.0`) used transitional icons derived from upstream `frontend/landing/public/favicon.svg`; those transitional files and the upstream macOS `icon.icns` are excluded from this public repository.
 
 5. **Preserved Technical Compatibility Identifiers**  

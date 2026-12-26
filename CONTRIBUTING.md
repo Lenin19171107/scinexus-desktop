@@ -1,6 +1,6 @@
 # 参与贡献（SciNexus · 科研枢纽）
 
-> **版本与平台基线**：当前正式版为 **`SciNexus v0.4.0`**（2026-12-26，未签名 Windows 11 x64 安装包 [`SciNexus-0.4.0-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.0/SciNexus-0.4.0-Windows-x64.exe)），配套喜鹊 Agent 插件 **`v0.2.0`**（`magpie-agent-scinexus-0.2.0.zip`，入口：[`usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus`](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)）。
+> **版本与平台基线**：当前正式版为 **`SciNexus v0.4.1`**（2026-12-26，仅图标更新，未签名 Windows 11 x64 安装包 [`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)），配套喜鹊 Agent 插件 **`v0.2.1`**（`magpie-agent-scinexus-0.2.1.zip`，入口：[`usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus`](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)）。
 
 感谢你关注并参与 **SciNexus · 科研枢纽**（展示描述：**科研智能体工作台 / Research Agent Workspace**，原本地预览名 **OpenScience 科研增强版 / OpenScience Enhanced**）。这是一个基于 Synthetic Sciences 的 OpenScience 2.0.156 独立维护的 Windows 社区衍生版，非上游官方产品，面向中文优先、保留完整英文入口的科研工作流。
 
@@ -71,7 +71,7 @@
 
 # Contributing to SciNexus
 
-> **Version & Platform Baseline**: Current formal release is **`SciNexus v0.4.0`** (2026-12-26, unsigned Windows 11 x64 installer [`SciNexus-0.4.0-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.0/SciNexus-0.4.0-Windows-x64.exe)) with companion Magpie Agent plugin **`v0.2.0`** (`magpie-agent-scinexus-0.2.0.zip`; entry: [`usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus`](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)).
+> **Version & Platform Baseline**: Current formal release is **`SciNexus v0.4.1`** (2026-12-26, icon-only update, unsigned Windows 11 x64 installer [`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)) with companion Magpie Agent plugin **`v0.2.1`** (`magpie-agent-scinexus-0.2.1.zip`; entry: [`usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus`](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)).
 
 Thank you for contributing to **SciNexus** (Chinese: **科研枢纽**; descriptor: **Research Agent Workspace**; previously previewed locally as **OpenScience Enhanced**). This is an independently maintained Windows community edition based on OpenScience 2.0.156 by Synthetic Sciences, not an official upstream release, with Simplified Chinese priority and full English support.
 

@@ -1,79 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="SciNexus">
   <title>SciNexus, 24 px</title>
+  <desc>Moon-white navigation star on twilight blue, with three curved trails reaching three points of light. Star and points sit on pixel centers.</desc>
   <defs>
-    <linearGradient id="scBgSm" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2f3643"/>
-      <stop offset=".55" stop-color="#151922"/>
-      <stop offset="1" stop-color="#07090d"/>
+    <linearGradient id="snNightSm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132a48"/>
+      <stop offset=".5" stop-color="#0b1b32"/>
+      <stop offset="1" stop-color="#060f20"/>
     </linearGradient>
-    <radialGradient id="scSheenSm" cx=".42" cy=".08" r=".8">
-      <stop offset="0" stop-color="#c6d0dd" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#c6d0dd" stop-opacity="0"/>
+    <radialGradient id="snHaloSm" cx="12.5" cy="12.5" r="9.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#679fcb" stop-opacity=".18"/>
+      <stop offset=".4" stop-color="#679fcb" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#679fcb" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="scSilverSm" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".42" stop-color="#9aa5b3"/>
-      <stop offset=".72" stop-color="#eef3f8"/>
-      <stop offset="1" stop-color="#8793a2"/>
+    <linearGradient id="snTrailModelSm" x1="12.5" y1="12.5" x2="12.5" y2="3.5" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#679fcb" stop-opacity=".5"/>
+      <stop offset=".65" stop-color="#679fcb"/>
     </linearGradient>
-    <linearGradient id="scNodeSm" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".48" stop-color="#ccd6e1"/>
-      <stop offset="1" stop-color="#8c98a8"/>
+    <linearGradient id="snTrailToolSm" x1="12.5" y1="12.5" x2="20.5" y2="17.5" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#8bbce2" stop-opacity=".5"/>
+      <stop offset=".65" stop-color="#8bbce2"/>
     </linearGradient>
-    <linearGradient id="scBlueSm" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9be8ff"/>
-      <stop offset=".48" stop-color="#2c98ff"/>
-      <stop offset="1" stop-color="#0750dc"/>
+    <linearGradient id="snTrailResearchSm" x1="12.5" y1="12.5" x2="4.5" y2="17.5" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#839cd1" stop-opacity=".5"/>
+      <stop offset=".65" stop-color="#839cd1"/>
     </linearGradient>
-    <clipPath id="scBodySm"><rect x=".7" y=".7" width="22.6" height="22.6" rx="1.4"/></clipPath>
   </defs>
 
-  <g clip-path="url(#scBodySm)">
-    <rect x=".7" y=".7" width="22.6" height="22.6" fill="url(#scBgSm)"/>
-    <rect x=".7" y=".7" width="22.6" height="22.6" fill="url(#scSheenSm)"/>
+  <rect width="24" height="24" rx="3.75" fill="url(#snNightSm)"/>
+  <rect width="24" height="24" rx="3.75" fill="url(#snHaloSm)"/>
 
-    <path d="M12 12L17.6 6.3M12 12L6.4 17.7" fill="none" stroke="#1d7eff" stroke-opacity=".25" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M12 12L17.6 6.3M12 12L6.4 17.7" fill="none" stroke="#36a2ff" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M11.23 11.6C7.23 9.62 8.13 5.12 12.13 3.5L12.88 3.5C8.88 5.12 9.13 9.62 13.13 11.6Z" fill="url(#snTrailModelSm)"/>
+  <path d="M13.97 11.92C17.85 9.63 21.38 12.89 20.7 17.18L20.3 17.82C20.98 13.53 16.85 11.24 12.97 13.53Z" fill="url(#snTrailToolSm)"/>
+  <path d="M12.37 14.08C12.73 18.57 8.26 20.31 4.7 17.82L4.3 17.18C7.86 19.67 11.73 16.96 11.37 12.47Z" fill="url(#snTrailResearchSm)"/>
 
-    <path d="M6.4 6.3V17.7M17.6 6.3V17.7M6.4 6.3L17.6 17.7" fill="none" stroke="#020408" stroke-opacity=".8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M6.4 6.3V17.7M17.6 6.3V17.7M6.4 6.3L17.6 17.7" fill="none" stroke="url(#scSilverSm)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M6.4 6.3V17.7M17.6 6.3V17.7M6.4 6.3L17.6 17.7" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.26 -.3)"/>
+  <circle cx="12.5" cy="3.5" r="1.62" fill="#7cbbe4"/>
+  <circle cx="20.5" cy="17.5" r="1.62" fill="#a6d0ee"/>
+  <circle cx="4.5" cy="17.5" r="1.62" fill="#99afe2"/>
 
-    <circle cx="6.4" cy="12" r="1.25" fill="#07101a"/>
-    <circle cx="6.4" cy="12" r=".76" fill="url(#scBlueSm)"/>
-    <circle cx="17.6" cy="12" r="1.25" fill="#07101a"/>
-    <circle cx="17.6" cy="12" r=".76" fill="url(#scBlueSm)"/>
-
-    <circle cx="6.4" cy="6.3" r="3.15" fill="#020509" opacity=".78"/>
-    <circle cx="6.4" cy="6.3" r="2.65" fill="#070b11"/>
-    <circle cx="6.4" cy="6.3" r="2.25" fill="url(#scNodeSm)"/>
-    <circle cx="6.4" cy="6.3" r=".76" fill="#ffffff" opacity=".92"/>
-
-    <circle cx="17.6" cy="17.7" r="3.15" fill="#020509" opacity=".78"/>
-    <circle cx="17.6" cy="17.7" r="2.65" fill="#070b11"/>
-    <circle cx="17.6" cy="17.7" r="2.25" fill="url(#scNodeSm)"/>
-    <circle cx="17.6" cy="17.7" r=".76" fill="#ffffff" opacity=".92"/>
-
-    <circle cx="6.4" cy="17.7" r="3.25" fill="#020509" opacity=".78"/>
-    <circle cx="6.4" cy="17.7" r="2.72" fill="#07101a"/>
-    <circle cx="6.4" cy="17.7" r="2.34" fill="url(#scBlueSm)"/>
-    <circle cx="5.75" cy="17.05" r=".58" fill="#e3f7ff" opacity=".94"/>
-
-    <circle cx="17.6" cy="6.3" r="3.25" fill="#020509" opacity=".78"/>
-    <circle cx="17.6" cy="6.3" r="2.72" fill="#07101a"/>
-    <circle cx="17.6" cy="6.3" r="2.34" fill="url(#scBlueSm)"/>
-    <circle cx="16.95" cy="5.65" r=".58" fill="#e3f7ff" opacity=".94"/>
-
-    <circle cx="12" cy="12" r="4.3" fill="#02050a" opacity=".82"/>
-    <circle cx="12" cy="12" r="3.72" fill="#070d16"/>
-    <circle cx="12" cy="12" r="3.18" fill="url(#scNodeSm)"/>
-    <circle cx="12" cy="12" r="2.38" fill="#09121e"/>
-    <circle cx="12" cy="12" r="2" fill="url(#scBlueSm)"/>
-    <circle cx="12" cy="12" r=".72" fill="#dcf5ff"/>
-  </g>
-
-  <rect x=".7" y=".7" width="22.6" height="22.6" rx="1.4" fill="none" stroke="#010307" stroke-opacity=".82" stroke-width="1.5"/>
-  <rect x=".7" y=".7" width="22.6" height="22.6" rx="1.4" fill="none" stroke="url(#scSilverSm)" stroke-width="1.08"/>
-  <path d="M3.6 1.08H20.4" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width=".36" stroke-linecap="round"/>
+  <path d="M12.5 6.4Q13.1 10.6 13.75 11.25Q14.4 11.9 18.6 12.5Q14.4 13.1 13.75 13.75Q13.1 14.4 12.5 18.6Q11.9 14.4 11.25 13.75Q10.6 13.1 6.4 12.5Q10.6 11.9 11.25 11.25Q11.9 10.6 12.5 6.4Z" fill="#c6def4"/>
 </svg>

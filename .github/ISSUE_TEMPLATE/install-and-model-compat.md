@@ -10,15 +10,15 @@ labels: ["compatibility"]
 ## 中文反馈（填写任意一语言部分即可）
 
 ### 问题类型
-- [ ] 全新安装（`SciNexus-0.4.0-Windows-x64.exe`）
-- [ ] 原地升级（从 `0.4.0-rc.1` / `0.3.0` / `0.2.3` 或更早预览升级）
+- [ ] 全新安装（`SciNexus-0.4.1-Windows-x64.exe`）
+- [ ] 原地升级（从 `0.4.0` / `0.4.0-rc.1` / `0.3.0` / `0.2.3` 或更早预览升级）
 - [ ] 卸载、快捷方式或数据目录兼容（`%APPDATA%\OpenScience Enhanced` / `org.openscienceenhanced.desktop`）
 - [ ] 模型连接 / 窗口校准 / 上下文上限 / 推理档位
-- [ ] 喜鹊 Agent 插件联动（`v0.2.0` / `openscience-enhanced` / `ose-magpie`）
+- [ ] 喜鹊 Agent 插件联动（`v0.2.1` / `openscience-enhanced` / `ose-magpie`）
 
 ### 环境信息
-- **桌面端版本与来源**：`SciNexus v0.4.0`（2026-12-26，未签名） / 旧版本 / 源码构建
-- **喜鹊插件版本与顺序（如相关）**：`magpie-agent-scinexus v0.2.0`（`magpie-agent-scinexus-0.2.0.zip`） / 喜鹊版本 / 先装工作台还是先装插件
+- **桌面端版本与来源**：`SciNexus v0.4.1`（2026-12-26，未签名） / 旧版本 / 源码构建
+- **喜鹊插件版本与顺序（如相关）**：`magpie-agent-scinexus v0.2.1`（`magpie-agent-scinexus-0.2.1.zip`） / 喜鹊版本 / 先装工作台还是先装插件
 - **Windows 版本**：Windows 11 x64（可附内部版本号）
 - **模型路线（如相关）**：自带 API 密钥 / 订阅登录 / 本地模型 / OpenAI 兼容转接地址 / 喜鹊插件（`ose-magpie`） / 上游托管（如已手动开启）
 
@@ -40,15 +40,15 @@ labels: ["compatibility"]
 ## English Report (Fill in either section)
 
 ### Category
-- [ ] Clean install (`SciNexus-0.4.0-Windows-x64.exe`)
-- [ ] In-place upgrade (from `0.4.0-rc.1` / `0.3.0` / `0.2.3` or earlier preview)
+- [ ] Clean install (`SciNexus-0.4.1-Windows-x64.exe`)
+- [ ] In-place upgrade (from `0.4.0` / `0.4.0-rc.1` / `0.3.0` / `0.2.3` or earlier preview)
 - [ ] Uninstall, shortcuts, or profile compatibility (`%APPDATA%\OpenScience Enhanced` / `org.openscienceenhanced.desktop`)
 - [ ] Model connection / context window calibration / reasoning effort
-- [ ] Magpie Agent plugin integration (`v0.2.0` / `openscience-enhanced` / `ose-magpie`)
+- [ ] Magpie Agent plugin integration (`v0.2.1` / `openscience-enhanced` / `ose-magpie`)
 
 ### Environment
-- **Desktop version & source**: `SciNexus v0.4.0` (2026-12-26, unsigned) / older version / built from source
-- **Magpie plugin & order (if relevant)**: `magpie-agent-scinexus v0.2.0` (`magpie-agent-scinexus-0.2.0.zip`) / Magpie version / desktop-first or plugin-first
+- **Desktop version & source**: `SciNexus v0.4.1` (2026-12-26, unsigned) / older version / built from source
+- **Magpie plugin & order (if relevant)**: `magpie-agent-scinexus v0.2.1` (`magpie-agent-scinexus-0.2.1.zip`) / Magpie version / desktop-first or plugin-first
 - **OS**: Windows 11 x64 (add build number if relevant)
 - **Model route (if relevant)**: Direct API key / Subscription sign-in / Local model / OpenAI-compatible relay / Magpie plugin (`ose-magpie`) / Upstream hosted (if manually enabled)
 

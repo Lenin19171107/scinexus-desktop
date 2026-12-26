@@ -18,8 +18,8 @@ labels: ["bug"]
 3.
 
 ### 环境信息
-- **版本与来源**：`SciNexus v0.4.0（2026-12-26，未签名正式版）` / 历史候选或旧预览（如 `0.4.0-rc.1`、`0.3.0`） / 源码运行（请注明分支或提交）
-- **配套插件（如相关）**：`magpie-agent-scinexus v0.2.0` / `0.2.0-rc.1` / 未使用
+- **版本与来源**：`SciNexus v0.4.1（2026-12-26，仅图标更新，未签名正式版）` / 旧正式版或历史候选、预览（如 `0.4.0`、`0.4.0-rc.1`、`0.3.0`） / 源码运行（请注明分支或提交）
+- **配套插件（如相关）**：`magpie-agent-scinexus v0.2.1` / `0.2.0` / `0.2.0-rc.1` / 未使用
 - **操作系统**：Windows 11 x64（可附版本号）
 - **涉及模块**：安装程序 / 桌面外壳 / 配置中心 / 新手教程与离线入门 / 科研示例 / 研究记录 / 桌面设置 / 中文化 / 项目删除或文件定位 / 模型与推理 / 多智能体协作 / 科研工具 / 技能 / 语音输入 / 更新 / 文档
 - **模型路线（如相关）**：自带 API 密钥 / 订阅登录 / 本地模型 / 转接工具（OpenAI 兼容地址） / 喜鹊插件（`ose-magpie`） / 上游托管服务（如已开启，含 Ace）（请勿贴出密钥）
@@ -42,8 +42,8 @@ labels: ["bug"]
 3.
 
 ### Environment
-- **Version & source**: `SciNexus v0.4.0 (2026-12-26, unsigned release)` / earlier RC or preview (e.g. `0.4.0-rc.1`, `0.3.0`) / running from source
-- **Companion plugin (if relevant)**: `magpie-agent-scinexus v0.2.0` / `0.2.0-rc.1` / Not used
+- **Version & source**: `SciNexus v0.4.1 (2026-12-26, icon-only update, unsigned release)` / earlier release, RC, or preview (e.g. `0.4.0`, `0.4.0-rc.1`, `0.3.0`) / running from source
+- **Companion plugin (if relevant)**: `magpie-agent-scinexus v0.2.1` / `0.2.0` / `0.2.0-rc.1` / Not used
 - **OS**: Windows 11 x64 (add build number if relevant)
 - **Area**: Installer / Desktop shell / Settings center / Tutorial & offline guide / Research examples / Research record / Desktop / Localization / Project delete or file reveal / Models & reasoning / Multi-agent / Research tools / Skills / Voice input / Updates / Docs
 - **Model route (if relevant)**: Direct API key / Subscription sign-in / Local model / Model relay tool (OpenAI-compatible URL) / Magpie plugin (`ose-magpie`) / Upstream hosted service (if enabled, incl. Ace) (do not paste keys)

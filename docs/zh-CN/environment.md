@@ -1,6 +1,6 @@
 # Windows 安装准备小册子
 
-> 适用对象：使用 **SciNexus · 科研枢纽**（科研智能体工作台，原 `OpenScience 科研增强版`；`2026-12-26` 正式版 **`v0.4.0`**，未签名，[下载安装包](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.0/SciNexus-0.4.0-Windows-x64.exe)）的普通科研用户，Windows 11 x64。基于 Synthetic Sciences 的 OpenScience 2.0.156 独立维护的 Windows 社区衍生版，非上游官方产品。  
+> 适用对象：使用 **SciNexus · 科研枢纽**（科研智能体工作台，原 `OpenScience 科研增强版`；`2026-12-26` 正式版 **`v0.4.1`**，未签名，[下载安装包](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)）的普通科研用户，Windows 11 x64。基于 Synthetic Sciences 的 OpenScience 2.0.156 独立维护的 Windows 社区衍生版，非上游官方产品。<br>
 > 本文是安装前的准备与核对指南，不自动下载或安装任何软件。所有外链均来自官方站点，已于 2026-12-20 核对。
 
 相关阅读：[上手教程](guide.md) · [数据与隐私说明](privacy.md) · [商标与声明](../../TRADEMARKS.md) · [English](../en/environment.md)
