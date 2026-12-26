@@ -1,0 +1,66 @@
+/* Stage 5: OpenScience typography aligned with Codex (pre-zoom CSS px). */
+
+html:root {
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
+  --font-weight-regular: 430;
+}
+
+/* Assistant prose and lists */
+html:root .session-scroller [data-component="markdown"][data-slot="assistant-prose"] {
+  line-height: 22.75px;
+}
+
+html:root .session-scroller [data-slot="assistant-prose"] :is(p, li, blockquote) {
+  line-height: 22.75px;
+}
+
+html:root .session-scroller [data-slot="assistant-prose"] h1 {
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+html:root .session-scroller [data-slot="assistant-prose"] h2 {
+  font-size: 17.5px;
+  line-height: 24.5px;
+  font-weight: 600;
+}
+
+html:root .session-scroller [data-slot="assistant-prose"] h3 {
+  font-size: 15.75px;
+  line-height: 24.5px;
+  font-weight: 600;
+}
+
+/* Sidebar and top tabs */
+html:root .session-sidebar .session-sidebar__session-title {
+  font-size: 14px;
+}
+
+html:root .session-sidebar .session-sidebar__label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html:root .workspace-tabs .workspace-tab {
+  font-size: 13px;
+}
+
+/* Shiki code blocks */
+html:root [data-component="markdown"] .shiki,
+html:root [data-component="markdown"] .shiki pre,
+html:root [data-component="markdown"] .shiki code,
+html:root [data-component="markdown"] .shiki .line {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* Message spacing and composer radius */
+html:root .session-scroller [data-slot="session-turn-message-container"] {
+  gap: 16px;
+}
+
+html:root form.workspace-composer {
+  border-radius: 22px;
+}

@@ -1,0 +1,511 @@
+/* Modified by OpenScience Enhanced contributors: 将启动页的配色统一到中性灰与科技蓝设计令牌。 */
+/* Modified by SciNexus contributors: 改为黑灰银底色与“模型、工具、研究汇入枢纽”的启动画面。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --splash-base: color-mix(
+    in srgb,
+    var(--background-base, var(--ose-canvas)) 76%,
+    var(--ose-canvas)
+  );
+  --splash-ink: var(--text-strong, var(--ose-ink));
+  --splash-muted: color-mix(in srgb, var(--splash-ink) 76%, var(--splash-base));
+  --splash-track: color-mix(in srgb, var(--splash-ink) 14%, transparent);
+  --splash-link: color-mix(in srgb, var(--splash-ink) 30%, var(--splash-base));
+  --splash-node: color-mix(in srgb, var(--splash-ink) 62%, var(--splash-base));
+  min-height: 100%;
+  background: var(--ose-canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  color: var(--splash-ink);
+  background-color: var(--splash-base);
+  font: 400 15px/1.5 var(--ose-font-ui);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.launch {
+  width: min(calc(100% - 2.5rem), 42rem);
+  margin: auto;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.launch-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Three sources meet at the mark; the travelling signal is the activity cue. */
+.nexus {
+  display: block;
+  width: 13rem;
+  height: 10rem;
+  flex: none;
+  margin-right: -2px;
+}
+
+.nexus-links {
+  stroke: var(--splash-link);
+  stroke-width: 1.25;
+}
+
+.nexus-signals {
+  stroke: var(--ose-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.nexus-signals path {
+  stroke-dasharray: 16 120;
+  stroke-dashoffset: 16;
+  opacity: 0;
+  animation: nexus-signal 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.nexus-signals path:nth-child(2) {
+  animation-delay: 320ms;
+}
+
+.nexus-signals path:nth-child(3) {
+  animation-delay: 640ms;
+}
+
+.nexus-nodes {
+  fill: var(--splash-base);
+  stroke: var(--splash-node);
+  stroke-width: 1.5;
+}
+
+.nexus-labels {
+  fill: var(--splash-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@keyframes nexus-signal {
+  0% {
+    stroke-dashoffset: 16;
+    opacity: 0;
+  }
+  12%,
+  62% {
+    opacity: 1;
+  }
+  74%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+.launch-mark {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  flex: none;
+}
+
+.launch-copy {
+  min-width: 0;
+  margin-left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.wordmark {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  line-height: 1;
+}
+
+.wordmark b,
+.recovery-wordmark b {
+  color: var(--ose-accent-text);
+  font-weight: inherit;
+}
+
+.wordmark-name {
+  color: var(--splash-ink);
+  font-family: var(--ose-font-display);
+  font-size: 2.75rem;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.wordmark-edition {
+  color: var(--splash-ink);
+  font-family: var(--ose-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+
+.status {
+  margin: 0;
+  color: var(--splash-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Small windows swap the diagram for a plain track. */
+.activity {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 0.1875rem;
+  border-radius: 999px;
+  background: var(--splash-track);
+  overflow: hidden;
+}
+
+.activity-bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ose-accent) 18%, transparent),
+    var(--ose-accent) 36%,
+    var(--ose-accent-hover) 72%,
+    color-mix(in srgb, var(--ose-accent) 18%, transparent)
+  );
+  animation: launch-sweep 1.65s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes launch-sweep {
+  from {
+    transform: translateX(-35%);
+  }
+  to {
+    transform: translateX(280%);
+  }
+}
+
+.recovery {
+  width: min(calc(100% - 2rem), 35rem);
+  margin: auto;
+  padding: 2rem 0;
+}
+
+.recovery-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: var(--splash-ink);
+}
+
+.recovery-brand img {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+.recovery-wordmark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+  line-height: 1.2;
+}
+
+.recovery-wordmark strong {
+  font-family: var(--ose-font-display);
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.recovery-wordmark > span {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.recovery-panel {
+  padding: 2rem 2.25rem;
+  border: 1px solid var(--ose-border-strong);
+  border-radius: 1rem;
+  background: var(--ose-surface);
+}
+
+.recovery-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.875rem;
+  color: var(--ose-warning);
+  background: var(--ose-warning-soft);
+}
+
+.recovery-icon svg {
+  display: block;
+}
+
+.recovery h1 {
+  margin: 0;
+  color: var(--ose-ink);
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.recovery-lead {
+  margin: 0.75rem 0 0;
+  max-width: 48ch;
+  color: var(--ose-ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  min-height: 2.5rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--ose-border-strong);
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--ose-ink);
+  font: 600 0.875rem/1.2 var(--ose-font-ui);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+button:enabled:hover {
+  background: color-mix(in srgb, var(--ose-ink) 7%, var(--ose-surface));
+}
+
+button:active:enabled {
+  box-shadow: none;
+}
+
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ose-focus);
+  outline-offset: 3px;
+}
+
+button.primary {
+  border-color: transparent;
+  background: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+button.primary:enabled:hover {
+  background: var(--primary-hover);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.diagnostics {
+  margin-top: 1.75rem;
+  border: 1px solid var(--ose-border);
+  border-radius: 0.75rem;
+  background: var(--ose-surface-muted);
+}
+
+.diagnostics summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.7rem;
+  color: var(--ose-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.diagnostics summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  flex: none;
+  color: var(--ose-ink-muted);
+  transition: transform 160ms ease;
+}
+
+.diagnostics[open] summary {
+  border-bottom: 1px solid var(--ose-border);
+  border-radius: 0.7rem 0.7rem 0 0;
+}
+
+.diagnostics[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.diagnostics-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem;
+}
+
+pre {
+  width: 100%;
+  max-height: 14rem;
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid var(--ose-border);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--ose-ink) 6%, transparent);
+  color: var(--ose-ink);
+  font: 0.8125rem/1.55 var(--ose-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  user-select: text;
+}
+
+#copy {
+  min-height: 2.125rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+#notice {
+  margin: 0.875rem 0 0;
+  color: var(--ose-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#notice:empty {
+  display: none;
+}
+
+@media (max-width: 44rem), (max-height: 22rem) {
+  .nexus {
+    display: none;
+  }
+
+  .activity {
+    display: block;
+  }
+
+  .launch {
+    width: min(calc(100% - 2rem), 28rem);
+    gap: 1.5rem;
+    padding: 1rem 0;
+  }
+
+  .launch-brand {
+    justify-content: flex-start;
+  }
+
+  .launch-mark {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .launch-copy {
+    margin-left: 1rem;
+    gap: 0.5rem;
+  }
+
+  .wordmark {
+    gap: 0.1875rem;
+  }
+
+  .wordmark-name {
+    font-size: 1.5rem;
+  }
+
+  .wordmark-edition {
+    font-size: 1.0625rem;
+  }
+
+  .status {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .recovery {
+    width: min(calc(100% - 1.5rem), 35rem);
+    padding: 1rem 0;
+  }
+
+  .recovery-panel {
+    padding: 1.375rem 1.125rem;
+    border-radius: 1rem;
+  }
+
+  .recovery-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .recovery h1 {
+    font-size: 1.375rem;
+  }
+
+  .actions button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexus-signals path {
+    stroke-dasharray: none;
+    opacity: 0.7;
+    animation: none;
+  }
+
+  .activity-bar {
+    width: 100%;
+    background: var(--ose-accent);
+    animation: none;
+  }
+
+  .chevron,
+  button {
+    transition: none;
+  }
+}

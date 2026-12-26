@@ -1,0 +1,12 @@
+{
+  "name": "SciNexus",
+  "chineseName": "科研枢纽",
+  "tagline": "连接模型、工具与研究",
+  "owner": "Lenin19171107",
+  "published": true,
+  "repository": "scinexus-desktop",
+  "connectorRepository": "magpie-agent-scinexus",
+  "windowsId": "org.openscienceenhanced.desktop",
+  "legacyProfile": "OpenScience Enhanced",
+  "magpieAgentId": "openscience-enhanced"
+}

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024" role="img" aria-label="SciNexus">
+  <title>SciNexus</title>
+  <desc>Dark silver-bordered square with a white and silver network N, blue hub, and connected nodes.</desc>
+  <defs>
+    <linearGradient id="scBg" x1="42" y1="10" x2="220" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#303744"/>
+      <stop offset=".5" stop-color="#171b23"/>
+      <stop offset="1" stop-color="#07090d"/>
+    </linearGradient>
+    <radialGradient id="scTopSheen" cx="0" cy="0" r="1" gradientTransform="translate(108 24) rotate(90) scale(130 82)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c1ccd9" stop-opacity=".27"/>
+      <stop offset=".55" stop-color="#8b97a7" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#8b97a7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="scHubGlow" cx="0" cy="0" r="1" gradientTransform="translate(128 128) scale(72)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f86ff" stop-opacity=".34"/>
+      <stop offset=".52" stop-color="#1f7af2" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#1f7af2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scSilverRail" x1="70" y1="68" x2="186" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".34" stop-color="#d7e0ea"/>
+      <stop offset=".7" stop-color="#8f9baa"/>
+      <stop offset="1" stop-color="#eef3f8"/>
+    </linearGradient>
+    <linearGradient id="scSilverNode" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".36" stop-color="#d8e0ea"/>
+      <stop offset=".72" stop-color="#8f9aa9"/>
+      <stop offset="1" stop-color="#edf2f7"/>
+    </linearGradient>
+    <linearGradient id="scBlueNode" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9be8ff"/>
+      <stop offset=".45" stop-color="#2f9cff"/>
+      <stop offset="1" stop-color="#0752e2"/>
+    </linearGradient>
+    <radialGradient id="scBlueHub" cx=".34" cy=".28" r=".8">
+      <stop offset="0" stop-color="#b5ecff"/>
+      <stop offset=".42" stop-color="#329fff"/>
+      <stop offset=".78" stop-color="#126be9"/>
+      <stop offset="1" stop-color="#0649cc"/>
+    </radialGradient>
+    <linearGradient id="scSilverEdge" x1="38" y1="6" x2="218" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".2" stop-color="#cdd7e2"/>
+      <stop offset=".42" stop-color="#778392"/>
+      <stop offset=".62" stop-color="#e7eef5"/>
+      <stop offset=".82" stop-color="#8793a2"/>
+      <stop offset="1" stop-color="#f0f4f8"/>
+    </linearGradient>
+    <linearGradient id="scTopShine" x1="38" y1="0" x2="218" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset=".72" stop-color="#ffffff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="scBody">
+      <rect x="5" y="5" width="246" height="246" rx="11"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#scBody)">
+    <rect x="5" y="5" width="246" height="246" fill="url(#scBg)"/>
+    <rect x="5" y="5" width="246" height="246" fill="url(#scTopSheen)"/>
+    <rect x="5" y="5" width="246" height="246" fill="url(#scHubGlow)"/>
+
+    <path d="M128 128L186 68M128 128L70 188" fill="none" stroke="#1d7eff" stroke-opacity=".24" stroke-width="19" stroke-linecap="round"/>
+    <path d="M128 128L186 68M128 128L70 188" fill="none" stroke="#2f98ff" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M128 128L186 68M128 128L70 188" fill="none" stroke="#b9ebff" stroke-opacity=".88" stroke-width="1.7" stroke-linecap="round" transform="translate(-.6 -1.1)"/>
+
+    <path d="M70 68V188M186 68V188M70 68L186 188" fill="none" stroke="#020408" stroke-opacity=".72" stroke-width="37" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 68V188M186 68V188M70 68L186 188" fill="none" stroke="url(#scSilverRail)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 68V188M186 68V188M70 68L186 188" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2.1 -2.3)"/>
+
+    <g>
+      <circle cx="70" cy="128" r="7.4" fill="#07101a"/>
+      <circle cx="70" cy="128" r="4.6" fill="url(#scBlueNode)"/>
+      <circle cx="186" cy="128" r="7.4" fill="#07101a"/>
+      <circle cx="186" cy="128" r="4.6" fill="url(#scBlueNode)"/>
+    </g>
+
+    <g>
+      <circle cx="70" cy="68" r="22" fill="#020509" opacity=".72"/>
+      <circle cx="70" cy="68" r="19" fill="#070b11"/>
+      <circle cx="70" cy="68" r="16.2" fill="url(#scSilverNode)"/>
+      <circle cx="70" cy="68" r="6.2" fill="#ffffff" opacity=".92"/>
+    </g>
+    <g>
+      <circle cx="186" cy="188" r="22" fill="#020509" opacity=".72"/>
+      <circle cx="186" cy="188" r="19" fill="#070b11"/>
+      <circle cx="186" cy="188" r="16.2" fill="url(#scSilverNode)"/>
+      <circle cx="186" cy="188" r="6.2" fill="#ffffff" opacity=".92"/>
+    </g>
+    <g>
+      <circle cx="70" cy="188" r="23" fill="#020509" opacity=".72"/>
+      <circle cx="70" cy="188" r="19.6" fill="#07101a"/>
+      <circle cx="70" cy="188" r="16.5" fill="url(#scBlueNode)"/>
+      <circle cx="65.7" cy="183.7" r="4.1" fill="#e3f7ff" opacity=".92"/>
+    </g>
+    <g>
+      <circle cx="186" cy="68" r="23" fill="#020509" opacity=".72"/>
+      <circle cx="186" cy="68" r="19.6" fill="#07101a"/>
+      <circle cx="186" cy="68" r="16.5" fill="url(#scBlueNode)"/>
+      <circle cx="181.7" cy="63.7" r="4.1" fill="#e3f7ff" opacity=".92"/>
+    </g>
+
+    <g>
+      <circle cx="128" cy="128" r="41" fill="url(#scHubGlow)"/>
+      <circle cx="128" cy="128" r="32.5" fill="#02050a" opacity=".78"/>
+      <circle cx="128" cy="128" r="29" fill="#070d16"/>
+      <circle cx="128" cy="128" r="26.2" fill="url(#scSilverNode)"/>
+      <circle cx="128" cy="128" r="21" fill="#09121e"/>
+      <circle cx="128" cy="128" r="18" fill="url(#scBlueHub)"/>
+      <circle cx="128" cy="128" r="6.4" fill="#dcf5ff"/>
+      <circle cx="118.8" cy="116.8" r="3.2" fill="#ffffff" opacity=".7"/>
+    </g>
+  </g>
+
+  <rect x="5" y="5" width="246" height="246" rx="11" fill="none" stroke="#010307" stroke-opacity=".8" stroke-width="8"/>
+  <rect x="5" y="5" width="246" height="246" rx="11" fill="none" stroke="url(#scSilverEdge)" stroke-width="5"/>
+  <rect x="10.5" y="10.5" width="235" height="235" rx="6.5" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.4"/>
+  <path d="M38 6.6H216" fill="none" stroke="url(#scTopShine)" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,217 @@
+name: Windows CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_installer:
+        description: "Upload the unsigned Windows installer as a 3-day workflow artifact"
+        required: false
+        type: boolean
+        default: false
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "desktop/**"
+      - "LICENSE"
+      - "NOTICE"
+      - "TRADEMARKS.md"
+      - ".github/workflows/windows-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Clean Windows x64 build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: desktop
+    env:
+      OPENSCIENCE_DESKTOP_SIGNED: "false"
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Verify Windows build toolchain
+        run: |
+          node --version
+          npm --version
+          python --version
+          $windows = if ($env:SystemRoot) { $env:SystemRoot } else { "C:\Windows" }
+          $csc = Join-Path $windows "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          if (-not (Test-Path -LiteralPath $csc -PathType Leaf)) {
+            throw "Required .NET Framework C# compiler not found: $csc"
+          }
+          Write-Host "Found C# compiler: $csc"
+
+      - name: Install desktop dependencies
+        run: npm ci
+
+      - name: Build unsigned Windows installer
+        run: npm run dist
+
+      - name: Verify packaged distribution files
+        run: |
+          $ErrorActionPreference = "Stop"
+          @'
+          import assert from "node:assert/strict"
+          import { createHash } from "node:crypto"
+          import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+          import path from "node:path"
+          import { pathToFileURL } from "node:url"
+
+          const desktopDir = process.cwd()
+          const repoRoot = path.resolve(desktopDir, "..")
+          const pkg = JSON.parse(readFileSync(path.join(desktopDir, "package.json"), "utf8"))
+          const builderConfig = (await import(pathToFileURL(path.join(desktopDir, "electron-builder.mjs")).href)).default
+          const { TEST_BUILD_MARKER } = await import(pathToFileURL(path.join(desktopDir, "src/launch-switches.mjs")).href)
+
+          function sha256(filePath) {
+            return createHash("sha256").update(readFileSync(filePath)).digest("hex")
+          }
+
+          function assertNonEmptyFile(filePath, label = filePath) {
+            assert.ok(existsSync(filePath), `Missing required file: ${label}`)
+            const stats = statSync(filePath)
+            assert.ok(stats.isFile() && stats.size > 0, `Expected non-empty file: ${label}`)
+            return stats.size
+          }
+
+          function findEntry(rootDir, targetName) {
+            for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
+              const fullPath = path.join(rootDir, entry.name)
+              if (entry.name === targetName) return fullPath
+              if (entry.isDirectory()) {
+                const hit = findEntry(fullPath, targetName)
+                if (hit) return hit
+              }
+            }
+            return null
+          }
+
+          const version = pkg.version
+          const executableName = `${builderConfig.executableName || builderConfig.productName}.exe`
+          const installerName = builderConfig.artifactName
+            .replaceAll("${version}", version)
+            .replaceAll("${arch}", "x64")
+            .replaceAll("${ext}", "exe")
+
+          const distDir = path.join(desktopDir, builderConfig.directories?.output || "dist")
+          const installerPath = path.join(distDir, installerName)
+          const installerSize = assertNonEmptyFile(installerPath, `dist/${installerName}`)
+          const installerDigest = sha256(installerPath)
+
+          // Build-time generated artifacts
+          assertNonEmptyFile(path.join(desktopDir, "build/installer-license.txt"), "build/installer-license.txt")
+          assertNonEmptyFile(path.join(desktopDir, "build/installer-license-utf16le.txt"), "build/installer-license-utf16le.txt")
+          assertNonEmptyFile(path.join(desktopDir, "src/terminal/bin/pwsh.exe"), "src/terminal/bin/pwsh.exe")
+          assertNonEmptyFile(path.join(desktopDir, "src/workspace-preload.cjs"), "src/workspace-preload.cjs")
+          const setupBinDir = path.join(desktopDir, "build/setup/bin")
+          assert.ok(existsSync(setupBinDir), "Missing build/setup/bin directory")
+          const setupExes = readdirSync(setupBinDir).filter((name) => name.toLowerCase().endsWith(".exe") && name.toLowerCase() !== "preview.exe")
+          assert.ok(setupExes.length > 0, "Expected compiled setup executable in build/setup/bin")
+          for (const exe of setupExes) assertNonEmptyFile(path.join(setupBinDir, exe), `build/setup/bin/${exe}`)
+
+          // Unpacked application layout
+          const unpackedDir = path.join(distDir, "win-unpacked")
+          const resourcesDir = path.join(unpackedDir, "resources")
+          assertNonEmptyFile(path.join(unpackedDir, executableName), `dist/win-unpacked/${executableName}`)
+          assertNonEmptyFile(path.join(resourcesDir, "app.asar"), "resources/app.asar")
+
+          const markerHit = findEntry(resourcesDir, TEST_BUILD_MARKER)
+          assert.equal(markerHit, null, `Test-build marker must not ship: ${markerHit}`)
+
+          // Sidecar and launcher parity
+          const sourceSidecar = path.join(desktopDir, ".runtime/openscience.exe")
+          const packedSidecar = path.join(resourcesDir, "sidecar/openscience.exe")
+          assertNonEmptyFile(sourceSidecar, ".runtime/openscience.exe")
+          assertNonEmptyFile(packedSidecar, "resources/sidecar/openscience.exe")
+          assert.equal(sha256(packedSidecar), sha256(sourceSidecar), "Packaged sidecar SHA-256 differs from .runtime/openscience.exe")
+
+          const sourceLauncher = path.join(desktopDir, "src/terminal/bin/pwsh.exe")
+          const packedLauncher = path.join(resourcesDir, "terminal/pwsh.exe")
+          assertNonEmptyFile(packedLauncher, "resources/terminal/pwsh.exe")
+          assert.equal(sha256(packedLauncher), sha256(sourceLauncher), "Packaged terminal launcher SHA-256 differs from build output")
+
+          // Legal and provenance notices
+          for (const noticeFile of ["LICENSE", "NOTICE", "TRADEMARKS.md"]) {
+            const src = path.join(repoRoot, noticeFile)
+            const dst = path.join(resourcesDir, noticeFile)
+            assertNonEmptyFile(src, noticeFile)
+            assertNonEmptyFile(dst, `resources/${noticeFile}`)
+            assert.equal(sha256(dst), sha256(src), `Packaged ${noticeFile} differs from repository root`)
+          }
+
+          // Optional collaboration extension and bundled Zod dependency
+          const coopSourceDir = path.join(desktopDir, "src/coop")
+          const coopPackedDir = path.join(resourcesDir, "coop")
+          const coopFiles = readdirSync(coopSourceDir).filter((name) => name.endsWith(".mjs") || name.endsWith(".md"))
+          assert.ok(coopFiles.length > 0, "No coop files found under src/coop")
+          for (const name of coopFiles) {
+            assertNonEmptyFile(path.join(coopPackedDir, name), `resources/coop/${name}`)
+          }
+          assertNonEmptyFile(path.join(coopPackedDir, "node_modules/zod/package.json"), "resources/coop/node_modules/zod/package.json")
+
+          // Unpacked offline visual libraries and manifest integrity
+          const visualLibDir = path.join(resourcesDir, "app.asar.unpacked/src/visual/lib")
+          const manifestPath = path.join(visualLibDir, "manifest.json")
+          assertNonEmptyFile(manifestPath, "resources/app.asar.unpacked/src/visual/lib/manifest.json")
+          const manifest = JSON.parse(readFileSync(manifestPath, "utf8"))
+          const manifestKeys = Object.keys(manifest)
+          assert.ok(manifestKeys.length > 0, "Visual library manifest is empty")
+          assert.ok(manifestKeys.some((key) => key.startsWith("licenses/")), "Visual library manifest is missing license entries")
+          for (const rel of manifestKeys) {
+            const entryPath = path.join(visualLibDir, rel)
+            assertNonEmptyFile(entryPath, `visual/lib/${rel}`)
+            assert.equal(sha256(entryPath), manifest[rel].sha256, `SHA-256 mismatch for visual/lib/${rel}`)
+          }
+
+          const summaryLines = [
+            "### Windows CI distribution check passed",
+            "",
+            `- Version: \`${version}\``,
+            `- Installer: \`desktop/dist/${installerName}\` (${(installerSize / 1024 / 1024).toFixed(2)} MiB)`,
+            `- Installer SHA-256: \`${installerDigest}\``,
+            `- Packaged executable: \`${executableName}\``,
+            `- Coop files verified: ${coopFiles.length}`,
+            `- Offline visual library entries verified: ${manifestKeys.length}`,
+            `- Signing: unsigned (\`OPENSCIENCE_DESKTOP_SIGNED=false\`)`,
+          ]
+          console.log(summaryLines.join("\n"))
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summaryLines.join("\n")}\n`, "utf8")
+          }
+          '@ | node --input-type=module
+
+      - name: Upload unsigned installer artifact (manual dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-installer-unsigned-${{ github.run_id }}
+          path: desktop/dist/*-Windows-x64.exe
+          if-no-files-found: error
+          retention-days: 3

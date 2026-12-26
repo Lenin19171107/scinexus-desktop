@@ -1,0 +1,26 @@
+export const productFacts = {
+  zh: {
+    agent: "模型理解问题，Agent 能按授权分步使用工具。输入框旁有「有风险时询问」「每次询问」「完全放开」三种审批设置。",
+    models: "项目模型菜单只列已接入且可见的模型。空列表点「去接入模型」，在「模型与推理」填兼容接口地址和密钥，勾选模型并保存。默认不接入 Ace 或环境变量密钥。",
+    workspace: "从「项目 → 新建项目」添加源文件夹，进入项目点「新建对话」。按 Ctrl+, 打开配置中心。关闭主窗口默认留在托盘。",
+    chat: "输入框旁可选模型。要先看方案，可以直接说“请先告诉我打算怎么做，等我确认”。填入提示词或语音转写后需自己发送。",
+    files: "「项目文件」长期保留，「对话临时目录」用于暂存。本地文件可选「在文件资源管理器中显示」或「复制路径」。删除项目记录会保留磁盘文件夹。",
+    tools: "「科研工具」可先只读检测，选择默认科研环境或当前项目 venv。确认「预览安装计划」后才可自动安装。命令使用 PowerShell 7。",
+    skills: "在「技能」页管理可复用的工作说明。需要时从输入框的引用菜单中只选与当前任务有关的那一项。普通问答不需要引用技能。",
+    team: "「多智能体协作」默认关闭，启用后需重启。支持角色导入和 Ctrl+Shift+K。工作区「子体」面板仅能向已核验成员发消息。退出会清空待发队列。",
+    context: "输入框旁的「上下文」显示上次实际模型的用量、剩余窗口、输出预留和自动压缩情况。缺失项显示「未知」。估算不用于计费，可「校准模型窗口」。",
+    results: "在「文件」中预览成果或导出对话。「新手教程」可进「科研示例」离线查看虚构案例。在「研究记录」中手动关联证据、标注局限、导出 Markdown 交接记录。文件存在不代表结论已核实。",
+  },
+  en: {
+    agent: "Models reason about questions. Agents can use tools. Approval choices by the input are Ask risky, Ask always and Full access.",
+    models: "Only visible connected models appear. If empty, choose Connect a model, enter an endpoint and key, select models and save. Ace and environment keys default off.",
+    workspace: "Projects → New project adds source folders. Open the project and choose New chat. Ctrl+, opens settings. Closing hides to tray by default.",
+    chat: "Choose a model near the input. You can ask for an outline and request a pause for confirmation. Review filled prompts or voice text before sending.",
+    files: "Project files persist. Session scratch is temporary. Use Reveal in File Explorer or Copy path. Removing a project record keeps its folder.",
+    tools: "Research tools checks the default or project environment. Review and confirm the installation plan first. Commands use PowerShell 7.",
+    skills: "Manage reusable instructions in Skills. Pick just the relevant one from the mention menu when needed. Ordinary questions need no skill.",
+    team: "Multi-agent starts off. Restart after enabling it. Subagents can message verified members only. Quitting clears queued messages.",
+    context: "Context usage shows the last model’s usage, remaining space, output reserve and auto-compaction. Missing data shows Unknown. Usage is estimated.",
+    results: "Files previews outputs. Tutorial offers fictional Research examples. Research record links evidence and exports a Markdown handoff. A file alone cannot verify a claim.",
+  },
+}

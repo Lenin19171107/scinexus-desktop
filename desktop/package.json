@@ -1,0 +1,34 @@
+{
+  "name": "openscience-enhanced",
+  "productName": "SciNexus",
+  "version": "0.4.0",
+  "description": "SciNexus · 科研枢纽 — a Windows 11 research workspace derived from OpenScience.",
+  "author": "Lenin19171107 and SciNexus contributors",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "prepare-app": "python script/runtime.py && node script/build-visual-libs.mjs --if-missing && node script/build-shell.mjs && node script/bridges.mjs && node script/installer-license.mjs && node script/build-setup.mjs",
+    "predist": "install-electron && npm run prepare-app",
+    "dist": "electron-builder --win nsis --x64 --config electron-builder.mjs --publish never",
+    "preview-setup": "node script/build-setup.mjs --preview",
+    "visual-libs": "node script/build-visual-libs.mjs",
+    "prestart": "npm run prepare-app"
+  },
+  "devDependencies": {
+    "d3": "7.9.2",
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3",
+    "katex": "0.19.1",
+    "mermaid": "12.4.1",
+    "molstar": "5.13.1",
+    "plotly.js-dist-min": "4.3.1",
+    "three": "0.187.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.9",
+    "zod": "4.1.8"
+  }
+}

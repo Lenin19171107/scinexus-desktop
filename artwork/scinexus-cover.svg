@@ -1,0 +1,516 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="coverTitle coverDesc">
+  <title id="coverTitle">SciNexus · 科研枢纽</title>
+  <desc id="coverDesc">SciNexus research agent workspace banner. Connecting models, tools, and research through one hub. Research Agent Workspace.</desc>
+
+  <defs>
+    <linearGradient id="backgroundBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E151F"/>
+      <stop offset="0.46" stop-color="#090E15"/>
+      <stop offset="1" stop-color="#06090F"/>
+    </linearGradient>
+
+    <radialGradient id="backgroundBlueGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#337EF2" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#255FB8" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#1D4F9F" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="backgroundSilverGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#DCEBFF" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#AFC9EB" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#AFC9EB" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="backgroundCornerGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="edgeVignette" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0.58" stop-color="#010307" stop-opacity="0"/>
+      <stop offset="1" stop-color="#010307" stop-opacity="0.56"/>
+    </radialGradient>
+
+    <linearGradient id="titleSilver" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#E9F2FC"/>
+      <stop offset="1" stop-color="#BBD5F5"/>
+    </linearGradient>
+
+    <linearGradient id="accentFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8AC5FF"/>
+      <stop offset="1" stop-color="#347DF0"/>
+    </linearGradient>
+
+    <linearGradient id="connectorFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A9C8F0" stop-opacity="0.1"/>
+      <stop offset="0.5" stop-color="#A9C8F0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#A9C8F0" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="bottomHairline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B8D0EF" stop-opacity="0.28"/>
+      <stop offset="0.72" stop-color="#8DB3E5" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8DB3E5" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="frameTopHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E8F1FD" stop-opacity="0"/>
+      <stop offset="0.42" stop-color="#E8F1FD" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#E8F1FD" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="markHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4C9BFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#4C9BFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="latticeFadeCenter" gradientUnits="userSpaceOnUse" cx="958" cy="318" r="370">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.68"/>
+      <stop offset="0.82" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="latticeMask" maskUnits="userSpaceOnUse" x="570" y="-80" width="800" height="800">
+      <rect x="588" y="-52" width="740" height="740" fill="url(#latticeFadeCenter)"/>
+    </mask>
+
+    <pattern id="fineLattice" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#9FC2EB" stroke-opacity="0.17" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.45" fill="#D8E9FF" fill-opacity="0.52"/>
+      <circle cx="22" cy="22" r="0.8" fill="#B5D3F8" fill-opacity="0.3"/>
+    </pattern>
+
+    <radialGradient id="coreHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5CA8FF" stop-opacity="0.55"/>
+      <stop offset="0.42" stop-color="#327DEE" stop-opacity="0.23"/>
+      <stop offset="1" stop-color="#2B6FD8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="coreOuterRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3F8FF" stop-opacity="0.92"/>
+      <stop offset="0.48" stop-color="#8EC5FF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#3769A6" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <linearGradient id="coreFill" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0" stop-color="#1E3A63"/>
+      <stop offset="0.48" stop-color="#17315B"/>
+      <stop offset="1" stop-color="#0D2142"/>
+    </linearGradient>
+
+    <linearGradient id="conduitGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7BBDFF" stop-opacity="0.76"/>
+      <stop offset="1" stop-color="#3786F7" stop-opacity="0.48"/>
+    </linearGradient>
+
+    <radialGradient id="hubHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5CA5FF" stop-opacity="0.3"/>
+      <stop offset="0.62" stop-color="#3C83EB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3C83EB" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="hubFill" x1="0.12" y1="0.08" x2="0.88" y2="0.92">
+      <stop offset="0" stop-color="#1A2B43"/>
+      <stop offset="0.55" stop-color="#101B2C"/>
+      <stop offset="1" stop-color="#0A111C"/>
+    </linearGradient>
+
+    <linearGradient id="hubRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1F7FF" stop-opacity="0.86"/>
+      <stop offset="0.5" stop-color="#8DC5FF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#315B8F" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="twigSilver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DCEBFC" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#7FA8DA" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <linearGradient id="twigBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8AC7FF" stop-opacity="0.66"/>
+      <stop offset="1" stop-color="#347DF0" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <radialGradient id="nodeSilver" cx="0.36" cy="0.3" r="0.72">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.52" stop-color="#D5E3F5"/>
+      <stop offset="1" stop-color="#7991AF"/>
+    </radialGradient>
+
+    <radialGradient id="nodeBlue" cx="0.36" cy="0.3" r="0.74">
+      <stop offset="0" stop-color="#E7F5FF"/>
+      <stop offset="0.46" stop-color="#75BAFF"/>
+      <stop offset="1" stop-color="#2A6DD5"/>
+    </radialGradient>
+
+    <radialGradient id="pulseHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#CFE7FF" stop-opacity="0.92"/>
+      <stop offset="0.42" stop-color="#55A4FF" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#3A8BFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="canvasClip">
+      <rect width="1280" height="640"/>
+    </clipPath>
+
+    <filter id="coreShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020812" flood-opacity="0.72"/>
+    </filter>
+
+    <filter id="hubShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020710" flood-opacity="0.62"/>
+    </filter>
+
+    <filter id="pillShadow" x="-40%" y="-80%" width="180%" height="260%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#02060D" flood-opacity="0.36"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#canvasClip)">
+    <!-- Atmospheric background -->
+    <rect width="1280" height="640" fill="url(#backgroundBase)"/>
+    <circle cx="958" cy="318" r="430" fill="url(#backgroundBlueGlow)"/>
+    <circle cx="1224" cy="40" r="350" fill="url(#backgroundSilverGlow)"/>
+    <circle cx="430" cy="710" r="460" fill="url(#backgroundCornerGlow)"/>
+
+    <!-- Faint concentric atmosphere in the upper-right corner -->
+    <g fill="none" stroke="#C4DCF8" stroke-opacity="0.055" stroke-width="1">
+      <circle cx="1252" cy="-12" r="210"/>
+      <circle cx="1252" cy="-12" r="316"/>
+      <circle cx="1252" cy="-12" r="446"/>
+    </g>
+
+    <!-- Rotated precision lattice, softened toward the edges -->
+    <g mask="url(#latticeMask)">
+      <g transform="rotate(-9 958 318)">
+        <rect x="552" y="-120" width="880" height="880" fill="url(#fineLattice)"/>
+      </g>
+    </g>
+
+    <!-- Instrument rings and orbital paths -->
+    <g fill="none" stroke-linecap="round">
+      <ellipse cx="958" cy="318" rx="314" ry="128" transform="rotate(-22 958 318)" stroke="#7AB2FF" stroke-opacity="0.15" stroke-width="1"/>
+      <ellipse cx="958" cy="318" rx="286" ry="112" transform="rotate(24 958 318)" stroke="#D6E7FC" stroke-opacity="0.075" stroke-width="1"/>
+      <circle cx="958" cy="318" r="184" stroke="#B8D6FA" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="1 10"/>
+      <circle cx="958" cy="318" r="254" stroke="#94BDF0" stroke-opacity="0.12" stroke-width="1"/>
+      <circle cx="958" cy="318" r="254" pathLength="100" stroke="#C4DEFA" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="13 87" stroke-dashoffset="-16"/>
+      <circle cx="958" cy="318" r="254" pathLength="100" stroke="#6DAEFF" stroke-opacity="0.4" stroke-width="1.4" stroke-dasharray="8 92" stroke-dashoffset="-57"/>
+      <circle cx="958" cy="318" r="278" pathLength="100" stroke="#BCD8FA" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="0.34 2.66"/>
+    </g>
+
+    <!-- Floating background network seeds -->
+    <g fill="none" stroke="#A8C9F1" stroke-opacity="0.17" stroke-width="1">
+      <path d="M704 112 L750 68 L818 58"/>
+      <path d="M1202 208 L1244 232 L1254 282"/>
+      <path d="M618 544 L660 588 L718 604"/>
+    </g>
+    <g fill="#C3DDFB" fill-opacity="0.44">
+      <circle cx="704" cy="112" r="2.2"/>
+      <circle cx="750" cy="68" r="1.6"/>
+      <circle cx="818" cy="58" r="1.8"/>
+      <circle cx="1202" cy="208" r="1.8"/>
+      <circle cx="1244" cy="232" r="2.2"/>
+      <circle cx="1254" cy="282" r="1.5"/>
+      <circle cx="618" cy="544" r="1.7"/>
+      <circle cx="660" cy="588" r="2.1"/>
+      <circle cx="718" cy="604" r="1.5"/>
+    </g>
+
+    <!-- ===================== Right: nexus constellation ===================== -->
+    <!-- Perimeter constellation links: Models -->
+    <g fill="none" stroke-linecap="round" stroke-width="1.05">
+      <g stroke="url(#twigSilver)" stroke-opacity="0.58">
+        <path d="M868 104 Q874 72 892 52"/>
+        <path d="M892 52 Q954 26 1016 46"/>
+        <path d="M1016 46 Q1048 62 1064 88"/>
+        <path d="M1064 88 Q1080 120 1086 150"/>
+        <path d="M1086 150 Q1068 172 1040 186"/>
+        <path d="M852 154 Q850 128 868 104"/>
+      </g>
+      <g stroke="url(#twigBlue)" stroke-opacity="0.62">
+        <path d="M868 104 Q874 72 892 52"/>
+        <path d="M1016 46 Q1048 62 1064 88"/>
+        <path d="M1086 150 Q1068 172 1040 186"/>
+      </g>
+    </g>
+
+    <!-- Spokes: Models to hub -->
+    <g fill="none" stroke="url(#twigSilver)" stroke-width="1.25" stroke-linecap="round">
+      <path d="M958 134 Q914 124 868 104"/>
+      <path d="M958 134 Q924 96 892 52"/>
+      <path d="M958 134 Q986 86 1016 46"/>
+      <path d="M958 134 Q1016 102 1064 88"/>
+      <path d="M958 134 Q1030 144 1086 150"/>
+      <path d="M958 134 Q1002 166 1040 186"/>
+      <path d="M958 134 Q902 154 852 154"/>
+    </g>
+
+    <!-- Perimeter constellation links: Tools -->
+    <g fill="none" stroke-linecap="round" stroke-width="1.05">
+      <g stroke="url(#twigSilver)" stroke-opacity="0.58">
+        <path d="M702 354 Q678 374 664 402"/>
+        <path d="M664 402 Q662 436 676 462"/>
+        <path d="M676 462 Q686 492 714 516"/>
+        <path d="M714 516 Q748 540 782 552"/>
+        <path d="M782 552 Q820 548 848 524"/>
+        <path d="M848 524 Q872 494 872 458"/>
+      </g>
+      <g stroke="url(#twigBlue)" stroke-opacity="0.62">
+        <path d="M664 402 Q662 436 676 462"/>
+        <path d="M714 516 Q748 540 782 552"/>
+        <path d="M848 524 Q872 494 872 458"/>
+      </g>
+    </g>
+
+    <!-- Spokes: Tools to hub -->
+    <g fill="none" stroke="url(#twigSilver)" stroke-width="1.25" stroke-linecap="round">
+      <path d="M799 410 Q750 388 702 354"/>
+      <path d="M799 410 Q730 410 664 402"/>
+      <path d="M799 410 Q736 434 676 462"/>
+      <path d="M799 410 Q754 466 714 516"/>
+      <path d="M799 410 Q792 482 782 552"/>
+      <path d="M799 410 Q828 468 848 524"/>
+      <path d="M799 410 Q838 430 872 458"/>
+    </g>
+
+    <!-- Perimeter constellation links: Research -->
+    <g fill="none" stroke-linecap="round" stroke-width="1.05">
+      <g stroke="url(#twigSilver)" stroke-opacity="0.58">
+        <path d="M1090 326 Q1138 314 1184 324"/>
+        <path d="M1184 324 Q1212 342 1228 376"/>
+        <path d="M1228 376 Q1234 414 1226 446"/>
+        <path d="M1226 446 Q1214 484 1188 510"/>
+        <path d="M1188 510 Q1160 540 1126 554"/>
+        <path d="M1126 554 Q1090 540 1060 508"/>
+      </g>
+      <g stroke="url(#twigBlue)" stroke-opacity="0.62">
+        <path d="M1184 324 Q1212 342 1228 376"/>
+        <path d="M1226 446 Q1214 484 1188 510"/>
+        <path d="M1126 554 Q1090 540 1060 508"/>
+      </g>
+    </g>
+
+    <!-- Spokes: Research to hub -->
+    <g fill="none" stroke="url(#twigSilver)" stroke-width="1.25" stroke-linecap="round">
+      <path d="M1117 410 Q1152 358 1184 324"/>
+      <path d="M1117 410 Q1182 392 1228 376"/>
+      <path d="M1117 410 Q1176 424 1226 446"/>
+      <path d="M1117 410 Q1162 462 1188 510"/>
+      <path d="M1117 410 Q1122 482 1126 554"/>
+      <path d="M1117 410 Q1086 462 1060 508"/>
+      <path d="M1117 410 Q1108 362 1090 326"/>
+    </g>
+
+    <!-- Star nodes -->
+    <g>
+      <g fill="url(#nodeBlue)">
+        <circle cx="868" cy="104" r="6.2"/>
+        <circle cx="1016" cy="46" r="5"/>
+        <circle cx="1040" cy="186" r="5"/>
+        <circle cx="702" cy="354" r="6.4"/>
+        <circle cx="782" cy="552" r="5.6"/>
+        <circle cx="872" cy="458" r="5.4"/>
+        <circle cx="1184" cy="324" r="6.4"/>
+        <circle cx="1126" cy="554" r="5.6"/>
+      </g>
+      <g fill="url(#nodeSilver)">
+        <circle cx="892" cy="52" r="4.2"/>
+        <circle cx="1064" cy="88" r="6.6"/>
+        <circle cx="1086" cy="150" r="4.2"/>
+        <circle cx="852" cy="154" r="4.5"/>
+        <circle cx="664" cy="402" r="4.3"/>
+        <circle cx="676" cy="462" r="6.8"/>
+        <circle cx="714" cy="516" r="4.2"/>
+        <circle cx="848" cy="524" r="4.6"/>
+        <circle cx="1090" cy="326" r="4.4"/>
+        <circle cx="1228" cy="376" r="4.2"/>
+        <circle cx="1226" cy="446" r="6.6"/>
+        <circle cx="1188" cy="510" r="4.6"/>
+        <circle cx="1060" cy="508" r="4.8"/>
+      </g>
+      <g fill="none" stroke="#D8EAFF" stroke-opacity="0.3" stroke-width="0.9">
+        <circle cx="868" cy="104" r="10.5"/>
+        <circle cx="702" cy="354" r="10.8"/>
+        <circle cx="676" cy="462" r="11.2"/>
+        <circle cx="1184" cy="324" r="10.8"/>
+        <circle cx="1226" cy="446" r="11"/>
+      </g>
+    </g>
+
+    <!-- Domain hubs -->
+    <!-- Models hub -->
+    <g>
+      <circle cx="958" cy="134" r="46" fill="url(#hubHalo)"/>
+      <g filter="url(#hubShadow)">
+        <circle cx="958" cy="134" r="30" fill="url(#hubFill)" stroke="url(#hubRim)" stroke-width="1.4"/>
+        <circle cx="958" cy="134" r="23.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="1"/>
+      </g>
+      <g fill="none" stroke="#B8DBFF" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M958 123.4 L967.2 128.7 V139.3 L958 144.6 L948.8 139.3 V128.7 Z" fill="#4B97FF" fill-opacity="0.14" stroke-width="1.35"/>
+        <path d="M948.8 128.7 L958 134 L967.2 128.7 M958 134 V144.6" stroke-opacity="0.72" stroke-width="1.1"/>
+      </g>
+      <circle cx="958" cy="134" r="2.1" fill="#DDF0FF"/>
+    </g>
+
+    <!-- Tools hub -->
+    <g>
+      <circle cx="799" cy="410" r="46" fill="url(#hubHalo)"/>
+      <g filter="url(#hubShadow)">
+        <circle cx="799" cy="410" r="30" fill="url(#hubFill)" stroke="url(#hubRim)" stroke-width="1.4"/>
+        <circle cx="799" cy="410" r="23.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="1"/>
+      </g>
+      <g fill="none" stroke="#B8DBFF" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M789 400.5 H809 M789 410 H809 M789 419.5 H809" stroke-opacity="0.72" stroke-width="1.35"/>
+        <circle cx="804" cy="400.5" r="2.4" fill="#13233A" stroke="#9ED0FF" stroke-width="1.25"/>
+        <circle cx="794.5" cy="410" r="2.4" fill="#13233A" stroke="#9ED0FF" stroke-width="1.25"/>
+        <circle cx="800.5" cy="419.5" r="2.4" fill="#13233A" stroke="#9ED0FF" stroke-width="1.25"/>
+      </g>
+    </g>
+
+    <!-- Research hub -->
+    <g>
+      <circle cx="1117" cy="410" r="46" fill="url(#hubHalo)"/>
+      <g filter="url(#hubShadow)">
+        <circle cx="1117" cy="410" r="30" fill="url(#hubFill)" stroke="url(#hubRim)" stroke-width="1.4"/>
+        <circle cx="1117" cy="410" r="23.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.095" stroke-width="1"/>
+      </g>
+      <g fill="none" stroke="#B8DBFF" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1105.2 402.8 Q1111 400.2 1117 405 Q1123 400.2 1128.8 402.8 V418.6 Q1123 416 1117 420.8 Q1111 416 1105.2 418.6 Z" fill="#4B97FF" fill-opacity="0.14" stroke-width="1.3"/>
+        <path d="M1117 405 V420.8" stroke-opacity="0.76" stroke-width="1.1"/>
+      </g>
+    </g>
+
+    <!-- Luminous conduits -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#3D8CFF" stroke-opacity="0.2" stroke-width="12">
+        <path d="M958 180 V250"/>
+        <path d="M842 387 Q870 372 900 354"/>
+        <path d="M1074 386 Q1042 371 1016 354"/>
+      </g>
+      <g stroke="url(#conduitGlow)" stroke-opacity="0.74" stroke-width="2.6">
+        <path d="M958 170 V254"/>
+        <path d="M834 391 Q870 370 903 351"/>
+        <path d="M1082 391 Q1046 371 1013 351"/>
+      </g>
+      <g stroke="#CFE7FF" stroke-opacity="0.74" stroke-width="1.05" stroke-dasharray="2 7">
+        <path d="M958 170 V254"/>
+        <path d="M834 391 Q870 370 903 351"/>
+        <path d="M1082 391 Q1046 371 1013 351"/>
+      </g>
+      <g>
+        <circle cx="958" cy="199" r="10" fill="url(#pulseHalo)"/>
+        <circle cx="958" cy="199" r="2.3" fill="#F4FAFF"/>
+        <circle cx="870" cy="370" r="10" fill="url(#pulseHalo)"/>
+        <circle cx="870" cy="370" r="2.3" fill="#F4FAFF"/>
+        <circle cx="1046" cy="371" r="10" fill="url(#pulseHalo)"/>
+        <circle cx="1046" cy="371" r="2.3" fill="#F4FAFF"/>
+      </g>
+    </g>
+
+    <!-- Central nexus core -->
+    <g>
+      <circle cx="958" cy="318" r="132" fill="url(#coreHalo)"/>
+      <circle cx="958" cy="318" r="84" fill="none" stroke="#B5D5FA" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 8"/>
+      <circle cx="958" cy="318" r="64" fill="none" stroke="url(#coreOuterRing)" stroke-width="1.35"/>
+      <path d="M979.9 257.9 A64 64 0 0 1 1018.1 296.1" fill="none" stroke="#7DBEFF" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M922.7 355.5 A64 64 0 0 1 900.1 326.3" fill="none" stroke="#BFDEFA" stroke-opacity="0.72" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="896.1" cy="291.1" r="2.3" fill="#E8F4FF"/>
+      <circle cx="1021.2" cy="346.8" r="1.8" fill="#7BBFFF"/>
+
+      <g filter="url(#coreShadow)">
+        <path d="M958 273 L997.1 295.5 V340.5 L958 363 L918.9 340.5 V295.5 Z" fill="url(#coreFill)" stroke="url(#coreOuterRing)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M958 282.5 L988.8 300.3 V335.7 L958 353.5 L927.2 335.7 V300.3 Z" fill="none" stroke="#7FBBFF" stroke-opacity="0.2" stroke-width="1"/>
+      </g>
+
+      <g>
+        <path d="M958 318 L958 300.5 M958 318 L973.1 326.7 M958 318 L942.9 326.7" fill="none" stroke="#A6D1FF" stroke-opacity="0.86" stroke-width="1.35" stroke-linecap="round"/>
+        <circle cx="958" cy="318" r="12" fill="#4C9BFF" fill-opacity="0.18"/>
+        <circle cx="958" cy="300.5" r="3.2" fill="#E4F1FF"/>
+        <circle cx="973.1" cy="326.7" r="3.2" fill="#BFE0FF"/>
+        <circle cx="942.9" cy="326.7" r="3.2" fill="#8DC7FF"/>
+        <circle cx="958" cy="318" r="4.3" fill="#F2FAFF" stroke="#3C8BFA" stroke-width="1.8"/>
+      </g>
+    </g>
+
+    <!-- ===================== Left: brand and message ===================== -->
+    <!-- Original three-node nexus mark -->
+    <g>
+      <circle cx="90" cy="89" r="21" fill="url(#markHalo)"/>
+      <path d="M90 78 L79.5 95.5 L100.5 95.5 Z M90 78 V89 M79.5 95.5 L90 89 L100.5 95.5" fill="none" stroke="#B9D6F9" stroke-opacity="0.78" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="90" cy="78" r="3.4" fill="#F4F9FF"/>
+      <circle cx="79.5" cy="95.5" r="3" fill="#B8D4F5"/>
+      <circle cx="100.5" cy="95.5" r="3" fill="#62ABFF"/>
+      <circle cx="90" cy="89" r="2.3" fill="#E8F6FF" stroke="#3786F6" stroke-width="1.2"/>
+    </g>
+
+    <!-- Eyebrow -->
+    <text x="116" y="92" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="3.1" fill="#91A9C4">RESEARCH AGENT WORKSPACE</text>
+    <circle cx="466" cy="87.5" r="2.2" fill="#6CB4FF"/>
+
+    <!-- Brand title -->
+    <text x="72" y="213" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="100" font-weight="700" letter-spacing="-2.8" fill="url(#titleSilver)">SciNexus</text>
+
+    <!-- Chinese brand name -->
+    <text x="76" y="267" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="42" font-weight="700" letter-spacing="5" fill="#E8F0F9">科研枢纽</text>
+    <circle cx="278" cy="254" r="4.4" fill="url(#accentFade)"/>
+
+    <!-- Core proposition -->
+    <rect x="76" y="306" width="46" height="3" rx="1.5" fill="url(#accentFade)"/>
+    <text x="76" y="352" font-family="'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif" font-size="30" font-weight="600" letter-spacing="1.4" fill="#EEF4FB"><tspan fill="#7EBCFF">连接</tspan><tspan>模型、工具与研究</tspan></text>
+
+    <!-- Short English line -->
+    <text x="76" y="400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="400" letter-spacing="0.15" fill="#A9B9CB">Bring models, tools, and research into one workspace.</text>
+
+    <!-- Three connected focus pills -->
+    <g filter="url(#pillShadow)">
+      <rect x="76" y="443" width="118" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.038" stroke="#C4DAF5" stroke-opacity="0.2" stroke-width="1"/>
+      <rect x="226" y="443" width="108" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.038" stroke="#C4DAF5" stroke-opacity="0.2" stroke-width="1"/>
+      <rect x="366" y="443" width="136" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.038" stroke="#C4DAF5" stroke-opacity="0.2" stroke-width="1"/>
+    </g>
+    <g fill="none" stroke="url(#connectorFade)" stroke-width="1">
+      <path d="M194 462 H226"/>
+      <path d="M334 462 H366"/>
+    </g>
+    <g>
+      <circle cx="210" cy="462" r="5.5" fill="#4C9BFF" fill-opacity="0.14"/>
+      <circle cx="210" cy="462" r="2.6" fill="#62ADFF"/>
+      <circle cx="350" cy="462" r="5.5" fill="#4C9BFF" fill-opacity="0.14"/>
+      <circle cx="350" cy="462" r="2.6" fill="#62ADFF"/>
+    </g>
+
+    <!-- Models pill icon and label -->
+    <g fill="none" stroke="#8BC6FF" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M98 454.5 L104.6 458.3 V465.7 L98 469.5 L91.4 465.7 V458.3 Z" fill="#4C9BFF" fill-opacity="0.16" stroke-width="1.25"/>
+      <path d="M91.4 458.3 L98 462 L104.6 458.3 M98 462 V469.5" stroke-opacity="0.68" stroke-width="1"/>
+    </g>
+    <text x="114" y="466.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.35" fill="#DCE8F5">MODELS</text>
+
+    <!-- Tools pill icon and label -->
+    <g fill="none" stroke="#A8D0FA" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M241.5 457.8 H254.5 M241.5 462 H254.5 M241.5 466.2 H254.5" stroke-opacity="0.72" stroke-width="1.15"/>
+      <circle cx="251.8" cy="457.8" r="1.7" fill="#13233A" stroke-width="1.1"/>
+      <circle cx="245.7" cy="462" r="1.7" fill="#13233A" stroke-width="1.1"/>
+      <circle cx="250.4" cy="466.2" r="1.7" fill="#13233A" stroke-width="1.1"/>
+    </g>
+    <text x="264" y="466.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.35" fill="#DCE8F5">TOOLS</text>
+
+    <!-- Research pill icon and label -->
+    <g fill="none" stroke="#9CCBFF" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M379 457 Q384 455 388.5 458.8 Q393 455 398 457 V467.7 Q393 465.2 388.5 468.8 Q384 465.2 379 467.7 Z" fill="#4C9BFF" fill-opacity="0.14" stroke-width="1.25"/>
+      <path d="M388.5 458.8 V468.8" stroke-opacity="0.72" stroke-width="1"/>
+    </g>
+    <text x="405" y="466.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.35" fill="#DCE8F5">RESEARCH</text>
+
+    <!-- Footer caption -->
+    <rect x="76" y="529" width="478" height="1" fill="url(#bottomHairline)"/>
+    <text x="76" y="575" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.15" fill="#7A90A9">MODELS  ·  TOOLS  ·  RESEARCH  ·  CONNECTED</text>
+
+    <!-- Subtle vignette and inset frame -->
+    <rect width="1280" height="640" fill="url(#edgeVignette)"/>
+    <rect x="18" y="18" width="1244" height="604" rx="28" fill="none" stroke="#D9E8FA" stroke-opacity="0.13" stroke-width="1"/>
+    <path d="M78 18 H488" fill="none" stroke="url(#frameTopHighlight)" stroke-width="1.2"/>
+    <path d="M1156 622 H1212" fill="none" stroke="url(#frameTopHighlight)" stroke-width="1.2" transform="rotate(180 1184 622)"/>
+  </g>
+</svg>

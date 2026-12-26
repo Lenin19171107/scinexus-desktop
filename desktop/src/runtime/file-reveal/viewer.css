@@ -1,0 +1,65 @@
+/* Folder button injected next to the file viewer's File actions trigger. */
+.os-reveal-folder-slot {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.os-reveal-folder-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--atlas-radius-xs, 4px);
+  background: transparent;
+  color: var(--color-text-muted, var(--text-weak, #71717a));
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color .14s ease, color .14s ease, box-shadow .14s ease;
+}
+
+.os-reveal-folder-btn > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  pointer-events: none;
+}
+
+.os-reveal-folder-btn:hover:not(:disabled) {
+  background: var(--color-bg-elevated, var(--color-bg-subtle, rgba(127, 127, 127, .14)));
+  color: var(--color-text, var(--text-strong, #f5f5f5));
+}
+
+.os-reveal-folder-btn:active:not(:disabled) {
+  background: var(--color-bg-subtle, rgba(127, 127, 127, .16));
+}
+
+.os-reveal-folder-btn:focus-visible {
+  outline: 2px solid var(--color-focus, #3b82f6);
+  outline-offset: 2px;
+}
+
+.os-reveal-folder-btn:disabled {
+  cursor: default;
+  opacity: .45;
+  background: transparent;
+}
+
+.os-reveal-folder-btn:disabled:hover {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-reveal-folder-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,455 @@
+SciNexus · 科研枢纽 (formerly OpenScience Enhanced / OpenScience 科研增强版)
+
+An independently maintained Windows 11 x64 community edition derived from
+Synthetic Sciences' OpenScience 2.0.156. The desktop shell, packaging, setup
+window, launcher, preload bridges, translations, research settings, skills,
+collaboration layer, examples, and project controls have been modified or added
+by Lenin19171107 and SciNexus contributors. This project is not an official
+upstream release and is not affiliated with, sponsored by, or endorsed by
+Synthetic Sciences or Magpie (喜鹊).
+
+Upstream source: https://github.com/synthetic-sciences/openscience/tree/v2.0.156
+Independent public repositories (2026-12-26 formal release):
+  - Desktop (v0.4.0): https://github.com/Lenin19171107/scinexus-desktop
+  - Windows installer (unsigned): https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.0/SciNexus-0.4.0-Windows-x64.exe
+  - Companion Magpie Agent plugin (v0.2.0): https://github.com/Lenin19171107/magpie-agent-scinexus
+  - Magpie plugin entry: https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus
+
+The matching OpenScience 2.0.156 Windows x64 CLI/sidecar runtime is obtained
+from the official upstream release and SHA-256 verified at build time. Electron
+and Chromium notices accompany the packaged application. The application also
+uses electron-updater (MIT) and Zod (MIT); their license texts are noted below
+and accompany the packaged resources. See TRADEMARKS.md for trademark, brand
+provenance, compatibility identifier, and intellectual property notices.
+
+--------------------------------------------------------------------------------
+本版修改说明与补充声明 / Modifications and Supplemental Notices in This Edition
+--------------------------------------------------------------------------------
+
+[中文说明]
+
+**SciNexus · 科研枢纽**（原 `OpenScience 科研增强版` / `OpenScience Enhanced`，当前正式版
+**`v0.4.0`**，2026-12-26，未进行 Authenticode 代码签名；Windows 11 x64 安装包
+`SciNexus-0.4.0-Windows-x64.exe`；配套喜鹊 Agent 插件 **`v0.2.0`**，
+`magpie-agent-scinexus-0.2.0.zip`）是基于
+Synthetic Sciences 上游 **OpenScience 2.0.156**
+（https://github.com/synthetic-sciences/openscience/tree/v2.0.156）按 Apache-2.0 许可
+独立维护的 Windows 11 x64 社区衍生版，非上游官方产品，与 Synthetic Sciences 或喜鹊
+（Magpie）无隶属、合作或背书关系。
+
+所有被本版修改过的上游源码、样式、脚本与页面文件（除 JSON 与二进制图标资源外）均在
+各自文件头标明修改来源与改动说明；无法写入注释的 JSON 文件在此单独登记。
+
+一、保留的技术兼容标识（仅供原地升级与数据兼容，不代表上游背书）
+- Windows 应用标识（`appId`）：`org.openscienceenhanced.desktop`
+- 原 npm 内部包名：`openscience-enhanced`
+- 独立应用数据目录（`profile`）：`%APPDATA%\OpenScience Enhanced`（`desktop/src/profile.mjs`）
+- 喜鹊 Agent ID：`openscience-enhanced`
+- 喜鹊连接配置路径与内部提供商 ID：`~/.config/openscience-enhanced/magpie.json`、`ose-magpie`
+- 上游命令行与环境变量名：`openscience.exe`、`OPENSCIENCE_*`（固定 `v2.0.156` 运行时）
+
+二、对照上游 `openscience-2.0.156` 的修改与新增范围
+
+1. 仓库根目录（/）
+   - 新增：`TRADEMARKS.md`（商标、品牌来源、兼容标识与知识产权声明）、`SECURITY.md`
+     （安全边界与私密反馈说明）、`README.en.md`、`CONTRIBUTING.md`、`CHANGELOG.md`
+     （按本版变更独立维护），以及本文件中的“本版修改说明与补充声明”。
+   - 保留：完整保留上游 `LICENSE`（Apache-2.0，内容一致）以及下方上游 `NOTICE` 全文与
+     所有第三方归属声明。
+   - 未镜像的上游目录：上游 `backend/`、`evals/`、`tooling/`、`assets/`、`frontend/ui/`、
+     `frontend/workspace/`、`frontend/landing/`、`frontend/docs/`、`.husky/` 与
+     `.openscience/` 源码未包含在本仓库中；配套的 `v2.0.156` Windows x64 CLI/sidecar
+     可执行文件由 `desktop/script/runtime.py` 在构建时从上游官方 Release 获取并作 SHA-256
+     校验（`7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`）。
+
+2. `artwork/`（本版原创品牌资产）
+   - 本公开仓库仅包含 SciNexus 原创图形：`scinexus.svg`、`scinexus-24.svg`、
+     `scinexus-small.svg`、`scinexus-cover.svg`、`build-icons.cjs`、`preview.png`、
+     `README.md` 及 `exports/scinexus-*.png`（深色银边圆角方块内含白银网络“N”形连线、
+     蓝色枢纽与连接节点，寓意“连接模型、工具与研究”，不复用上游原子标志或喜鹊官方标志）。
+   - 旧版 `0.1.0`–`0.3.0` 本地预览曾使用的原子衍生过渡稿（`openscience-mark*.svg` 与
+     `archive/0.1.1-verdigris/`）未纳入本公开仓库。
+
+3. `desktop/`（衍生自上游 `frontend/desktop/`）
+   - `desktop/` 根目录与 `desktop/build/`：
+     - 修改上游文件：`package.json`、`electron-builder.mjs`、`README.md`、`build/icon.ico`、
+       `build/icon.png`（配置 `SciNexus` 展示名、保留 `appId`
+       `org.openscienceenhanced.desktop` 与内部包名 `openscience-enhanced`、Windows 11 x64
+       NSIS 打包，并随包复制 `LICENSE`、`NOTICE`、`TRADEMARKS.md`）。
+     - 新增：`desktop/brand.json`（JSON 无注释文件，在此单独登记：集中定义 `SciNexus` /
+       `科研枢纽`、仓库信息及兼容标识，由构建配置读取）。
+     - 未改动保留：`windows-signing.mjs`。上游 macOS 文件（`build/entitlements.mac.plist`、
+       `build/icon.icns`）未纳入本 Windows 公开仓库。
+     - 自写组件：`desktop/build/setup/` 下的安装窗口源码（C# 5 + XAML，未复制第三方代码）
+       通过 `build/installer-OpenScience.nsh` 接入 NSIS，启动失败时回退原生页面。
+   - `desktop/script/`：
+     - 修改上游文件：`build-visual-libs.mjs`。
+     - 新增：`runtime.py`、`build-shell.mjs`、`build-setup.mjs`、`bridges.mjs`、
+       `installer-license.mjs`、`gallery.mjs`。
+     - 上游其余测试/冒烟脚本未纳入本公开仓库。
+   - `desktop/src/`：
+     - 修改上游文件：`main.mjs`、`preload.cjs`。
+     - 新增：独立档案与默认 BYOK 配置（`profile.mjs`，显式复用旧目录
+       `%APPDATA%\OpenScience Enhanced`）、草稿策略（`draft-policy.mjs`）、环境变量密钥
+       默认过滤（`provider-env.mjs`，从 `v2.0.156` 运行时内置目录提取 324 个变量名，不含
+       密钥值）、喜鹊默认模型注入（`magpie-defaults.mjs`）、上下文用量与子体只读/控制桥接
+       （`context-usage.mjs`、`worker-control.mjs`、`worker-inspect.mjs`）、模型选择器过滤
+       （`model-picker.mjs`）及中文化、入口卡片、文件定位、非破坏性项目删除、技能提及、
+       会话导出与通用语音转写后端模块（`zh-*.mjs`）。
+     - 未改动保留上游基础模块：`appearance.mjs`、`launch-guard.mjs`、`launch-switches.mjs`、
+       `local-sender.mjs`、`log-path.mjs`、`remote-workspace.mjs`、`runtime-disposal.mjs`、
+       `service-health.mjs`、`service-port.mjs`、`update-*.mjs`、`updater.mjs` 等。
+   - `desktop/src/bridge/`、`desktop/src/center/`、`desktop/src/coop/`、`desktop/src/skills/`、
+     `desktop/src/terminal/`、`desktop/src/runtime/`（本版新增）：
+     - 隔离 preload 桥接、深色本地配置中心（新手教程与离线入门、科研示例、桌面设置、模型与
+       推理、多智能体协作、研究记录、科研工具、技能、语音输入、更新与关于/声明弹窗）、
+       喜鹊连接监听（`center/magpie-connection.mjs`）、可选 Model-Coop 协作插件、公共科研
+       工作流技能模板（`skills/public/ose-*`）、自写 PowerShell 7 启动器源码
+       （`terminal/launcher.cs`，以 Windows 自带 .NET Framework `csc.exe` 编译为 `pwsh.exe`
+       启动器，不随包分发微软 PowerShell 二进制）与工作区注入脚本/样式。
+   - `desktop/src/splash/`：
+     - 修改上游文件：`splash.html`、`splash.css`、`splash.js`、`theme.json`。
+     - 移除上游文件：`atom-loader-fallback.css`、`synsci-loader.js`。
+     - 新增：`brand.svg`、`theme.css`。
+     - 单独登记（JSON 无注释文件）：`desktop/src/splash/theme.json` —— 修改启动页配色为
+       中性深灰与科技蓝。
+   - `desktop/src/visual/`：
+     - 仅修改上游 `launch.mjs`（加载 `workspace-preload.cjs`），其余离线视觉引擎模块原样保留。
+
+4. `docs/`、`examples/` 与 `.github/`（本版新增）
+   - 中英文使用指南、Windows 环境指南、隐私说明与演示图（`docs/`）；完全虚构的离线
+     Python 标准库教学示例（`examples/seedling-trial/`）；双语 Issue 模板（含安装/模型兼容
+     模板与 `config.yml`）、PR 模板、Dependabot 配置与 Windows CI 工作流（`.github/`）。
+
+三、上游 `NOTICE` 完整性核对与补充第三方声明
+
+对照本桌面包实际依赖与构建产物，以下第三方组件在上游原始 `NOTICE` 中未单独列出或由
+本版新增，特在此补充登记（下方上游 `NOTICE` 原文保持逐字不变）：
+
+1. **Electron 44.5.1**（MIT License）与 **Chromium**
+   - Copyright (c) Electron contributors / Copyright (c) 2013-2020 GitHub Inc.
+   - 说明：Electron 与 Chromium 为上游及本版共用的桌面运行框架，上游 `NOTICE` 未单列其条款。
+     完整许可文本随 Electron 分发包提供（`LICENSE` 与 `LICENSES.chromium.html`）。
+2. **electron-updater 6.8.9**（MIT License）
+   - Copyright (c) 2015 Loopline Systems（`package.json` 作者字段为 Vladimir Krivosheev）
+   - 说明：同时声明于上游 `frontend/desktop/package.json` 与本版 `desktop/package.json`，
+     上游 `NOTICE` 未单列。MIT 许可全文随依赖包 `node_modules/electron-updater/LICENSE` 提供。
+3. **Zod 4.1.8**（MIT License）
+   - Copyright (c) 2025 Colin McDonnell
+   - 说明：由本版新增，用于协作插件参数校验，打包至 `resources/coop/node_modules/zod`，
+     随附其原始 `LICENSE`。
+4. **离线视觉引擎许可核对**（构建时生成至 `desktop/src/visual/lib/licenses/`）
+   - 本干净源码仓库不提交构建生成目录；执行 `npm run visual-libs` / `npm run prepare-app` 时
+     由 `desktop/script/build-visual-libs.mjs` 从锁定版本 `node_modules` 复制以下 7 份许可文件，
+     与下方上游 `NOTICE`「Visual engine libraries」一致并随安装包以 `asarUnpack` 分发：
+     `d3-LICENSE`（7.9.2，ISC）、`katex-LICENSE`（0.19.1，MIT）、
+     `mermaid-LICENSE`（12.4.1，MIT）、`mermaid-THIRD_PARTY_NOTICES`（含 Pele，MIT）、
+     `molstar-LICENSE`（5.13.1，MIT）、`plotly.js-LICENSE`（4.3.1，MIT）、
+     `three-LICENSE`（0.187.0，MIT）。
+5. **仅存在于上游仓库/官网的归属条目**
+   - 下方上游 `NOTICE` 提及的 `backend/cli/skills/ATTRIBUTION.md`、官网/文档字体 OFL 文本及
+     `CookieConsent 3.3.0` 仅存在于上游源码树或相应上游产物中，未镜像到本桌面源码仓库。
+     打包的 `v2.0.156` 上游 CLI 可执行文件及其内置组件（如 `unpdf`、`pdf.js` 及内置技能）
+     仍受上游 `NOTICE` 中对应第三方许可约束。
+
+[English Description]
+
+**SciNexus** (Chinese: **科研枢纽**, formerly **OpenScience Enhanced**; formal release
+**`v0.4.0`**, 2026-12-26, unsigned Windows 11 x64 installer
+`SciNexus-0.4.0-Windows-x64.exe`; companion Magpie Agent plugin **`v0.2.0`**,
+`magpie-agent-scinexus-0.2.0.zip`) is an independently maintained Windows 11 x64 community edition derived from
+Synthetic Sciences' **OpenScience 2.0.156**
+(https://github.com/synthetic-sciences/openscience/tree/v2.0.156) under Apache-2.0. It is not
+an official upstream release and has no affiliation with or endorsement from Synthetic Sciences
+or Magpie.
+
+Every upstream source, style, script, or markup file modified in this edition carries a header
+modification notice (excluding JSON files and binary image/icon assets). Comment-free JSON files
+are explicitly registered below.
+
+1. Preserved technical compatibility identifiers (for in-place upgrade and data compatibility
+   only; they do not imply upstream endorsement)
+   - Windows `appId`: `org.openscienceenhanced.desktop`
+   - Original internal npm package name: `openscience-enhanced`
+   - Profile directory: `%APPDATA%\OpenScience Enhanced` (`desktop/src/profile.mjs`)
+   - Magpie Agent ID: `openscience-enhanced`
+   - Magpie config path and internal provider ID: `~/.config/openscience-enhanced/magpie.json`,
+     `ose-magpie`
+   - Upstream CLI and environment variable names: `openscience.exe`, `OPENSCIENCE_*` (pinned
+     `v2.0.156` runtime)
+
+2. Summary of modifications and additions relative to upstream `openscience-2.0.156`
+   - Root (`/`): Added `TRADEMARKS.md`, `SECURITY.md`, `README.en.md`, `CONTRIBUTING.md`,
+     `CHANGELOG.md`, and this supplemental section. Preserved upstream `LICENSE` (Apache-2.0,
+     exact match) and the full verbatim upstream `NOTICE` below. Upstream directories
+     `backend/`, `evals/`, `tooling/`, `assets/`, `frontend/ui/`, `frontend/workspace/`,
+     `frontend/landing/`, `frontend/docs/`, `.husky/`, and `.openscience/` are not mirrored;
+     `desktop/script/runtime.py` downloads and SHA-256 verifies the official `v2.0.156`
+     Windows x64 CLI/sidecar binary
+     (`7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`) at build time.
+   - `artwork/`: Contains only original SciNexus artwork (`scinexus.svg`, `scinexus-24.svg`,
+     `scinexus-small.svg`, `scinexus-cover.svg`, `build-icons.cjs`, `preview.png`, `README.md`,
+     and `exports/scinexus-*.png`; silver-bordered dark square with a white/silver network N,
+     blue hub, and connected nodes). Legacy `0.1.0`-`0.3.0` transitional atom icons
+     (`openscience-mark*.svg` and `archive/0.1.1-verdigris/`) are excluded from this public repo.
+   - `desktop/` (derived from upstream `frontend/desktop/`):
+     - Modified upstream files: `desktop/package.json`, `desktop/electron-builder.mjs`,
+       `desktop/README.md`, `desktop/build/icon.{ico,png}`,
+       `desktop/script/build-visual-libs.mjs`, `desktop/src/main.mjs`,
+       `desktop/src/preload.cjs`, `desktop/src/splash/{splash.css,splash.html,splash.js,theme.json}`,
+       and `desktop/src/visual/launch.mjs`.
+     - Removed upstream files: `desktop/src/splash/atom-loader-fallback.css`,
+       `desktop/src/splash/synsci-loader.js`.
+     - Explicit comment-free JSON registry: `desktop/brand.json` (added by this edition for
+       shared brand and compatibility identifiers) and `desktop/src/splash/theme.json`
+       (modified splash colors to neutral dark gray with tech blue).
+     - Unchanged upstream files retained: `windows-signing.mjs` and unmodified core modules
+       under `desktop/src/`. Upstream macOS packaging files (`build/entitlements.mac.plist`,
+       `build/icon.icns`) and extra upstream test/smoke scripts are not included in this
+       clean Windows repository.
+     - Added self-authored modules: `desktop/build/setup/` (C# 5 + XAML setup window, wired via
+       `build/installer-OpenScience.nsh`), `desktop/script/{runtime.py,build-shell.mjs,build-setup.mjs,bridges.mjs,installer-license.mjs,gallery.mjs}`,
+       `desktop/src/{profile.mjs,draft-policy.mjs,provider-env.mjs,magpie-defaults.mjs,context-usage.mjs,model-picker.mjs,worker-control.mjs,worker-inspect.mjs,zh-*.mjs}`,
+       `desktop/src/bridge/`, `desktop/src/center/` (incl. `magpie-connection.mjs`),
+       `desktop/src/coop/`, `desktop/src/skills/` (`public/ose-*`), `desktop/src/terminal/`
+       (`launcher.cs` compiled to `pwsh.exe` launcher via Windows .NET Framework `csc.exe`;
+       does not redistribute Microsoft PowerShell binaries), `desktop/src/runtime/`, and
+       `desktop/src/splash/{brand.svg,theme.css}`.
+   - `docs/`, `examples/`, and `.github/`: Added bilingual guides and privacy notes, the
+     offline synthetic Python walkthrough (`examples/seedling-trial/`), bilingual issue
+     templates (including `install-and-model-compat.md` and `config.yml`), PR template,
+     Dependabot config, and Windows CI workflow.
+
+3. Upstream `NOTICE` completeness audit and supplemental third-party notices
+   - **Electron 44.5.1** (MIT License, Copyright (c) Electron contributors / Copyright (c)
+     2013-2020 GitHub Inc.) and **Chromium**: Shared runtime not separately enumerated in
+     upstream `NOTICE`; full license texts ship in the Electron distribution (`LICENSE` and
+     `LICENSES.chromium.html`).
+   - **electron-updater 6.8.9** (MIT License, Copyright (c) 2015 Loopline Systems; author field
+     `Vladimir Krivosheev` in `package.json`): Declared in both upstream
+     `frontend/desktop/package.json` and this edition's `desktop/package.json`, but omitted from
+     upstream `NOTICE`. License text ships in `node_modules/electron-updater/LICENSE`.
+   - **Zod 4.1.8** (MIT License, Copyright (c) 2025 Colin McDonnell): Added by this edition for
+     the collaboration runtime and bundled under `resources/coop/node_modules/zod` with its
+     `LICENSE`.
+   - **Offline visual libraries** (generated at build time under `desktop/src/visual/lib/licenses/`):
+     Not committed in this clean source repo; `desktop/script/build-visual-libs.mjs` copies all
+     7 license files from pinned `node_modules` during `npm run visual-libs` / `npm run prepare-app`
+     and bundles them unpacked in the installer (`d3-LICENSE`, `katex-LICENSE`, `mermaid-LICENSE`,
+     `mermaid-THIRD_PARTY_NOTICES`
+     incl. Pele, `molstar-LICENSE`, `plotly.js-LICENSE`, `three-LICENSE`), matching the
+     "Visual engine libraries" block in upstream `NOTICE` below.
+   - **Upstream-only items not mirrored here**: `backend/cli/skills/ATTRIBUTION.md`, website
+     font OFL files, and `CookieConsent 3.3.0` reside only in the upstream repository/website;
+     bundled components inside the official `v2.0.156` CLI binary (e.g., `unpdf`, `pdf.js`,
+     bundled skills) remain governed by the corresponding entries in the verbatim upstream
+     `NOTICE` below.
+
+================================================================================
+以下为上游 OpenScience 2.0.156 原始 NOTICE 全文 / Original upstream NOTICE follows:
+================================================================================
+
+OpenScience
+Copyright 2026 Synthetic Sciences
+
+This product includes software developed at Synthetic Sciences.
+Licensed under the Apache License, Version 2.0.
+
+It bundles or accesses the following third-party software and services.
+
+--------------------------------------------------------------------------------
+OpenCode
+https://github.com/anomalyco/opencode · https://opencode.ai
+
+OpenScience is inspired by OpenCode and its work toward excellent open-source
+agents. OpenScience applies that inspiration to making strong, open-source
+scientific agents available to everyone.
+
+MIT License
+
+Copyright (c) 2025 opencode
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
+oh-my-pi (Claude Code and Codex conversation import)
+https://github.com/can1357/oh-my-pi
+
+The readers in backend/cli/src/session/foreign/ adapt the parsing approach of
+oh-my-pi's claude-session-store.ts and codex-session-store.ts.
+
+MIT License
+
+Copyright (c) 2025 Mario Zechner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
+Scientific Agent Skills (bundled scientific skills under backend/cli/skills/)
+https://github.com/K-Dense-AI/scientific-agent-skills
+Copyright (c) 2025 K-Dense Inc.
+Licensed under the MIT License. See https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/LICENSE.md.
+
+166 of the bundled skills (biology, chemistry, databases, coding, data
+engineering, physics, quantum, research, visualization and writing) are
+derived from this collection, including skills taken from its earlier
+scientific-skills/, scientific-databases/ and scientific-packages/ layout.
+backend/cli/skills/ATTRIBUTION.md lists every one with its upstream path, and
+each skill's frontmatter records the same under metadata.upstream. The
+collection is described in Kassis, Agarwal, He, Patel and Brueckner,
+"Scientific Agent Skills: A Library of Procedural Knowledge for Research
+Agents", arXiv:2609.00065 (2026); cite it when these skills contribute to
+published work.
+--------------------------------------------------------------------------------
+Claude Scientific Writer (bundled skills under backend/cli/skills/)
+https://github.com/K-Dense-AI/claude-scientific-writer
+Copyright (c) 2025-2026 K-Dense Inc.
+Licensed under the MIT License.
+
+The posters, slides, infographics and research-grants skills, and the style
+references, review checklists and schematic scripts inside the core
+paper-writing, ml-paper-writing, peer-review, hypotheses, literature-review,
+schematics, citations, sources and brainstorming skills are derived from this
+collection. See backend/cli/skills/ATTRIBUTION.md.
+--------------------------------------------------------------------------------
+AI Research Skills (bundled ML skills under backend/cli/skills/)
+https://github.com/Orchestra-Research/AI-Research-SKILLs
+Copyright (c) 2025 Claude AI Research Skills Contributors (Orchestra Research)
+Licensed under the MIT License.
+
+79 of the bundled skills (ml-training, ml-inference, llm-tools, cloud-compute
+and related coding skills) are derived from this collection. See
+backend/cli/skills/ATTRIBUTION.md.
+--------------------------------------------------------------------------------
+Hugging Face skills (bundled hugging-face-* skills under backend/cli/skills/)
+https://github.com/huggingface/skills
+Copyright Hugging Face.
+Licensed under the Apache License, Version 2.0.
+--------------------------------------------------------------------------------
+Anthropic document skills (backend/cli/skills/document-parsing/{docx,pdf,pptx,xlsx})
+https://github.com/anthropics/skills
+© 2025 Anthropic, PBC. All rights reserved.
+Used under Anthropic's terms; each skill directory keeps Anthropic's LICENSE.txt.
+Vendored through the K-Dense collections, which track the Anthropic originals.
+--------------------------------------------------------------------------------
+NVIDIA BioNeMo Agent Toolkit (backend/cli/skills/biology/protein-binder-design)
+https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit
+Copyright NVIDIA Corporation.
+Skills and documentation licensed under CC-BY-4.0; code under the Apache
+License, Version 2.0; the models the workflow calls carry their own terms.
+Pinned source revision: 0e67a612e4045f007e38fa77adc8f3ebfc5616b6.
+--------------------------------------------------------------------------------
+pacsomatic (backend/cli/skills/biology/pacsomatic)
+Copyright (c) 2026 Beifang Niu
+Licensed under the MIT License. See the skill's LICENSE.
+--------------------------------------------------------------------------------
+markitdown (bundled skill: backend/cli/skills/data-engineering/markitdown)
+https://github.com/microsoft/markitdown
+Copyright (c) Microsoft Corporation.
+Licensed under the MIT License. See the skill's LICENSE.txt.
+--------------------------------------------------------------------------------
+conducting-scientific-research and scientific-problem-selection bundled skills
+https://github.com/Shoko-official/Claude-Science-System-Prompts
+Copyright 2026 Shoko-official contributors.
+Licensed under the Apache License, Version 2.0.
+Pinned source revision: a55a1709d36534d42462b51f61f9859bf4ab23b6.
+--------------------------------------------------------------------------------
+Iconoir icons (bundled in frontend/ui/src/components/iconoir-registry.ts)
+https://github.com/iconoir-icons/iconoir
+
+MIT License
+
+Copyright (c) 2021 Luca Burgio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--------------------------------------------------------------------------------
+
+Third-party scientific data sources
+-----------------------------------
+The scientific database connectors under backend/cli/src/science/connectors/
+access third-party public web APIs (including, among others, UniProt, RCSB PDB,
+PDBe, AlphaFold DB, InterPro, Ensembl, NCBI E-utilities, ClinVar, gnomAD, UCSC,
+ChEMBL, PubChem, ChEBI, Reactome, KEGG, STRING, IntAct, WikiPathways,
+Open Targets, GEO, ArrayExpress, GTEx, the Human Protein Atlas, Europe PMC,
+Crossref, OpenAlex, Semantic Scholar, arXiv, and bioRxiv). OpenScience does not
+redistribute the data served by these APIs. Each source is governed by its own
+terms of use and licensing; users are responsible for complying with the terms
+of any data source they query.
+
+Client-side rendering libraries (Mol*, igv.js, RDKit.js, KaTeX, pdf.js, 3Dmol.js)
+are dependencies declared in package.json and retain their own licenses. The CLI
+binary bundles unpdf (MIT) and the build of pdf.js (Apache-2.0) it ships, for PDF
+text extraction; both retain their own licenses.
+
+Visual engine libraries (bundled in the desktop app, frontend/desktop/src/visual/lib)
+-----------------------------------------------------------------------------------
+The desktop app ships these unmodified browser builds so agent-written visual
+pages run offline. Versions and hashes are in the bundle's manifest.json.
+  Mol* 5.13.1 (molstar) - MIT License. Copyright (c) 2017 - now, Mol* contributors
+  plotly.js 4.3.1 (plotly.js-dist-min) - MIT License. Copyright (c) 2016-2024 Plotly Technologies Inc.
+  Mermaid 12.4.1 - MIT License. Copyright (c) 2014 - 2022 Knut Sveidqvist
+  D3 7.9.2 - ISC License. Copyright 2010-2026 Mike Bostock
+  three.js 0.187.0 - MIT License. Copyright (c) 2010-2026 three.js authors
+  KaTeX 0.19.1 (with its fonts) - MIT License. Copyright (c) 2013-2020 Khan Academy and other contributors
+  Pele (in Mermaid's bundled build, its layered layout) - MIT License. Copyright (c) 2026 kepano
+Each package's full licence text, and Mermaid's THIRD_PARTY_NOTICES, ship with the
+app in the bundle's licenses/ folder (src/visual/lib/licenses); this NOTICE ships
+in the app's resources folder.
+
+Fonts
+-----
+Computer Modern Unicode (CMU Concrete; frontend/landing/public/fonts,
+frontend/workspace/public/fonts/cmc, frontend/docs/public/fonts/cmc) and Inter
+(frontend/landing/public/fonts) are bundled under the SIL Open Font License 1.1;
+the OFL text sits next to each font.
+
+--------------------------------------------------------------------------------
+CookieConsent 3.3.0 by Orest Bida (website only)
+https://github.com/orestbida/cookieconsent
+MIT License. The full license is in frontend/landing/public/growth/vendor/LICENSE-cookieconsent.

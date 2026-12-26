@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全漏洞 / Report a security vulnerability
+    url: https://github.com/Lenin19171107/scinexus-desktop/security/policy
+    about: 请勿在公开 Issue 提交漏洞细节。请通过 GitHub Security Advisories 私密反馈（当前未公开专门邮箱），详见 SECURITY.md。 / Do not post vulnerabilities publicly. Use GitHub Security Advisories (no public email is published); see SECURITY.md.
+  - name: 喜鹊插件问题 / Magpie plugin issues
+    url: https://github.com/Lenin19171107/magpie-agent-scinexus/issues
+    about: 仅涉及 magpie-agent-scinexus 插件本身的问题请前往插件仓库反馈；桌面端问题请留在本仓库。 / Report issues specific to the companion magpie-agent-scinexus plugin in its repository.
+  - name: 参与贡献 / Contributing guide
+    url: https://github.com/Lenin19171107/scinexus-desktop/blob/main/CONTRIBUTING.md
+    about: 提交 Issue 或 PR 前请阅读双语贡献指南与脱敏要求。 / Read the bilingual contributing and redaction guidelines before submitting.

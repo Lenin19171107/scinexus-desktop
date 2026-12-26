@@ -1,0 +1,13 @@
+.science-home__project-menu [data-os-reveal-item][data-os-reveal-project] [data-slot="dropdown-menu-item-label"] {
+  min-width: 0;
+  white-space: nowrap;
+}
+.science-home__project-menu [data-os-reveal-item][data-os-reveal-project][data-disabled] {
+  color: var(--text-weak, var(--color-text-muted, #71717a));
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+.science-home__project-menu [data-os-reveal-item][data-os-reveal-project][data-disabled]:hover,
+.science-home__project-menu [data-os-reveal-item][data-os-reveal-project][data-disabled][data-highlighted] {
+  background: transparent;
+}

@@ -1,0 +1,143 @@
+/*
+ * SciNexus · shared desktop tokens (formerly OpenScience Enhanced)
+ * Black, graphite and silver surfaces with one technical blue accent.
+ * Consumers set color-scheme via data-color-scheme or data-theme; without an
+ * explicit choice the operating system preference selects the pair.
+ */
+:root {
+  color-scheme: light;
+  --ose-canvas: light-dark(#f4f5f7, #121316);
+  --ose-surface: light-dark(#ffffff, #1a1b1f);
+  --ose-surface-raised: light-dark(#ffffff, #202227);
+  --ose-surface-muted: light-dark(#eceef2, #16171a);
+  --ose-surface-strong: light-dark(#e2e5ea, #24262b);
+  --ose-ink: light-dark(#16181d, #e6e8eb);
+  --ose-ink-muted: light-dark(#4b5563, #a3a8b0);
+  --ose-ink-subtle: light-dark(#5b6472, #8d939c);
+  --ose-border: light-dark(#d6dae2, rgba(201, 209, 219, 0.1));
+  --ose-border-strong: light-dark(#a7afbc, rgba(201, 209, 219, 0.18));
+  --ose-accent: light-dark(#2563eb, #3b82f6);
+  --ose-accent-hover: light-dark(#1d4ed8, #60a5fa);
+  --ose-accent-text: light-dark(#1d4ed8, #93c5fd);
+  --ose-accent-soft: light-dark(#e7eefd, rgba(59, 130, 246, 0.14));
+  --ose-accent-soft-ink: light-dark(#1e3a8a, #bfdbfe);
+  --ose-on-accent: light-dark(#ffffff, #ffffff);
+  --ose-focus: light-dark(#2563eb, #60a5fa);
+  --ose-danger: light-dark(#dc2626, #f87171);
+  --ose-danger-soft: light-dark(#fdecec, rgba(239, 68, 68, 0.12));
+  --ose-warning: light-dark(#b45309, #fbbf24);
+  --ose-warning-soft: light-dark(#fef3c7, rgba(245, 158, 11, 0.12));
+  --ose-success: light-dark(#15803d, #4ade80);
+  --ose-success-soft: light-dark(#dcfce7, rgba(34, 197, 94, 0.12));
+  --ose-shadow-soft: light-dark(rgba(15, 23, 42, 0.16), rgba(0, 0, 0, 0.52));
+  --ose-shadow-tight: light-dark(rgba(15, 23, 42, 0.09), rgba(0, 0, 0, 0.32));
+  --ose-shadow-card: 0 24px 60px var(--ose-shadow-soft), 0 2px 8px var(--ose-shadow-tight);
+  --ose-shadow-control: 0 2px 6px var(--ose-shadow-tight);
+  --ose-radius-sm: 8px;
+  --ose-radius-md: 12px;
+  --ose-radius-lg: 18px;
+  --ose-radius-window: 22px;
+  --ose-control-height: 38px;
+  --ose-font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC",
+    "Noto Sans CJK SC", system-ui, sans-serif;
+  --ose-font-display: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "PingFang SC",
+    "Noto Sans CJK SC", system-ui, sans-serif;
+  --ose-font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --page-bg: var(--ose-canvas);
+  --surface: var(--ose-surface);
+  --surface-strong: var(--ose-surface-raised);
+  --surface-subtle: var(--ose-surface-muted);
+  --text: light-dark(#16181d, #e6e8eb);
+  --text-strong: light-dark(#101216, #f5f6f7);
+  --text-muted: var(--ose-ink-muted);
+  --text-soft: var(--ose-ink-subtle);
+  --border: light-dark(rgba(22, 24, 29, 0.12), rgba(201, 209, 219, 0.1));
+  --border-strong: light-dark(rgba(22, 24, 29, 0.22), rgba(201, 209, 219, 0.18));
+  --border-hover: light-dark(rgba(22, 24, 29, 0.38), rgba(201, 209, 219, 0.32));
+  --link-line: light-dark(rgba(22, 24, 29, 0.24), rgba(201, 209, 219, 0.24));
+  --accent: var(--ose-accent);
+  --accent-hover: var(--ose-accent-hover);
+  --accent-strong: light-dark(#1d4ed8, #2563eb);
+  --accent-text: var(--ose-accent-text);
+  --accent-soft: var(--ose-accent-soft);
+  --accent-soft-strong: light-dark(#cfe0fe, rgba(59, 130, 246, 0.24));
+  --accent-border: light-dark(rgba(37, 99, 235, 0.45), rgba(96, 165, 250, 0.45));
+  --on-accent: var(--ose-on-accent);
+  --primary-bg: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-text: light-dark(#ffffff, #ffffff);
+  --secondary-bg: var(--ose-surface);
+  --secondary-hover: light-dark(#f1f3f6, #24262b);
+  --ghost-hover: light-dark(rgba(22, 24, 29, 0.055), rgba(255, 255, 255, 0.06));
+  --input-bg: light-dark(#ffffff, #141518);
+  --input-disabled: light-dark(#e9ecf0, #1c1d21);
+  --switch-off: light-dark(#c5cad3, #3a3d44);
+  --switch-border: light-dark(#9aa2af, #4a4e56);
+  --switch-knob: light-dark(#ffffff, #f5f6f7);
+  --focus: var(--ose-focus);
+  --focus-glow: light-dark(rgba(37, 99, 235, 0.25), rgba(96, 165, 250, 0.3));
+  --danger: var(--ose-danger);
+  --danger-bg: var(--ose-danger-soft);
+  --danger-border: light-dark(rgba(220, 38, 38, 0.35), rgba(248, 113, 113, 0.4));
+  --warning: var(--ose-warning);
+  --warning-bg: var(--ose-warning-soft);
+  --warning-border: light-dark(rgba(180, 83, 9, 0.35), rgba(251, 191, 36, 0.4));
+  --info-bg: light-dark(#eaf2fe, rgba(59, 130, 246, 0.1));
+  --info-border: light-dark(rgba(37, 99, 235, 0.28), rgba(96, 165, 250, 0.35));
+  --info-text: light-dark(#1d4ed8, #bfdbfe);
+  --sidebar-bg: light-dark(#1d2026, #0e0f12);
+  --sidebar-text: #f0f2f5;
+  --sidebar-muted: #a3a8b0;
+  --sidebar-border: rgba(201, 209, 219, 0.1);
+  --sidebar-active: rgba(201, 209, 219, 0.11);
+  --sidebar-active-border: rgba(201, 209, 219, 0.16);
+  --sidebar-accent: #60a5fa;
+  --map-bg: light-dark(#17191e, #0f1013);
+  --map-border: rgba(255, 255, 255, 0.1);
+  --map-text: #eef0f2;
+  --map-muted: #9aa0a8;
+  --map-surface: light-dark(#23262d, #1f2126);
+  --map-line: #60a5fa;
+  --shadow-color: light-dark(rgba(15, 23, 42, 0.16), rgba(0, 0, 0, 0.55));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+:root[data-color-scheme="dark"],
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-color-scheme="light"],
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/*
+ * Brand fallbacks in the settings boot/sidebar shell. The shipped runtime
+ * icon and this brand mark replace the placeholder artwork before paint.
+ */
+.boot-mark {
+  background: url("./brand.svg") center / contain no-repeat;
+}
+
+.boot-mark svg,
+.brand-fallback {
+  display: none !important;
+}
+
+.brand-mark {
+  border-radius: 0;
+  background: url("./brand.svg") center / contain no-repeat;
+  box-shadow: none;
+}
+
+.brand-img {
+  width: 38px;
+  height: 38px;
+}

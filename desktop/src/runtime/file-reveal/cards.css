@@ -1,0 +1,16 @@
+.artifact-menu[data-os-reveal-cards="true"] {
+  max-height: calc(100vh - 12px);
+  max-width: calc(100vw - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@supports (height: 100dvh) {
+  .artifact-menu[data-os-reveal-cards="true"] {
+    max-height: calc(100dvh - 12px);
+  }
+}
+
+.artifact-menu[data-os-reveal-cards="true"] > * {
+  flex: 0 0 auto;
+}

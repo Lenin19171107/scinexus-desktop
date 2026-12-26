@@ -1,0 +1,2276 @@
+.coop-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+
+.coop-page *,
+.coop-page *::before,
+.coop-page *::after {
+  box-sizing: border-box;
+}
+
+.coop-page ::selection {
+  background: var(--accent-soft-strong);
+  color: var(--text-strong);
+}
+
+.coop-page h2,
+.coop-page h3,
+.coop-page h4,
+.coop-page p {
+  margin-top: 0;
+}
+
+.coop-page h4 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  line-height: var(--lh);
+}
+
+.coop-page h3[tabindex="-1"]:focus,
+.coop-page h4[tabindex="-1"]:focus,
+.coop-foot-status:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Loading */
+
+.coop-loading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 92px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+
+.coop-loading-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  animation: coop-loading-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.coop-loading-mark .icon {
+  width: 19px;
+  height: 19px;
+}
+
+@keyframes coop-loading-pulse {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Page header */
+
+.coop-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px;
+  padding: 2px 0 2px;
+}
+
+.coop-header-copy {
+  min-width: 0;
+}
+
+.coop-header h2 {
+  margin: 0 0 8px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-page);
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  line-height: var(--lh);
+  text-wrap: balance;
+}
+
+.coop-lede {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  text-wrap: pretty;
+}
+
+.coop-header-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+
+.coop-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-min);
+  font-weight: 620;
+  line-height: var(--lh);
+  text-align: left;
+}
+
+.coop-status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.coop-status-pill.is-on {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.coop-status-pill.is-off {
+  border-color: var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.coop-beginner-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 9px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.coop-beginner-toggle:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-strong);
+}
+
+.coop-beginner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.coop-beginner-copy strong {
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 630;
+  line-height: var(--lh);
+}
+
+.coop-beginner-copy small {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* Scope tabs */
+
+.coop-tabs {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+}
+
+.coop-tab {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  font-weight: 610;
+  line-height: var(--lh);
+  white-space: nowrap;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.coop-tab:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--ghost-hover);
+  color: var(--text-strong);
+}
+
+.coop-tab.is-active {
+  border-color: var(--border);
+  background: var(--surface-strong);
+  color: var(--text-strong);
+  box-shadow: 0 1px 2px var(--shadow-color);
+}
+
+.coop-tab.is-active:hover:not(:disabled) {
+  border-color: var(--border);
+  background: var(--surface-strong);
+  color: var(--text-strong);
+}
+
+.coop-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-glow);
+}
+
+.coop-scope-panel,
+.coop-editor {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Project bar and empty states */
+
+.coop-project-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.coop-project-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  min-width: 0;
+  flex: 1 1 300px;
+}
+
+.coop-project-label {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 620;
+  line-height: var(--lh);
+}
+
+.coop-project-path {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-min);
+  font-weight: 600;
+  line-height: var(--lh);
+  white-space: nowrap;
+}
+
+.coop-scope-badge.is-on {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.coop-scope-badge.is-off {
+  border-color: var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.coop-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coop-small-button {
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: var(--fs-desc);
+}
+
+.coop-small-button .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.coop-empty-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.coop-empty-panel.is-warning {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+}
+
+.coop-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.coop-empty-panel.is-warning .coop-empty-icon {
+  background: var(--surface);
+  color: var(--warning);
+}
+
+.coop-empty-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.coop-empty-panel h3 {
+  margin: 2px 0 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  line-height: var(--lh);
+}
+
+.coop-empty-panel > p:not(.notice) {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+
+.coop-empty-panel.is-warning > p:not(.notice) {
+  color: var(--warning);
+}
+
+.coop-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.coop-summary-block {
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.coop-empty-panel.is-warning .coop-summary-block {
+  border-top-color: var(--warning-border);
+}
+
+.coop-summary-block h3 {
+  margin: 0 0 9px;
+  font-size: var(--fs-body);
+  font-weight: 650;
+  color: var(--text-strong);
+  line-height: var(--lh);
+}
+
+.coop-summary-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 9px 18px;
+  margin: 0;
+}
+
+.coop-summary-list > div {
+  min-width: 0;
+}
+
+.coop-summary-list dt {
+  margin: 0 0 2px;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 580;
+  line-height: var(--lh);
+}
+
+.coop-summary-list dd {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-empty-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+
+.coop-empty-inline > span {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+/* Beginner guide */
+
+.coop-guide {
+  padding: 16px 18px 17px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-large);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+
+.coop-guide h3 {
+  margin: 0 0 12px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  line-height: var(--lh);
+}
+
+.coop-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: coop-guide-step;
+}
+
+.coop-guide-steps li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 1px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  counter-increment: coop-guide-step;
+}
+
+.coop-guide-steps li::before {
+  content: counter(coop-guide-step);
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--accent-text);
+  font-size: var(--fs-min);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh);
+}
+
+.coop-guide-steps strong {
+  grid-column: 2;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-guide-steps span {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Sections */
+
+.coop-section {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.coop-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 16px 18px 14px;
+}
+
+.coop-section-heading {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.coop-section-head > .button,
+.coop-section-head > .link-button {
+  flex: none;
+  margin-left: auto;
+}
+
+.coop-section-head > .coop-section-actions {
+  flex: none;
+  margin-left: auto;
+}
+
+.coop-section-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coop-section-heading h3 {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.014em;
+  line-height: var(--lh);
+  text-wrap: balance;
+}
+
+.coop-section-desc {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.coop-section-body > * {
+  min-width: 0;
+}
+
+.coop-section-body.is-roles {
+  gap: 16px;
+}
+
+/* Enablement */
+
+.coop-enabled-control {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.coop-enabled-state {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 620;
+  line-height: var(--lh);
+  white-space: nowrap;
+}
+
+.coop-enabled-state.is-on {
+  color: var(--accent-text);
+}
+
+.coop-enabled-state.is-off {
+  color: var(--text-muted);
+}
+
+.coop-boundary-note {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-boundary-icon {
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+}
+
+.coop-boundary-icon .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.coop-boundary-note p {
+  margin: 0;
+}
+
+/* Natural-language intent */
+
+.coop-intent-input {
+  min-height: 104px;
+  padding: 9px 11px;
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  resize: vertical;
+}
+
+.coop-intent-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.coop-key-hint {
+  color: var(--text-soft);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-example-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coop-example-label {
+  margin-right: 2px;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 580;
+  line-height: var(--lh);
+}
+
+.coop-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 540;
+  line-height: var(--lh);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.coop-chip:hover:not(:disabled) {
+  border-color: var(--border-hover);
+  background: var(--ghost-hover);
+  color: var(--text-strong);
+}
+
+.coop-chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-glow);
+}
+
+.coop-intent-feedback {
+  margin: 0;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-intent-feedback strong {
+  display: block;
+  margin-bottom: 3px;
+  color: inherit;
+  font-weight: 650;
+}
+
+.coop-intent-feedback p {
+  margin: 0;
+}
+
+/* Change preview */
+
+.coop-preview {
+  padding: 15px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.coop-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.coop-preview-body h4 {
+  color: var(--text-strong);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-understood {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coop-understood-label {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 600;
+  line-height: var(--lh);
+}
+
+.coop-understood-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-text);
+  font-size: var(--fs-min);
+  line-height: var(--lh);
+}
+
+.coop-diff-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+}
+
+.coop-diff-row {
+  display: grid;
+  grid-template-columns: minmax(98px, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 9px 11px;
+  line-height: var(--lh);
+}
+
+.coop-diff-row + .coop-diff-row {
+  border-top: 1px solid var(--border);
+}
+
+.coop-diff-label {
+  min-width: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-desc);
+  font-weight: 610;
+  overflow-wrap: anywhere;
+}
+
+.coop-diff-values {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--fs-desc);
+}
+
+.coop-diff-old {
+  display: inline-flex;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.coop-diff-to {
+  color: var(--text-muted);
+  font-size: var(--fs-min);
+}
+
+.coop-diff-new {
+  display: inline-flex;
+  padding: 1px 6px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 610;
+  overflow-wrap: anywhere;
+}
+
+.coop-preview-error {
+  margin: 0;
+  line-height: var(--lh);
+}
+
+.coop-preview-issues {
+  margin: 5px 0 0;
+  padding-left: 1.3em;
+  color: inherit;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-preview-warning {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-preview-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.coop-preview-footnote {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  max-width: 70ch;
+}
+
+/* Presets */
+
+.coop-inline-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  max-width: 72ch;
+}
+
+.coop-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(248px, 100%), 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+
+.coop-preset {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--input-bg);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.coop-preset:hover:not(.is-disabled) {
+  border-color: var(--border-hover);
+  background: var(--surface-strong);
+}
+
+.coop-preset.is-selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface-strong));
+}
+
+.coop-preset.is-selected:hover:not(.is-disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface-strong));
+}
+
+.coop-preset.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  background: var(--surface-subtle);
+  box-shadow: none;
+}
+
+.coop-preset:has(.coop-preset-radio:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-glow);
+}
+
+input.coop-preset-radio {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  vertical-align: 0;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+input.coop-preset-radio:disabled {
+  cursor: not-allowed;
+}
+
+input.coop-preset-radio:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.coop-preset-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.coop-preset-name {
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-preset-desc {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-preset-meta {
+  margin-top: 2px;
+  color: var(--accent-text);
+  font-size: var(--fs-min);
+  font-weight: 580;
+  line-height: var(--lh);
+}
+
+.coop-preset.is-disabled .coop-preset-meta {
+  color: var(--text-muted);
+}
+
+/* Role guidance and role rows */
+
+.coop-role-guide {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+}
+
+.coop-role-guide > summary {
+  padding: 11px 40px 11px 13px;
+  border-radius: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 620;
+  line-height: var(--lh);
+}
+
+.coop-role-guide > summary::after {
+  right: 17px;
+}
+
+.coop-role-guide > summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.coop-role-guide > .coop-role-guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 13px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.coop-duty-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.coop-duty-list > div {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.coop-duty-list dt {
+  margin: 0 0 2px;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-duty-list dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-guidance-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-guidance-list li {
+  line-height: var(--lh);
+}
+
+.coop-runtime-guide {
+  margin: 0;
+}
+
+.coop-runtime-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.coop-runtime-list > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.coop-runtime-list > div {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.coop-runtime-list dt {
+  margin: 0 0 3px;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-runtime-list dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.coop-role {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+}
+
+.coop-role-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 11px 7px 13px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.coop-role-index {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-role-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1px;
+}
+
+.coop-role-actions .link-button {
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: var(--fs-desc);
+}
+
+.coop-role-actions .link-button.is-danger {
+  color: var(--danger);
+}
+
+.coop-role-actions .link-button.is-danger:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.coop-role-grid {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.78fr) minmax(160px, 1.08fr) minmax(112px, 0.62fr) minmax(160px, 1.08fr);
+  grid-template-areas:
+    "name model effort backup"
+    "description description description description";
+  gap: 12px 13px;
+  align-items: start;
+  padding: 13px;
+}
+
+.coop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.coop-field-name {
+  grid-area: name;
+}
+
+.coop-field-model {
+  grid-area: model;
+}
+
+.coop-field-effort {
+  grid-area: effort;
+}
+
+.coop-field-backup {
+  grid-area: backup;
+}
+
+.coop-field-description {
+  grid-area: description;
+}
+
+.coop-field > label {
+  color: var(--text-strong);
+  font-size: var(--fs-desc);
+  font-weight: 610;
+  line-height: var(--lh);
+}
+
+.coop-field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.coop-field select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+
+.coop-field select {
+  padding-right: 28px;
+}
+
+.coop-field textarea {
+  min-height: 68px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  resize: vertical;
+}
+
+.coop-field-meta {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-field-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-min);
+  line-height: var(--lh);
+}
+
+.coop-role-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 13px 13px;
+}
+
+.coop-inline-hint {
+  display: block;
+  padding: 6px 9px;
+  border: 1px solid var(--warning-border);
+  border-radius: 8px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-model-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-model-error > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.coop-model-error strong {
+  color: inherit;
+  font-weight: 650;
+}
+
+.coop-model-error p {
+  margin: 2px 0 0;
+  color: inherit;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-model-error .button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: var(--fs-desc);
+}
+
+/* Advanced limits and risk */
+
+.coop-advanced-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.coop-risk-region:empty {
+  display: none;
+}
+
+.coop-risk-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-risk-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex: none;
+  color: var(--warning);
+}
+
+.coop-risk-icon .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.coop-risk-strip strong {
+  display: block;
+  color: inherit;
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-risk-strip p {
+  margin: 2px 0 0;
+  color: inherit;
+}
+
+.coop-section.coop-advanced {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+}
+
+.coop-advanced > .coop-advanced-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 46px 14px 18px;
+  border-radius: 0;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.coop-advanced > .coop-advanced-summary:hover {
+  background: var(--ghost-hover);
+}
+
+.coop-advanced > .coop-advanced-summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.coop-advanced > .coop-advanced-summary::after {
+  right: 18px;
+}
+
+.coop-advanced-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.coop-advanced-title {
+  color: var(--text-strong);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.008em;
+  line-height: var(--lh);
+}
+
+.coop-advanced-desc {
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  font-weight: 450;
+  line-height: var(--lh);
+}
+
+.coop-warning-count {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: var(--fs-min);
+  font-weight: 600;
+  line-height: var(--lh);
+  white-space: nowrap;
+}
+
+.coop-advanced > .coop-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.coop-number-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.coop-number-field input {
+  font-variant-numeric: tabular-nums;
+}
+
+.coop-warning-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coop-warning-list:empty {
+  display: none;
+}
+
+.coop-warning-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--info-border);
+  border-radius: 8px;
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-warning-item.is-warning {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.coop-warning-item.is-danger {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.coop-warning-dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Model Coop role import */
+
+.coop-role-import-region:empty {
+  display: none;
+}
+
+.coop-role-import-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.coop-role-import-panel.is-error {
+  border-color: var(--danger-border);
+  background: var(--surface);
+}
+
+.coop-role-import-panel .coop-section-head {
+  padding: 13px 14px 12px;
+}
+
+.coop-role-import-panel .coop-section-body {
+  gap: 12px;
+  padding: 14px;
+}
+
+.coop-role-import-panel .notice {
+  margin: 0;
+}
+
+.coop-role-import-panel .notice.error {
+  margin-top: 4px;
+}
+
+.coop-role-import-boundaries {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.coop-role-import-boundaries .coop-boundary-note {
+  align-content: start;
+  padding: 9px 10px;
+}
+
+.coop-role-import-boundaries .coop-boundary-note.is-quota {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+}
+
+.coop-role-import-boundaries .coop-boundary-note.is-quota .coop-boundary-icon,
+.coop-role-import-boundaries .coop-boundary-note.is-quota strong,
+.coop-role-import-boundaries .coop-boundary-note.is-quota span:not(.coop-boundary-icon) {
+  color: var(--warning);
+}
+
+.coop-role-import-boundaries strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-strong);
+  font-size: var(--fs-desc);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-role-import-boundaries div > span {
+  display: block;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-role-import-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-role-import-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coop-role-import-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.coop-role-import-row {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+
+.coop-role-import-row.is-excluded {
+  opacity: 0.64;
+}
+
+.coop-role-import-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.coop-role-import-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.coop-role-import-check input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.coop-role-import-name {
+  min-width: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-role-import-mark,
+.coop-role-import-flag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--fs-min);
+  font-weight: 610;
+  line-height: var(--lh);
+  white-space: nowrap;
+}
+
+.coop-role-import-flag {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.coop-role-import-desc {
+  margin: 0;
+  padding: 9px 11px 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-role-import-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.86fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 10px 12px;
+  padding: 10px 11px 12px;
+}
+
+.coop-role-import-grid .coop-field select {
+  min-height: 38px;
+  padding: 7px 26px 7px 9px;
+  font-size: var(--fs-desc);
+}
+
+.coop-role-import-grid .coop-field-meta {
+  font-size: var(--fs-min);
+}
+
+.coop-role-import-limits {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.coop-role-import-limits legend {
+  margin: 0 0 2px;
+  padding: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-role-import-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.coop-role-import-choice:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-strong);
+}
+
+.coop-role-import-choice.is-selected {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+
+.coop-role-import-choice input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.coop-role-import-choice > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.coop-role-import-choice strong {
+  color: var(--text-strong);
+  font-size: var(--fs-desc);
+  font-weight: 640;
+  line-height: var(--lh);
+}
+
+.coop-role-import-choice small {
+  color: var(--text-muted);
+  font-size: var(--fs-min);
+  line-height: var(--lh);
+  overflow-wrap: anywhere;
+}
+
+.coop-role-import-issues {
+  margin: 0;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-role-import-issues strong {
+  color: inherit;
+  font-weight: 650;
+}
+
+.coop-role-import-issues ul {
+  margin: 5px 0 0;
+  padding-left: 1.25em;
+}
+
+.coop-role-import-issues li {
+  line-height: var(--lh);
+}
+
+/* Import and remapping */
+
+.coop-import-panel {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.coop-import-panel.is-error {
+  border-color: var(--danger-border);
+  background: var(--surface);
+}
+
+.coop-import-summary {
+  margin: 0;
+}
+
+.coop-import-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coop-import-roles li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-import-roles strong {
+  color: var(--text-strong);
+  font-weight: 640;
+}
+
+.coop-import-roles span {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.coop-remap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.coop-remap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 290px);
+  align-items: center;
+  gap: 10px 14px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.coop-remap-source {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.coop-remap-source code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-remap-row select {
+  width: 100%;
+  min-height: 40px;
+  border-radius: var(--radius);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+}
+
+.coop-remap-notes {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-import-issues {
+  margin: 0;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-import-issues strong {
+  color: inherit;
+  font-weight: 650;
+}
+
+.coop-import-issues ul {
+  margin: 5px 0 0;
+  padding-left: 1.25em;
+}
+
+.coop-import-issues li {
+  line-height: var(--lh);
+}
+
+.coop-import-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+/* Validation */
+
+.coop-validation-region {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coop-validation-region:empty {
+  display: none;
+}
+
+.coop-validation-block {
+  margin: 0;
+  line-height: var(--lh);
+}
+
+.coop-validation-block h3 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--fs-title);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-validation-block ul {
+  margin: 6px 0 0;
+  padding-left: 1.25em;
+  color: inherit;
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+/* Action bar */
+
+.coop-footer {
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-large);
+  background: var(--surface-strong);
+  box-shadow: 0 12px 28px -20px var(--shadow-color), 0 3px 9px -6px var(--shadow-color);
+}
+
+.coop-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 12px 14px 12px 16px;
+}
+
+.coop-foot-copy {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.coop-foot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  color: var(--text-strong);
+  font-size: var(--fs-body);
+  font-weight: 650;
+  line-height: var(--lh);
+}
+
+.coop-foot-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.coop-foot-status.is-dirty::before {
+  background: var(--warning);
+}
+
+.coop-foot-status.is-clean::before {
+  background: var(--success);
+}
+
+.coop-foot-note {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-save-error {
+  margin: 2px 0 0;
+  color: var(--danger);
+  font-size: var(--fs-desc);
+  line-height: var(--lh);
+}
+
+.coop-foot-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 0 1 auto;
+}
+
+.coop-foot-actions .button {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: var(--fs-body);
+}
+
+/* Responsive layout */
+
+@media (max-width: 960px) {
+  .coop-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .coop-header-controls {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .coop-role-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "name model"
+      "effort backup"
+      "description description";
+  }
+
+  .coop-runtime-list,
+  .coop-role-import-boundaries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coop-role-import-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coop-number-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coop-number-field:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .coop-page {
+    gap: 12px;
+  }
+
+  .coop-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .coop-tab {
+    flex: 1 1 0;
+    padding: 0 10px;
+  }
+
+  .coop-guide {
+    padding: 14px 15px;
+  }
+
+  .coop-guide-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .coop-section-head {
+    padding: 14px 15px 12px;
+  }
+
+  .coop-section-body {
+    padding: 14px 15px 16px;
+  }
+
+  .coop-advanced > .coop-advanced-summary {
+    flex-wrap: wrap;
+    padding: 13px 42px 13px 15px;
+  }
+
+  .coop-advanced > .coop-advanced-body {
+    padding: 14px 15px 16px;
+  }
+
+  .coop-duty-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coop-section-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .coop-footer-inner {
+    align-items: flex-start;
+    padding: 12px 13px;
+  }
+
+  .coop-foot-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .coop-role-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "name"
+      "model"
+      "effort"
+      "backup"
+      "description";
+  }
+
+  .coop-role-import-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coop-diff-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .coop-number-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coop-number-field:last-child {
+    grid-column: auto;
+  }
+
+  .coop-remap-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coop-empty-panel {
+    padding: 18px;
+  }
+}
+
+@media (max-height: 660px) {
+  .coop-page {
+    gap: 12px;
+  }
+
+  .coop-header {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coop-loading-mark {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .coop-tab.is-active,
+  .coop-preset.is-selected,
+  .coop-status-pill,
+  .coop-scope-badge,
+  .coop-role-import-choice.is-selected {
+    border-color: Highlight;
+  }
+
+  .coop-tab:focus-visible,
+  .coop-chip:focus-visible,
+  .coop-preset:has(.coop-preset-radio:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
