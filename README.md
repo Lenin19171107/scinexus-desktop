@@ -1,3 +1,7 @@
+> **SciNexus v0.4.2-rc.1** · [下载 Windows 11 x64 安装包 · 预发布，未签名](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.2-rc.1/SciNexus-0.4.2-rc.1-Windows-x64.exe)
+>
+> 暖白与中性黑主题、研究记录与协作提醒修复。 此标签按留存应用归档还原源码。下方为此前稳定版介绍。
+
 <img src="artwork/exports/scinexus-256.png" width="72" alt="SciNexus · 科研枢纽图标（星航·暮蓝 Starways Twilight）">
 
 # SciNexus · 科研枢纽

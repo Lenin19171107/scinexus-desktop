@@ -11,18 +11,14 @@
 }
 
 :root {
-  --splash-base: color-mix(
-    in srgb,
-    var(--background-base, var(--ose-canvas)) 76%,
-    var(--ose-canvas)
-  );
+  --splash-base: var(--background-base, var(--ose-canvas));
   --splash-ink: var(--text-strong, var(--ose-ink));
   --splash-muted: color-mix(in srgb, var(--splash-ink) 76%, var(--splash-base));
   --splash-track: color-mix(in srgb, var(--splash-ink) 14%, transparent);
   --splash-link: color-mix(in srgb, var(--splash-ink) 30%, var(--splash-base));
   --splash-node: color-mix(in srgb, var(--splash-ink) 62%, var(--splash-base));
   min-height: 100%;
-  background: var(--ose-canvas);
+  background: var(--splash-base);
 }
 
 body {

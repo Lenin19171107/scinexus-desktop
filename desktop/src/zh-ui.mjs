@@ -94,9 +94,9 @@ export function workspaceUI(settings, windows) {
     })
     contents.on("dom-ready", () => {
       apply(window)
+      void inject(contents, origin, "ui-codex.css")
       void inject(contents, origin, "ui-terminal.js", settings.terminalFontSize)
     })
-    contents.on("did-finish-load", () => void inject(contents, origin, "ui-codex.css"))
   }
 
   return { attach, zoom, preferences }

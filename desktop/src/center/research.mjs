@@ -5,20 +5,24 @@ import {
   buildMarkdown,
   canonicalDirectory,
   defaultRecord,
+  fileStatus,
   inspectRecordFiles,
   isAbsoluteDirectoryPath,
   isRecordReferenced,
   normalizeRecord,
   normalizeRelativePath,
   readSavedProject,
+  recordReferences,
   relativeFileInsideProject,
   resolveStateDir,
+  sameFileMetadata,
   samePath,
   writeNewExportFile,
   writeSavedProject,
 } from "./research-store.mjs"
 
 const chosenProjects = new WeakMap()
+const draftObservations = new WeakMap()
 const fallbackWindow = {}
 
 function isObject(value) {
@@ -106,6 +110,7 @@ function result(project, record, files, extra = {}) {
 async function loadProject(ctx, project, stateDir = resolveStateDir(ctx)) {
   const saved = await readSavedProject(stateDir, project)
   const files = await inspectRecordFiles(project, saved.record, saved.baseline)
+  draftObservations.delete(windowKey(ctx))
   return result(project, saved.record, files)
 }
 
@@ -201,6 +206,54 @@ async function parseRequest(ctx, payload) {
   return { input, project, record, stateDir }
 }
 
+async function readDraft(ctx, stateDir, project, record) {
+  const saved = await readSavedProject(stateDir, project)
+  const draft = draftObservations.get(windowKey(ctx))
+  if (draft?.project === project && draft.stateDir === stateDir) {
+    for (const relative of recordReferences(record)) {
+      const first = draft.files.get(relative)
+      if (first && !saved.baseline.has(relative)) saved.baseline.set(relative, first)
+    }
+  }
+  return saved
+}
+
+async function confirmBaseline(ctx, dialog, project, stateDir, saved, record, status) {
+  if (JSON.stringify(record) !== JSON.stringify(saved.record)) {
+    throw new ResearchError("unsaved-record", "请先保存草稿，再重新关联以更换观察基线。",
+      "Save the draft before reattaching to change the observation baseline.")
+  }
+  const linked = record.entries.filter((entry) => entry.files.some((file) => file.path === status.path))
+  if (linked.length > 1) {
+    throw new ResearchError("shared-baseline", "多条结论共用此路径，未更换基线。请将新版另存为新文件，只在需要更新的结论中关联。",
+      "Several claims share this path. The baseline was kept. Save the new version under a different name and attach it only to the relevant claim.")
+  }
+  const options = {
+    type: "question",
+    buttons: [copy(ctx, "保留原基线", "Keep baseline"), copy(ctx, "采用新基线", "Adopt new baseline")],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true,
+    message: copy(ctx, "将当前文件状态用作新的观察基线？", "Use the current file metadata as the new baseline?"),
+    detail: `${project}\n${status.path}\n${status.size} B · ${status.modified}\n\n` +
+      copy(ctx, "仅更新大小、修改时间和存在状态，不比对内容。请重新核对相关结论。",
+        "Only presence, size and modification time will be updated. Contents are not compared. Recheck the claim yourself."),
+  }
+  const win = dialogWindow(ctx)
+  const choice = win ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options)
+  if (choice.response !== 1) return false
+  await resolveAllowedProject(ctx, project)
+  const latest = await readSavedProject(stateDir, project)
+  const current = await fileStatus(project, status.path)
+  if (latest.source !== saved.source || !sameFileMetadata(current, status)) {
+    throw new ResearchError("baseline-stale", "确认期间文件或记录有变化，未更换基线。请重新载入后再试。",
+      "The file or record changed during confirmation. The baseline was kept. Reload and try again.")
+  }
+  latest.baseline.set(status.path, current)
+  await writeSavedProject(stateDir, project, latest.record, [...latest.baseline.values()], latest.source)
+  return true
+}
+
 async function attachFile(ctx, payload) {
   const { input, project, record, stateDir } = await parseRequest(ctx, payload)
   if (!Number.isSafeInteger(input.index) || input.index < 0 || input.index >= record.entries.length) {
@@ -217,7 +270,6 @@ async function attachFile(ctx, payload) {
       "Invalid file role: use input, script, output, log, or source.",
     )
   }
-  const saved = await readSavedProject(stateDir, project)
   const api = await nativeApi(ctx)
   if (typeof api.dialog?.showOpenDialog !== "function") {
     throw new ResearchError(
@@ -259,22 +311,49 @@ async function attachFile(ctx, payload) {
             : item,
         ),
       })
+  const saved = await readDraft(ctx, stateDir, project, updated)
   const files = await inspectRecordFiles(project, updated, saved.baseline)
+  const status = files.find((item) => item.path === relative)
+  if (status.exists && !isRecordReferenced(saved.record, relative)) {
+    const pending = new Map()
+    const persisted = new Set(recordReferences(saved.record))
+    for (const file of files) {
+      if (!persisted.has(file.path)) pending.set(file.path, saved.baseline.get(file.path) ?? file)
+    }
+    draftObservations.set(windowKey(ctx), { stateDir, project, files: pending })
+  } else if (alreadyPresent && status.exists && status.changed !== false && typeof api.dialog.showMessageBox === "function") {
+    const adopted = await confirmBaseline(ctx, api.dialog, project, stateDir, saved, record, status)
+    if (adopted) {
+      status.changed = false
+      return result(project, updated, files, { adoptedBaseline: relative })
+    }
+  }
   return result(project, updated, files)
 }
 
 async function refreshFiles(ctx, payload) {
   const { project, record, stateDir } = await parseRequest(ctx, payload)
-  const saved = await readSavedProject(stateDir, project)
+  const saved = await readDraft(ctx, stateDir, project, record)
   const files = await inspectRecordFiles(project, record, saved.baseline)
   return result(project, record, files)
 }
 
 async function saveRecord(ctx, payload) {
   const { project, record, stateDir } = await parseRequest(ctx, payload)
-  const inspected = await inspectRecordFiles(project, record, new Map())
-  const files = inspected.map((status) => ({ ...status, changed: false }))
-  await writeSavedProject(stateDir, project, record, files)
+  const saved = await readDraft(ctx, stateDir, project, record)
+  const files = await inspectRecordFiles(project, record, saved.baseline)
+  const previous = new Set(recordReferences(saved.record))
+  const observations = []
+  for (const status of files) {
+    const baseline = saved.baseline.get(status.path)
+    if (baseline) observations.push(baseline)
+    else if (!previous.has(status.path)) {
+      observations.push(status)
+      status.changed = false
+    }
+  }
+  await writeSavedProject(stateDir, project, record, observations, saved.source)
+  draftObservations.delete(windowKey(ctx))
   return result(project, record, files)
 }
 
@@ -288,7 +367,7 @@ async function revealReference(ctx, payload) {
       "Only a file referenced by this record and located inside the project can be revealed.",
     )
   }
-  const saved = await readSavedProject(stateDir, project)
+  const saved = await readDraft(ctx, stateDir, project, record)
   const files = await inspectRecordFiles(project, record, saved.baseline)
   const status = files.find((item) => item.path === relative)
   if (!status?.exists) {
@@ -330,7 +409,7 @@ async function exportRecord(ctx, payload) {
     )
   }
   const language = input.language
-  const saved = await readSavedProject(stateDir, project)
+  const saved = await readDraft(ctx, stateDir, project, record)
   const files = await inspectRecordFiles(project, record, saved.baseline)
   const api = await nativeApi(ctx)
   if (typeof api.dialog?.showSaveDialog !== "function") {

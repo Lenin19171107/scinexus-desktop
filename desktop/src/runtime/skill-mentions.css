@@ -7,9 +7,9 @@
   padding: 0 0.46em;
   margin: 0 0.12em;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--syntax-info, #3b82f6) 38%, transparent);
-  background: color-mix(in srgb, var(--syntax-info, #3b82f6) 14%, transparent);
-  color: var(--syntax-info, #2563eb);
+  border: 1px solid color-mix(in srgb, var(--color-text-interactive, var(--text-interactive-base, var(--syntax-info, #2a5c91))) 38%, transparent);
+  background: color-mix(in srgb, var(--color-text-interactive, var(--text-interactive-base, var(--syntax-info, #2a5c91))) 14%, transparent);
+  color: var(--color-text-interactive, var(--text-interactive-base, var(--syntax-info, #2a5c91)));
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -41,11 +41,29 @@
   z-index: 30;
   max-width: min(520px, calc(100vw - 48px));
   padding: 7px 10px;
-  border: 1px solid color-mix(in srgb, var(--syntax-error, #dc2626) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-error, var(--syntax-error, #a23a31)) 42%, transparent);
   border-radius: 8px;
-  background: var(--background-strong, #ffffff);
-  color: var(--syntax-error, #b91c1c);
+  background: var(--color-surface-solid, var(--background-stronger, #ffffff));
+  color: var(--color-error, var(--syntax-error, #a23a31));
   font-size: 12px;
   line-height: 1.45;
-  box-shadow: 0 8px 24px color-mix(in srgb, #000 18%, transparent);
+  box-shadow: var(--atlas-shadow-md, 0 8px 24px color-mix(in srgb, #000 18%, transparent));
+}
+
+/* The legacy inline style in skill-mentions.js is injected after this sheet, so
+   restate the default theme's semantic tokens with higher specificity. Other
+   themes keep their own tokens. */
+
+html[data-theme="openscience"][data-color-scheme] [data-component="prompt-input"] span[data-type="skill"],
+html[data-theme="openscience"][data-color-scheme] [data-component="user-message"] [data-highlight="skill"] {
+  border-color: color-mix(in srgb, var(--color-text-interactive, var(--text-interactive-base, light-dark(#2a5c91, #8ab6de))) 38%, transparent);
+  background: color-mix(in srgb, var(--color-text-interactive, var(--text-interactive-base, light-dark(#2a5c91, #8ab6de))) 14%, transparent);
+  color: var(--color-text-interactive, var(--text-interactive-base, light-dark(#2a5c91, #8ab6de)));
+}
+
+html[data-theme="openscience"][data-color-scheme] .workspace-composer > .os-skill-error {
+  border-color: color-mix(in srgb, var(--color-error, light-dark(#a23a31, #e2a099)) 42%, transparent);
+  background: var(--color-surface, var(--color-surface-solid, #ffffff));
+  color: var(--color-error, light-dark(#a23a31, #e2a099));
+  box-shadow: var(--atlas-shadow-float, 0 8px 24px color-mix(in srgb, #000 18%, transparent));
 }

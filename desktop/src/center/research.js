@@ -68,10 +68,10 @@ const COPY = {
       title: "证据文件",
       count: (n) => `${n} 个引用`,
       empty: "尚未关联证据文件。选择角色后点“关联文件”。",
-      hint: "只关联项目内已有文件；移除引用或取消都不会改动项目原始文件。",
+      hint: "仅关联项目内文件。要更换观察基线，先保存记录，再选原角色，点“关联文件”重选同一文件并确认。",
       bannerTitle: "文件状态不等同于已验证",
       bannerBody:
-        "这里只记录文件是否找到、是否变化，以及返回的大小和修改时间；不读取内容，也不判断运行是否成功。日志仅按文件角色标注。",
+        "只比较文件是否存在、大小和修改时间，不读取内容或判断运行结果。保存草稿保留原观察基线；新路径记录首次观察。多条结论共用同一路径时，换版请另存为新文件。",
       roleLabel: "角色",
     },
     roles: {
@@ -84,14 +84,15 @@ const COPY = {
     },
     file: {
       present: "存在",
-      changed: "已变化",
+      changed: "元数据有变化",
       missing: "找不到",
       unknown: "状态未知",
       presentDetail: "项目内可定位",
-      missingDetail: "项目中未找到此文件；可能已移动、改名或删除。",
+      missingDetail: "文件缺失或不可访问；保存时保留原观察基线。",
       unknownDetail: "尚未返回此文件的状态；可点“重查文件”。",
-      changedPrefix: "自上次记录以来已变化",
-      unchangedSuffix: "自上次记录以来未发现变化",
+      changedPrefix: "与观察基线不同，未比对内容",
+      unchangedSuffix: "元数据与基线相同，未比对内容",
+      noBaseline: "尚无观察基线，未比对内容",
       factsSeparator: " · ",
       logNote: "仅按文件角色标注，不推断执行结果或验证状态。",
       locateTitle: "在项目中定位此文件",
@@ -100,7 +101,7 @@ const COPY = {
     summary: {
       references: (n) => `引用 ${n}`,
       present: (n) => `存在 ${n}`,
-      changed: (n) => `已变化 ${n}`,
+      changed: (n) => `元数据有变化 ${n}`,
       missing: (n) => `找不到 ${n}`,
       unknown: (n) => `状态未知 ${n}`,
     },
@@ -118,7 +119,7 @@ const COPY = {
     },
     notices: {
       savedTitle: "研究记录已保存",
-      savedBody: "已写入本机；项目原始文件未被修改。",
+      savedBody: "已写入本机。保存不更换已有基线，也不比对文件内容。",
       savedConcurrentTitle: "已保存提交的版本",
       savedConcurrentBody: "保存期间页面又有新修改，当前内容仍未保存。",
       exportedTitle: "交接记录已导出",
@@ -130,6 +131,8 @@ const COPY = {
       attachBody: (index, names) =>
         `已加入第 ${index + 1} 条结论：${names}。尚未自动保存，确认后点“保存记录”。`,
       attachNoChange: "没有新增文件引用；记录保持原样。",
+      adoptedTitle: "已更新观察基线",
+      adoptedBody: (path) => `${path}：已采用当前元数据，未比对内容。请重新核对相关结论。`,
       attachItem: (path, role) => `${path}（${role}）`,
       attachSeparator: "、",
       chooseCancelled: "已取消选择项目。",
@@ -151,7 +154,7 @@ const COPY = {
       if (summary.total === 0) return "已重查：当前没有引用文件。";
       const parts = [];
       if (summary.present) parts.push(`${summary.present} 个存在`);
-      if (summary.changed) parts.push(`${summary.changed} 个已变化`);
+      if (summary.changed) parts.push(`${summary.changed} 个元数据有变化`);
       if (summary.missing) parts.push(`${summary.missing} 个找不到`);
       if (summary.unknown) parts.push(`${summary.unknown} 个状态未知`);
       return `已重查 ${summary.total} 个引用文件：${parts.join("，")}。`;
@@ -244,10 +247,10 @@ const COPY = {
       title: "Evidence files",
       count: (n) => `${n} reference${n === 1 ? "" : "s"}`,
       empty: "No evidence files attached yet. Choose a role, then Attach file.",
-      hint: "Attach existing files from this project only; removing a reference or cancelling never changes original files.",
+      hint: "Project files only. To change a baseline, save the record, choose the original role, then use Attach file to select the same file and confirm.",
       bannerTitle: "File status is not verification",
       bannerBody:
-        "This records only whether a file was found, whether it changed, and any returned size and modification time. Contents are not read and a run is not judged successful. Logs are labeled by file role only.",
+        "Only presence, size and modification time are compared. Contents and run outcomes are not checked. Saving keeps existing baselines and records the first observation for new paths. For paths shared across claims, save a new version under a different name.",
       roleLabel: "Role",
     },
     roles: {
@@ -260,14 +263,15 @@ const COPY = {
     },
     file: {
       present: "Found",
-      changed: "Changed",
+      changed: "Metadata changed",
       missing: "Missing",
       unknown: "Status unknown",
       presentDetail: "Available in this project",
-      missingDetail: "Not found in this project; it may have moved, been renamed, or been deleted.",
+      missingDetail: "Missing or unavailable. Saving keeps the original observation baseline.",
       unknownDetail: "No status was returned for this file yet; choose Recheck files.",
-      changedPrefix: "Changed since last recorded",
-      unchangedSuffix: "No change detected since last recorded",
+      changedPrefix: "Differs from baseline; contents not compared",
+      unchangedSuffix: "Metadata matches baseline; contents not compared",
+      noBaseline: "No observation baseline; contents not compared",
       factsSeparator: " · ",
       logNote: "Labeled by file role only; does not infer execution results or verification status.",
       locateTitle: "Locate this file in the project",
@@ -276,7 +280,7 @@ const COPY = {
     summary: {
       references: (n) => `References ${n}`,
       present: (n) => `Found ${n}`,
-      changed: (n) => `Changed ${n}`,
+      changed: (n) => `Metadata changed ${n}`,
       missing: (n) => `Missing ${n}`,
       unknown: (n) => `Unknown ${n}`,
     },
@@ -294,7 +298,7 @@ const COPY = {
     },
     notices: {
       savedTitle: "Research record saved",
-      savedBody: "Written to this computer; original project files were not changed.",
+      savedBody: "Saved locally. Saving keeps existing baselines and does not compare file contents.",
       savedConcurrentTitle: "Submitted version saved",
       savedConcurrentBody: "New edits were made while saving; the current page still has unsaved changes.",
       exportedTitle: "Handoff record exported",
@@ -306,6 +310,8 @@ const COPY = {
       attachBody: (index, names) =>
         `Added to conclusion ${index + 1}: ${names}. Not saved automatically—review it, then choose Save record.`,
       attachNoChange: "No new file reference was added; the record is unchanged.",
+      adoptedTitle: "Observation baseline updated",
+      adoptedBody: (path) => `${path}: current metadata adopted. Contents were not compared. Recheck the claim yourself.`,
       attachItem: (path, role) => `${path} (${role})`,
       attachSeparator: ", ",
       chooseCancelled: "Project selection cancelled.",
@@ -327,7 +333,7 @@ const COPY = {
       if (summary.total === 0) return "Rechecked: there are no referenced files yet.";
       const parts = [];
       if (summary.present) parts.push(`${summary.present} found`);
-      if (summary.changed) parts.push(`${summary.changed} changed`);
+      if (summary.changed) parts.push(`${summary.changed} with metadata changes`);
       if (summary.missing) parts.push(`${summary.missing} missing`);
       if (summary.unknown) parts.push(`${summary.unknown} unknown`);
       return `Rechecked ${summary.total} referenced file${summary.total === 1 ? "" : "s"}: ${parts.join(", ")}.`;
@@ -681,7 +687,7 @@ export async function render(root, ctx) {
         title: status.modified || "",
       };
     }
-    const detail = [factsText || copy.file.presentDetail, status.changed === false ? copy.file.unchangedSuffix : ""]
+    const detail = [factsText || copy.file.presentDetail, status.changed === false ? copy.file.unchangedSuffix : copy.file.noBaseline]
       .filter(Boolean)
       .join(copy.file.factsSeparator);
     return {
@@ -1610,7 +1616,9 @@ export async function render(root, ctx) {
     const added = parsed.record.entries[index].files.filter((file) => !oldKeys.has(fileKey(file)));
     applyServerDraft(parsed, submitted, submittedSignature, "attach", index);
     let message;
-    if (added.length) {
+    if (result.adoptedBaseline) {
+      message = copy.notices.adoptedBody(result.adoptedBaseline);
+    } else if (added.length) {
       const names = added
         .map((file) => copy.notices.attachItem(file.path, roleLabel(file.role)))
         .join(copy.notices.attachSeparator);
@@ -1620,7 +1628,7 @@ export async function render(root, ctx) {
     }
     state.notice = {
       tone: "info",
-      title: copy.notices.attachTitle,
+      title: result.adoptedBaseline ? copy.notices.adoptedTitle : copy.notices.attachTitle,
       message,
       code: "",
       clearOnEdit: false,

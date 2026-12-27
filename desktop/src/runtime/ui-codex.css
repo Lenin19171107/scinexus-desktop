@@ -64,3 +64,257 @@ html:root .session-scroller [data-slot="session-turn-message-container"] {
 html:root form.workspace-composer {
   border-radius: 22px;
 }
+
+/* Default theme palette: neutral black and warm white. Scoped to the bundled
+   "openscience" theme so every other theme keeps its own tokens. Syntax, diff
+   and chart colours stay upstream. Opaque six-digit hex is required for
+   --background-base and --text-strong: appearance.mjs stores them for launch. */
+html:root[data-theme="openscience"][data-color-scheme="dark"] {
+  --scinexus-nav: #141414;
+  --scinexus-pane: #1e1e1e;
+  --scinexus-pane-subtle: #262626;
+  --scinexus-control: #2c2c2c;
+  --scinexus-control-hover: #343434;
+  --scinexus-primary: #f2f2f2;
+  --scinexus-primary-hover: #ffffff;
+  --scinexus-on-primary: #171717;
+
+  --background-base: #181818;
+  --background-weak: #1e1e1e;
+  --background-strong: #1e1e1e;
+  --background-stronger: #242424;
+  --surface-raised-stronger-non-alpha: #242424;
+  --surface-raised-strong: #2c2c2c;
+  --surface-raised-strong-hover: #343434;
+  --surface-raised-stronger: #2c2c2c;
+  --surface-raised-stronger-hover: #343434;
+  --surface-float-base: #2c2c2c;
+  --surface-float-base-hover: #383838;
+  --color-bg-elevated: #2c2c2c;
+
+  --input-base: #242424;
+  --input-hover: #2c2c2c;
+  --input-active: #2c2c2c;
+  --input-focus: #2c2c2c;
+  --input-selected: #383838;
+  --input-disabled: #1e1e1e;
+
+  --text-strong: #f3f3f3;
+  --text-base: #cccccc;
+  --text-weak: #a3a3a3;
+  --text-weaker: #949494;
+  --text-interactive-base: #8ab6de;
+
+  --border-weak-base: #383838;
+  --border-weak-hover: #4a4a4a;
+  --border-base: #383838;
+  --border-hover: #4a4a4a;
+  --border-strong-base: #5c5c5c;
+  --border-focus: #8ab6de;
+  --border-selected: #8ab6de;
+
+  --icon-base: #a3a3a3;
+  --icon-hover: #cccccc;
+  --icon-active: #f3f3f3;
+  --icon-selected: #f3f3f3;
+  --icon-focus: #f3f3f3;
+  --icon-strong-active: #d9d9d9;
+
+  --surface-success-strong: #8ac0a3;
+  --surface-warning-strong: #dab577;
+  --surface-critical-strong: #e2a099;
+  --icon-success-base: #8ac0a3;
+  --icon-warning-base: #dab577;
+  --icon-critical-base: #e2a099;
+  --icon-critical-hover: #ecb9b4;
+  --text-on-success-base: #8ac0a3;
+  --text-on-critical-base: #e2a099;
+}
+
+html:root[data-theme="openscience"][data-color-scheme="light"] {
+  --scinexus-nav: #f4f4f1;
+  --scinexus-pane: #ffffff;
+  --scinexus-pane-subtle: #f4f4f1;
+  --scinexus-control: #f0f0ec;
+  --scinexus-control-hover: #e6e6e1;
+  --scinexus-primary: #1c1c1c;
+  --scinexus-primary-hover: #333633;
+  --scinexus-on-primary: #f6f6f6;
+
+  --background-base: #fafaf8;
+  --background-weak: #f4f4f1;
+  --background-strong: #ffffff;
+  --background-stronger: #ffffff;
+  --surface-raised-stronger-non-alpha: #ffffff;
+  --surface-raised-strong: #ffffff;
+  --surface-raised-strong-hover: #f0f0ec;
+  --surface-raised-stronger: #ffffff;
+  --surface-float-base: #202321;
+  --surface-float-base-hover: #3a3d3a;
+
+  /* Translucent ink keeps hover and selection visible on canvas, nav and white. */
+  --surface-base: #20232108;
+  --surface-base-hover: #2023210f;
+  --surface-base-active: #20232117;
+  --surface-raised-base: #20232106;
+  --surface-raised-base-hover: #2023210f;
+  --surface-raised-base-active: #20232117;
+  --surface-weak: #2023210f;
+  --surface-weaker: #20232117;
+  --surface-inset-base: #f4f4f1;
+  --surface-inset-base-hover: #f0f0ec;
+  --surface-interactive-base: #ecece8;
+  --surface-interactive-hover: #e0e0db;
+  --surface-interactive-weak: #f4f4f1;
+  --surface-interactive-weak-hover: #ecece8;
+  --button-ghost-hover: #20232108;
+  --button-ghost-hover2: #2023210f;
+
+  --input-base: #ffffff;
+  --input-hover: #ffffff;
+  --input-active: #ffffff;
+  --input-focus: #ffffff;
+  --input-selected: #e4e4df;
+  --input-disabled: #ecece8;
+
+  --text-strong: #202321;
+  --text-base: #424642;
+  --text-weak: #606460;
+  --text-weaker: #6a6e6a;
+  --text-interactive-base: #2a5c91;
+
+  --border-weak-base: #dededa;
+  --border-weak-hover: #c6c8c1;
+  --border-base: #dededa;
+  --border-hover: #c6c8c1;
+  --border-strong-base: #b4b6b0;
+  --border-focus: #2a5c91;
+  --border-selected: #2a5c91;
+
+  --icon-base: #606460;
+  --icon-hover: #424642;
+  --icon-active: #202321;
+  --icon-selected: #202321;
+  --icon-focus: #202321;
+  --icon-weak-base: #888c88;
+  --icon-weak-hover: #6a6e6a;
+  --icon-weak-active: #606460;
+  --icon-weak-selected: #606460;
+  --icon-weak-focus: #606460;
+  --icon-disabled: #a9aca8;
+  --icon-strong-active: #424642;
+
+  --surface-success-strong: #256c47;
+  --surface-warning-strong: #7d530d;
+  --surface-critical-strong: #a23a31;
+  --icon-success-base: #256c47;
+  --icon-warning-base: #7d530d;
+  --icon-critical-base: #a23a31;
+  --icon-critical-hover: #8b2f27;
+  --text-on-success-base: #256c47;
+  --text-on-critical-base: #a23a31;
+}
+
+html:root[data-theme="openscience"][data-color-scheme] {
+  --button-primary-base: var(--scinexus-primary);
+  --button-secondary-base: var(--scinexus-control);
+  --button-secondary-hover: var(--scinexus-control-hover);
+  --icon-invert-base: var(--scinexus-on-primary);
+  --icon-strong-base: var(--scinexus-primary);
+  --icon-strong-hover: var(--scinexus-primary-hover);
+  --icon-strong-focus: var(--scinexus-primary);
+  --icon-strong-selected: var(--scinexus-primary);
+  --surface-brand-base: var(--scinexus-primary);
+  --surface-brand-hover: var(--scinexus-primary-hover);
+  --color-accent: var(--scinexus-primary);
+  --color-accent-hover: var(--scinexus-primary-hover);
+  --color-on-accent: var(--scinexus-on-primary);
+}
+
+/* Window strip and navigation recede behind the conversation. */
+html:root[data-theme="openscience"][data-color-scheme] .workspace-header.g-strip {
+  background: var(--scinexus-nav) !important;
+}
+
+html:root[data-theme="openscience"][data-color-scheme] .research-inspector__header {
+  background: var(--scinexus-nav);
+}
+
+/* Below 720px upstream turns the sidebar into a floating drawer; leave that surface alone. */
+@media (min-width: 720px) {
+  html:root[data-theme="openscience"][data-color-scheme] .session-sidebar {
+    background: var(--scinexus-nav);
+  }
+}
+
+html:root[data-theme="openscience"][data-color-scheme] .session-sidebar__filter {
+  background: var(--input-base);
+}
+
+/* The inspector is its own sheet, so its content resolves the canvas tokens to it. */
+html:root[data-theme="openscience"][data-color-scheme] .session-right-pane {
+  --background-base: var(--scinexus-pane);
+  --background-weak: var(--scinexus-pane-subtle);
+  --color-bg: var(--scinexus-pane);
+  --color-bg-subtle: var(--scinexus-pane-subtle);
+  background: var(--scinexus-pane);
+}
+
+/* Rows inside floating layers lift on hover instead of sinking to the canvas tone. */
+html:root[data-theme="openscience"][data-color-scheme]
+  :is(form.workspace-composer, .workspace-composer__suggestions, .command-palette, [data-model-settings-popover]) {
+  --color-bg-subtle: var(--scinexus-control);
+  --model-control-raised: var(--scinexus-control);
+  --model-control-hover: var(--scinexus-control-hover);
+}
+
+/* Settings: same navigation tone, visible borderless controls, one primary action. */
+html:root[data-theme="openscience"][data-color-scheme]
+  :is(.settings-dialog, [data-component="dialog"]:has([data-slot="dialog-content"].settings-dialog)) {
+  --settings-canvas: var(--background-base);
+  --settings-rail: var(--scinexus-nav);
+  --settings-surface-muted: var(--scinexus-control);
+  --settings-primary: var(--scinexus-primary);
+  --settings-primary-hover: var(--scinexus-primary-hover);
+  --settings-on-primary: var(--scinexus-on-primary);
+  --settings-accent: #8c8c8c;
+}
+
+/* The answer being read carries the strongest ink. */
+html:root[data-theme="openscience"][data-color-scheme]
+  .session-scroller
+  [data-component="markdown"][data-slot="assistant-prose"] {
+  color: var(--text-strong);
+}
+
+html:root[data-theme="openscience"][data-color-scheme] :is(input, textarea)::placeholder {
+  color: var(--text-weaker);
+  opacity: 1;
+}
+
+/* An unset switch or checkbox still has to be findable on a near-white or near-black sheet. */
+html:root[data-theme="openscience"][data-color-scheme]
+  :is([data-component="switch"], [data-component="checkbox"]):not([data-checked], [data-disabled], [data-invalid], :focus-within)
+  :is([data-slot="switch-control"], [data-slot="checkbox-checkbox-control"]) {
+  border-color: var(--icon-weak-base);
+}
+
+html:root[data-theme="openscience"][data-color-scheme]
+  [data-component="switch"]:not([data-checked], [data-disabled])
+  [data-slot="switch-thumb"] {
+  background: var(--icon-weak-base);
+}
+
+/* The app frame never scrolls. Without this the root's reserved scrollbar gutter
+   shows as a canvas-coloured strip beside the inspector. */
+html:root[data-theme="openscience"][data-color-scheme] {
+  scrollbar-gutter: auto;
+}
+
+html:root[data-theme="openscience"][data-color-scheme] .atlas-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong-base);
+}
+
+html:root[data-theme="openscience"][data-color-scheme] .atlas-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-weaker);
+}

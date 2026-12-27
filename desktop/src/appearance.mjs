@@ -6,9 +6,7 @@ import path from "node:path"
 const HEX = /^#[0-9a-f]{6}$/i
 const MODES = ["light", "dark"]
 const SCHEMES = ["system", "light", "dark"]
-// background-base and text-strong of the workspace's default theme
-// (frontend/ui/src/theme/themes/openscience.json); the "desktop splash" tests
-// in frontend/ui/src/components/atom-loader.test.ts keep the two in step.
+// Matches the default workspace palette in runtime/ui-codex.css.
 const theme = JSON.parse(readFileSync(new URL("./splash/theme.json", import.meta.url), "utf8"))
 
 const colours = (value) =>
@@ -60,9 +58,11 @@ export function mergeAppearance(previous, reported) {
  * workspace is about to use, on the remembered colours for that mode when it
  * has run in it and on the theme's own otherwise.
  */
-export function resolveAppearance(stored, systemDark) {
+export function resolveAppearance(stored, systemDark, useWorkspacePalette = true) {
   if (!stored) return defaultAppearance()
   const mode = stored.scheme === "system" ? (systemDark ? "dark" : "light") : stored.scheme
+  // The previous installation may have cached the old default pair in both modes.
+  if (useWorkspacePalette && stored.theme === "openscience") return defaultAppearance(mode)
   return { mode, ...(stored.colors[mode] ?? defaultAppearance(mode)) }
 }
 

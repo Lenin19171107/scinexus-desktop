@@ -1,35 +1,38 @@
 /* Subagent list and detail drawer. All selectors are scoped to osap-* hooks. */
 .osap-root,
 .osap-launcher {
-  --osap-panel-bg: var(--color-surface-solid, light-dark(#f8fbff, #121822));
-  --osap-raised: var(--color-surface-raised, light-dark(#ffffff, #192231));
-  --osap-inset: var(--color-bg-subtle, light-dark(#edf3fa, #0d141f));
-  --osap-input: var(--color-input, light-dark(#ffffff, #0c121c));
-  --osap-text: var(--color-text, light-dark(#172033, #e8effa));
-  --osap-text-strong: light-dark(#0a1424, #f6f9ff);
-  --osap-muted: var(--color-text-muted, light-dark(#47566d, #a6b3c8));
-  --osap-faint: var(--color-text-faint, light-dark(#5e6e85, #8797af));
-  --osap-border: var(--color-border, light-dark(rgba(25, 42, 68, 0.14), rgba(159, 184, 224, 0.15)));
-  --osap-border-strong: var(--color-border-strong, light-dark(rgba(25, 42, 68, 0.24), rgba(183, 205, 240, 0.26)));
-  --osap-hover: var(--color-hover, light-dark(rgba(25, 55, 97, 0.055), rgba(148, 175, 224, 0.1)));
-  --osap-active: var(--color-active, light-dark(rgba(25, 55, 97, 0.095), rgba(148, 175, 224, 0.16)));
-  --osap-blue: light-dark(#1d5ed6, #6aafff);
-  --osap-blue-strong: light-dark(#174dba, #8cc4ff);
-  --osap-blue-text: light-dark(#174fad, #9bcaff);
+  --osap-panel-bg: var(--scinexus-pane, var(--color-surface-solid, light-dark(#ffffff, #1e1e1e)));
+  --osap-raised: var(--color-surface, var(--color-surface-solid, light-dark(#ffffff, #2c2c2c)));
+  --osap-inset: var(--scinexus-pane-subtle, var(--color-bg-subtle, light-dark(#f4f4f1, #1e1e1e)));
+  --osap-input: var(--color-input, light-dark(#ffffff, #242424));
+  --osap-text: var(--color-text, light-dark(#202321, #f3f3f3));
+  --osap-text-strong: var(--color-text, light-dark(#202321, #f3f3f3));
+  --osap-secondary: var(--color-text-secondary, var(--color-text-muted, light-dark(#424642, #cccccc)));
+  --osap-muted: var(--color-text-muted, light-dark(#606460, #a3a3a3));
+  --osap-faint: var(--color-text-muted, light-dark(#606460, #a3a3a3));
+  --osap-border: var(--color-border, light-dark(#dededa, #383838));
+  --osap-border-strong: var(--color-border-strong, light-dark(#b4b6b0, #5c5c5c));
+  --osap-hover: var(--color-hover, light-dark(#f4f4f1, #2c2c2c));
+  --osap-active: var(--color-active, light-dark(#e7e7e2, #343434));
+  --osap-blue: var(--color-text-interactive, var(--text-interactive-base, var(--color-focus, light-dark(#2a5c91, #8ab6de))));
+  --osap-blue-text: var(--osap-blue);
   --osap-blue-soft: color-mix(in srgb, var(--osap-blue) 13%, transparent);
   --osap-blue-line: color-mix(in srgb, var(--osap-blue) 40%, var(--osap-border));
-  --osap-blue-hover: color-mix(in srgb, var(--osap-blue) 22%, transparent);
-  --osap-on-blue: light-dark(#ffffff, #061120);
-  --osap-green: var(--color-success, light-dark(#126b3a, #61d995));
+  --osap-focus: var(--color-focus, var(--osap-blue));
+  --osap-action: var(--color-brand, var(--button-primary-base, light-dark(#1c1c1c, #f2f2f2)));
+  --osap-action-hover: var(--surface-brand-hover, light-dark(#333633, #ffffff));
+  --osap-action-ink: var(--color-on-accent, light-dark(#f6f6f6, #171717));
+  --osap-green: var(--color-success, light-dark(#256c47, #8ac0a3));
   --osap-green-soft: color-mix(in srgb, var(--osap-green) 12%, transparent);
   --osap-green-line: color-mix(in srgb, var(--osap-green) 38%, var(--osap-border));
-  --osap-amber: var(--color-warning, light-dark(#8a4b06, #f5bd60));
+  --osap-amber: var(--color-warning, light-dark(#7d530d, #dab577));
   --osap-amber-soft: color-mix(in srgb, var(--osap-amber) 12%, transparent);
   --osap-amber-line: color-mix(in srgb, var(--osap-amber) 38%, var(--osap-border));
-  --osap-red: var(--color-error, light-dark(#b4232b, #ff8a8a));
+  --osap-red: var(--color-error, light-dark(#a23a31, #e2a099));
   --osap-red-soft: color-mix(in srgb, var(--osap-red) 11%, transparent);
   --osap-red-line: color-mix(in srgb, var(--osap-red) 40%, var(--osap-border));
   --osap-on-red: light-dark(#ffffff, #250707);
+  --osap-drawer-shadow: var(--atlas-shadow-float, 0 26px 68px -22px rgba(0, 0, 0, 0.42), 0 10px 24px -14px rgba(0, 0, 0, 0.3));
   --osap-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --osap-font: var(--font-sans, var(--font-family-sans, "Inter Variable", Inter, "Segoe UI", "Microsoft YaHei UI", sans-serif));
   --osap-mono: var(--font-code, var(--font-family-mono, "Cascadia Code", Consolas, monospace));
@@ -76,7 +79,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: var(--color-text-secondary, var(--osap-muted));
+  color: var(--osap-secondary);
   font-family: var(--osap-font);
   font-size: 12px;
   font-weight: var(--font-weight-medium, 500);
@@ -91,8 +94,8 @@
 
 .osap-launcher:hover,
 .osap-launcher[aria-expanded="true"] {
-  background: var(--color-hover, var(--osap-hover));
-  color: var(--color-text, var(--osap-text-strong));
+  background: var(--osap-hover);
+  color: var(--osap-text-strong);
 }
 
 .osap-launcher[aria-expanded="true"] {
@@ -104,7 +107,7 @@
 }
 
 .workspace-header .osap-launcher:focus-visible {
-  outline: 2px solid var(--color-focus, var(--osap-blue)) !important;
+  outline: 2px solid var(--osap-focus) !important;
   outline-offset: -2px;
 }
 
@@ -131,12 +134,12 @@
 }
 
 .osap-launcher[data-running="false"] .osap-launcher-count {
-  background: var(--osap-inset);
+  background: var(--osap-hover);
   color: var(--osap-muted);
 }
 
 .osap-launcher[data-loading="true"] .osap-launcher-count {
-  background: var(--osap-inset);
+  background: var(--osap-hover);
   color: var(--osap-faint);
 }
 
@@ -204,9 +207,7 @@
   border-radius: 14px;
   background: var(--osap-panel-bg);
   color: var(--osap-text);
-  box-shadow:
-    0 26px 68px -22px rgba(2, 9, 20, 0.58),
-    0 10px 24px -14px rgba(2, 9, 20, 0.42);
+  box-shadow: var(--osap-drawer-shadow);
   animation: osap-drawer-in 190ms var(--osap-ease);
 }
 
@@ -555,7 +556,7 @@
 }
 
 .osap-row:focus-visible {
-  outline: 2px solid var(--osap-blue) !important;
+  outline: 2px solid var(--osap-focus) !important;
   outline-offset: -2px;
 }
 
@@ -1344,8 +1345,8 @@
 }
 
 .osap-message[data-role="assistant"] {
-  border-color: color-mix(in srgb, var(--osap-blue) 25%, var(--osap-border));
-  background: color-mix(in srgb, var(--osap-blue-soft) 42%, var(--osap-inset));
+  border-color: var(--osap-border);
+  background: var(--osap-raised);
 }
 
 .osap-message-head {
@@ -1696,14 +1697,14 @@
 }
 
 .osap-button-primary {
-  border-color: var(--osap-blue);
-  background: var(--osap-blue);
-  color: var(--osap-on-blue);
+  border-color: var(--osap-action);
+  background: var(--osap-action);
+  color: var(--osap-action-ink);
 }
 
 .osap-button-primary:hover:not(:disabled) {
-  border-color: var(--osap-blue-strong);
-  background: var(--osap-blue-strong);
+  border-color: var(--osap-action-hover);
+  background: var(--osap-action-hover);
 }
 
 .osap-button-secondary {
@@ -1853,7 +1854,7 @@
 }
 
 .osap-root :is(button, input, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--osap-blue);
+  outline: 2px solid var(--osap-focus);
   outline-offset: 2px;
 }
 

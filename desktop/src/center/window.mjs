@@ -7,6 +7,7 @@ import {configDir, profile, stateDir, settings, save, isZh, undo} from "../profi
 import { shellStatus, offerPowerShell } from "../terminal/install.mjs"
 import { magpieConnection } from "./magpie-connection.mjs"
 import { BRAND, mainRepositoryGuide } from "./updates.mjs"
+import { defaultAppearance } from "../appearance.mjs"
 
 const index = fileURLToPath(new URL("./index.html", import.meta.url))
 const modules = {
@@ -67,7 +68,7 @@ async function directory(url, address) {
   return folder && path.isAbsolute(folder) && path.dirname(folder) !== folder ? folder : ""
 }
 
-export function center({address, workspace, createWorkspace, restart, ignoredEnvKeys, canApplyLimits, magpieChanged, entryChanged = () => {}}) {
+export function center({address, workspace, createWorkspace, restart, ignoredEnvKeys, canApplyLimits, magpieChanged, entryChanged = () => {}, appearance = defaultAppearance}) {
   let window
   let guideWindow
   let updateNotice
@@ -243,6 +244,12 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
     if (result?.ok === true && modelChanges.has(action)) entryChanged()
     return result
   }
+  function updateAppearance() {
+    if (!window || window.isDestroyed()) return
+    const {mode} = appearance()
+    window.setBackgroundColor(defaultAppearance(mode).background)
+    window.webContents.send("ose:appearance", mode)
+  }
   async function open(page = "welcome") {
     if (!isCenterPage(page)) return false
     const current = ++generation
@@ -258,10 +265,11 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
       window.webContents.send("ose:page", page)
       return true
     }
+    const {mode} = appearance()
     const view = new BrowserWindow({
       title: isZh() ? `配置中心 · ${BRAND.displayName}` : `Settings · ${BRAND.name}`,
       icon: fileURLToPath(new URL("../runtime/openscience.ico", import.meta.url)),
-      width: 1180, height: 820, minWidth: 900, minHeight: 620, backgroundColor: "#121316", show: false,
+      width: 1180, height: 820, minWidth: 900, minHeight: 620, backgroundColor: defaultAppearance(mode).background, show: false,
       webPreferences: {
         preload: fileURLToPath(new URL("./preload.cjs", import.meta.url)),
         contextIsolation: true, nodeIntegration: false, sandbox: true,
@@ -299,8 +307,9 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
       return invoke(action, payload)
     })
     try {
-      await view.loadFile(index, {query: {page, version: app.getVersion()}})
+      await view.loadFile(index, {query: {page, version: app.getVersion(), scheme: mode}})
       if (!view.isDestroyed()) {
+        if (appearance().mode !== mode) updateAppearance()
         view.on("close", () => {
           if (!settings().welcomed) void save({welcomed: true}).catch(error => console.warn(error.message))
         })
@@ -315,7 +324,7 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
     return false
   }
   return {
-    open, magpie,
+    open, magpie, updateAppearance,
     dispose: () => {generation++; magpie.dispose(); updateNotice?.close(); window?.destroy()},
     async start() {
       if (!settings().welcomed) await open("welcome")

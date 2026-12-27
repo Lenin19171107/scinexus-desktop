@@ -104,7 +104,7 @@ function appearanceFile() {
 
 function appearance() {
   // Resolved at each paint, so a System scheme follows the OS as it is now.
-  return resolveAppearance(state.appearance, nativeTheme.shouldUseDarkColors)
+  return resolveAppearance(state.appearance, nativeTheme.shouldUseDarkColors, Boolean(desktop.ui))
 }
 
 // The workspace owns its theme. Reading the tokens it resolved, and the scheme
@@ -145,10 +145,12 @@ async function readAppearanceReport(window) {
  * close can land together, and each fold reads the record the previous one left.
  */
 function rememberAppearance(window) {
+  if (remoteWindows.has(window)) return
   state.appearanceTask = Promise.resolve(state.appearanceTask)
     .catch(() => undefined)
     .then(async () => {
       state.appearance = await saveAppearance(appearanceFile(), state.appearance, await readAppearanceReport(window))
+      panel.updateAppearance()
     })
     .catch(() => undefined)
   return state.appearanceTask
@@ -1167,6 +1169,7 @@ function publishMagpie(window) {
 }
 
 const panel = center({
+  appearance,
   address: () => state.address,
   magpieChanged: () => windows.forEach(publishMagpie),
   canApplyLimits: () => desktop.canApplyLimits(),

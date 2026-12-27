@@ -6,15 +6,15 @@
  */
 :root {
   color-scheme: light;
-  --ose-canvas: light-dark(#f4f5f7, #121316);
-  --ose-surface: light-dark(#ffffff, #1a1b1f);
-  --ose-surface-raised: light-dark(#ffffff, #202227);
-  --ose-surface-muted: light-dark(#eceef2, #16171a);
-  --ose-surface-strong: light-dark(#e2e5ea, #24262b);
-  --ose-ink: light-dark(#16181d, #e6e8eb);
-  --ose-ink-muted: light-dark(#4b5563, #a3a8b0);
-  --ose-ink-subtle: light-dark(#5b6472, #8d939c);
-  --ose-border: light-dark(#d6dae2, rgba(201, 209, 219, 0.1));
+  --ose-canvas: light-dark(#fafaf8, #181818);
+  --ose-surface: light-dark(#ffffff, #242424);
+  --ose-surface-raised: light-dark(#ffffff, #2c2c2c);
+  --ose-surface-muted: light-dark(#f4f4f1, #141414);
+  --ose-surface-strong: light-dark(#ebebe8, #303030);
+  --ose-ink: light-dark(#202321, #f3f3f3);
+  --ose-ink-muted: light-dark(#424642, #cccccc);
+  --ose-ink-subtle: light-dark(#606460, #a3a3a3);
+  --ose-border: light-dark(#dededa, #383838);
   --ose-border-strong: light-dark(#a7afbc, rgba(201, 209, 219, 0.18));
   --ose-accent: light-dark(#2563eb, #3b82f6);
   --ose-accent-hover: light-dark(#1d4ed8, #60a5fa);
@@ -48,8 +48,8 @@
   --surface: var(--ose-surface);
   --surface-strong: var(--ose-surface-raised);
   --surface-subtle: var(--ose-surface-muted);
-  --text: light-dark(#16181d, #e6e8eb);
-  --text-strong: light-dark(#101216, #f5f6f7);
+  --text: var(--ose-ink);
+  --text-strong: var(--ose-ink);
   --text-muted: var(--ose-ink-muted);
   --text-soft: var(--ose-ink-subtle);
   --border: light-dark(rgba(22, 24, 29, 0.12), rgba(201, 209, 219, 0.1));

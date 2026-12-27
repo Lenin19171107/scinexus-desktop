@@ -93,6 +93,7 @@ export function roster({ client, signal }, directory, rules, translate, zod) {
     idle: translate("空闲", "idle"), error: translate("出错", "error"),
   }
   const currentTurn = parentID => turnEpoch.get(parentID) ?? 0
+  const newInput = translate("新输入", "New input")
   const STAGE_TEXT = {
     early: ["未到期", "not yet due", "按预计窗口轻量核对已有成果，不按超时处理",
       "check existing results lightly within the estimate; do not treat as overdue"],
@@ -635,14 +636,27 @@ export function roster({ client, signal }, directory, rules, translate, zod) {
 
   function interrupt(id) {
     if (typeof id === "string") {
-      turnEpoch.set(id, currentTurn(id) + 1)
+      const turn = currentTurn(id) + 1
+      let peak = 0
       for (const [sessionID, timer] of running) {
-        if (timer.parentID === id) running.delete(sessionID)
+        if (timer.parentID !== id) continue
+        const item = agents.get(sessionID)
+        if (item?.status !== "running" || item.callID !== timer.generation || timer.turn !== turn - 1) {
+          running.delete(sessionID)
+          continue
+        }
+        timer.turn = turn
+        item.turn = turn
+        peak++
       }
-      batchStats.delete(id)
+      turnEpoch.set(id, turn)
+      if (peak) {
+        batchStats.set(id, { turn, peak, notified: false })
+        save()
+      } else batchStats.delete(id)
       pendingNotices.delete(id)
     }
-    changes.emit(id, translate("新输入", "New input"))
+    changes.emit(id, newInput)
   }
 
   const timer = setInterval(() => check(), CHECK_INTERVAL_MS)
@@ -701,6 +715,7 @@ export function roster({ client, signal }, directory, rules, translate, zod) {
         const dueAt = nextDueAt(id)
         const waitMs = restrictWait(requested, dueAt, now)
         const timerCapped = dueAt !== null && waitMs < requested
+        const turn = currentTurn(id)
         const reason = await new Promise(resolve => {
           let finished = false
           const abort = () => done(translate("已中断", "Interrupted"))
@@ -741,6 +756,7 @@ export function roster({ client, signal }, directory, rules, translate, zod) {
           if (context.abort?.aborted || signal?.aborted) abort()
           else done("done")
         })
+        if (turn !== currentTurn(id)) return newInput
         return reason + "\n" + describe(id, selection)
       }),
     agents_signal: {

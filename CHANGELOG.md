@@ -1,10 +1,16 @@
 # 更新日志（SciNexus · 科研枢纽）
 
-本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前版本为 **`0.4.1`**（2026-12-26，未进行代码签名）；`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的完整历史记录保留在下方。
+本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前稳定版为 **`0.4.1`**（2026-12-26，未进行代码签名）；`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的完整历史记录保留在下方。
 
 本项目衍生自 Synthetic Sciences 的 OpenScience `v2.0.156`（`Apache-2.0`，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)），完整保留上游版权、第三方署名与知识产权声明（见 [TRADEMARKS.md](TRADEMARKS.md)）。自 `0.1.2` 起默认以自带密钥（BYOK）模式运行，默认隐藏上游账号登录与 Ace 托管入口，需要时可在高级选项中显式开启。
 
 ---
+
+## [0.4.2-rc.1](https://github.com/Lenin19171107/scinexus-desktop/releases/tag/v0.4.2-rc.1) · 预发布 / Pre-release
+
+- 默认工作区主题改为暖白与中性黑，保留配色方案、跟随系统、其他主题和缩放选择。启动页与「教程与设置」窗口跟随工作区明暗。The default workspace uses warm white and neutral black without resetting theme, system-following, or zoom preferences.
+- 研究记录的文字编辑不再重置引用文件的观察基线。文件状态只说明元数据变化，不代表已核对内容。Saving notes now preserves file baselines; metadata checks are explicitly distinguished from content verification.
+- 修正新消息打断等待时，仍在运行的子任务丢失计时提醒的问题。New user input interrupts the wait without losing active workers' timers.
 
 ## [0.4.1] - 2026-12-26
 

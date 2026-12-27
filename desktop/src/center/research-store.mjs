@@ -34,8 +34,8 @@ function invalidRecord(zh, en) {
 function storageCorrupt() {
   return new ResearchError(
     "storage-corrupt",
-    "本机研究记录文件已损坏，无法读取。未改动原文件；请先备份该文件，再明确保存新记录以恢复。",
-    "The local research record file is damaged and could not be read. It was left untouched; back it up before explicitly saving a new record to recover.",
+    "无法读取本机研究记录，未覆盖原文件。请先备份，再从有效副本恢复。",
+    "The local research record could not be read and was not overwritten. Back it up before restoring a valid copy.",
   )
 }
 
@@ -393,7 +393,7 @@ export async function readSavedProject(stateDir, project) {
     throw storageCorrupt()
   }
   const baseline = validateStoredBaseline(stored.files)
-  return { record, baseline, exists: true }
+  return { record, baseline, exists: true, source }
 }
 
 function baselineOf(status) {
@@ -401,16 +401,21 @@ function baselineOf(status) {
   return { path: status.path, exists: true, size: status.size, modified: status.modified }
 }
 
-export async function writeSavedProject(stateDir, project, record, statuses) {
+export async function writeSavedProject(stateDir, project, record, observations, previousSource) {
   const { directory, file } = storageLocation(stateDir, project)
   const document = {
     version: STORAGE_VERSION,
     record,
-    files: statuses.map(baselineOf),
+    files: observations.map(baselineOf),
   }
   const temporary = `${file}.${process.pid}.${randomUUID()}.tmp`
   try {
     await fs.mkdir(directory, { recursive: true, mode: 0o700 })
+    if (previousSource !== undefined) {
+      await writeExclusive(`${file}.v1.bak`, previousSource).catch((error) => {
+        if (error?.code !== "EEXIST") throw error
+      })
+    }
     await fs.writeFile(temporary, `${JSON.stringify(document, null, 2)}\n`, {
       encoding: "utf8",
       mode: 0o600,
@@ -427,7 +432,7 @@ export async function writeSavedProject(stateDir, project, record, statuses) {
   }
 }
 
-async function fileStatus(projectRoot, relativePath) {
+export async function fileStatus(projectRoot, relativePath) {
   const candidate = path.join(projectRoot, ...relativePath.split("/"))
   try {
     const real = await fs.realpath(candidate)
@@ -445,7 +450,7 @@ async function fileStatus(projectRoot, relativePath) {
   }
 }
 
-function sameFileMetadata(status, baseline) {
+export function sameFileMetadata(status, baseline) {
   if (status.exists !== baseline.exists) return false
   if (!status.exists) return true
   return status.size === baseline.size && status.modified === baseline.modified
@@ -455,6 +460,7 @@ export async function inspectRecordFiles(projectRoot, record, baseline) {
   const statuses = []
   for (const relativePath of recordReferences(record)) {
     const status = await fileStatus(projectRoot, relativePath)
+    status.contentCompared = false
     const saved = baseline?.get(relativePath)
     if (saved) status.changed = !sameFileMetadata(status, saved)
     statuses.push(status)
@@ -500,12 +506,13 @@ const MARKDOWN_COPY = Object.freeze({
     method: "**方法**",
     limitations: "**局限与待核实项**",
     references: "**关联文件**",
-    columns: ["相对路径", "存在", "大小（字节）", "修改时间（ISO）", "较上次保存"],
+    columns: ["相对路径", "存在", "大小（字节）", "修改时间（ISO）", "与观察基线相比（未比对内容）"],
     yes: "是",
     no: "否",
-    changed: "已变化",
-    unchanged: "未变化",
-    noBaseline: "未知（尚无已保存基线）",
+    changed: "元数据有变化",
+    unchanged: "元数据相同",
+    noBaseline: "尚无观察基线",
+    unavailable: "文件缺失或不可访问",
     missing: "—",
     roles: { input: "输入", script: "脚本", output: "输出", log: "日志", source: "来源" },
   },
@@ -527,12 +534,13 @@ const MARKDOWN_COPY = Object.freeze({
     method: "**Method**",
     limitations: "**Limitations and open questions**",
     references: "**Referenced files**",
-    columns: ["Relative path", "Exists", "Size (bytes)", "Modified (ISO)", "Since last save"],
+    columns: ["Relative path", "Exists", "Size (bytes)", "Modified (ISO)", "Observation baseline (contents not compared)"],
     yes: "Yes",
     no: "No",
-    changed: "Changed",
-    unchanged: "Unchanged",
-    noBaseline: "Unknown (no saved baseline)",
+    changed: "Metadata changed",
+    unchanged: "Metadata matches",
+    noBaseline: "No observation baseline",
+    unavailable: "Missing or unavailable",
     missing: "—",
     roles: { input: "Input", script: "Script", output: "Output", log: "Log", source: "Source" },
   },
@@ -566,12 +574,9 @@ export function buildMarkdown(record, statuses, language) {
       `| ${copy.columns.map(() => "---").join(" | ")} |`,
     ]
     for (const status of statuses) {
-      const changedLabel =
-        typeof status.changed === "boolean"
-          ? status.changed
-            ? copy.changed
-            : copy.unchanged
-          : copy.noBaseline
+      const changedLabel = !status.exists
+        ? copy.unavailable
+        : typeof status.changed !== "boolean" ? copy.noBaseline : status.changed ? copy.changed : copy.unchanged
       lines.push(
         `| ${tableCode(status.path)} | ${status.exists ? copy.yes : copy.no} | ${
           status.exists && Number.isSafeInteger(status.size) ? String(status.size) : copy.missing

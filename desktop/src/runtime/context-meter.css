@@ -111,6 +111,54 @@ html[data-color-scheme="dark"] .os-context-meter,
   }
 }
 
+/* OpenScience default palette: warm white and neutral black. Other themes keep their own tokens. */
+
+html[data-theme="openscience"][data-color-scheme="light"] .os-context-meter {
+  --os-cm-surface: #ffffff;
+  --os-cm-surface-muted: #f4f4f1;
+  --os-cm-border: #dededa;
+  --os-cm-border-weak: color-mix(in srgb, #dededa 72%, #ffffff);
+  --os-cm-border-strong: color-mix(in srgb, #606460 42%, #dededa);
+  --os-cm-text: #202321;
+  --os-cm-text-secondary: #424642;
+  --os-cm-muted: #606460;
+  --os-cm-hover: #f4f4f1;
+  --os-cm-focus: #2a5c91;
+  --os-cm-accent: #2a5c91;
+  --os-cm-accent-ink: #2a5c91;
+  --os-cm-warning: #7d530d;
+  --os-cm-warning-ink: #7d530d;
+  --os-cm-danger: #a23a31;
+  --os-cm-danger-ink: #a23a31;
+  --os-cm-track: color-mix(in srgb, #606460 22%, transparent);
+  --os-cm-shadow:
+    0 2px 6px rgba(32, 35, 33, 0.1),
+    0 18px 42px -16px rgba(32, 35, 33, 0.2);
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .os-context-meter {
+  --os-cm-surface: #1e1e1e;
+  --os-cm-surface-muted: #242424;
+  --os-cm-border: #383838;
+  --os-cm-border-weak: color-mix(in srgb, #383838 68%, #1e1e1e);
+  --os-cm-border-strong: color-mix(in srgb, #a3a3a3 38%, #383838);
+  --os-cm-text: #f3f3f3;
+  --os-cm-text-secondary: #cccccc;
+  --os-cm-muted: #a3a3a3;
+  --os-cm-hover: #2c2c2c;
+  --os-cm-focus: #8ab6de;
+  --os-cm-accent: #8ab6de;
+  --os-cm-accent-ink: #8ab6de;
+  --os-cm-warning: #dab577;
+  --os-cm-warning-ink: #dab577;
+  --os-cm-danger: #e2a099;
+  --os-cm-danger-ink: #e2a099;
+  --os-cm-track: color-mix(in srgb, #a3a3a3 24%, transparent);
+  --os-cm-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.42),
+    0 18px 44px -14px rgba(0, 0, 0, 0.68);
+}
+
 /* Trigger pill */
 
 .os-context-meter__trigger {
@@ -930,6 +978,18 @@ html[data-color-scheme="dark"] .os-context-meter,
   :root.dark .os-context-meter {
     --os-cm-border-weak: var(--color-border, rgba(255, 255, 255, 0.25));
     --os-cm-muted: var(--color-text-secondary, #d6d6d6);
+  }
+
+  html[data-theme="openscience"][data-color-scheme="light"] .os-context-meter {
+    --os-cm-border: #606460;
+    --os-cm-border-weak: #dededa;
+    --os-cm-muted: #424642;
+  }
+
+  html[data-theme="openscience"][data-color-scheme="dark"] .os-context-meter {
+    --os-cm-border: #a3a3a3;
+    --os-cm-border-weak: #383838;
+    --os-cm-muted: #cccccc;
   }
 }
 

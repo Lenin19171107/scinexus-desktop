@@ -150,6 +150,11 @@ body:has([data-os-entry-model-hint="popover"]) [data-os-entry-model-hint="setup"
   --os-entry-focus: var(--color-focus, #8c8c8c);
   --os-entry-warning-bg: var(--surface-warning-base, var(--color-warning-muted, #f6e9d9));
   --os-entry-warning-strong: var(--surface-warning-strong, var(--color-warning, #9a6a22));
+  --os-entry-cta-ink: #ffffff;
+  --os-entry-badge: #3b82f6;
+  --os-entry-focus-tint: #3b82f6;
+  --os-entry-compact-shadow: 0 5px 14px -8px rgba(37, 99, 235, 0.55);
+  --os-entry-compact-shadow-hover: 0 6px 16px -8px rgba(37, 99, 235, 0.5);
   --os-entry-font: var(
     --font-family-sans,
     "Inter Variable",
@@ -199,7 +204,7 @@ body:has([data-os-entry-model-hint="popover"]) [data-os-entry-model-hint="setup"
     0 18px 36px -16px rgba(30, 64, 175, 0.46);
   --os-entry-brand-shadow: drop-shadow(0 7px 12px rgba(15, 23, 42, 0.24));
   --os-entry-badge-ring: var(--os-entry-bg);
-  --os-entry-focus-halo: 0 0 0 4px color-mix(in srgb, #3b82f6 24%, transparent);
+  --os-entry-focus-halo: 0 0 0 4px color-mix(in srgb, var(--os-entry-focus-tint) 24%, transparent);
 }
 
 html[data-color-scheme="dark"] .os-entry-card,
@@ -258,6 +263,160 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
       0 20px 40px -16px rgba(0, 0, 0, 0.8);
     --os-entry-brand-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.46));
   }
+}
+
+/* OpenScience default palette: warm white and neutral black. Other themes keep their own tokens. */
+
+html[data-theme="openscience"][data-color-scheme="light"] .os-entry-card,
+html[data-theme="openscience"][data-color-scheme="light"] .os-entry-sidebar {
+  --os-entry-bg: #f4f4f1;
+  --os-entry-surface: #ffffff;
+  --os-entry-border: #dededa;
+  --os-entry-border-strong: color-mix(in srgb, #606460 42%, #dededa);
+  --os-entry-text: #202321;
+  --os-entry-text-secondary: #424642;
+  --os-entry-text-muted: #606460;
+  --os-entry-text-faint: #606460;
+  --os-entry-hover: #ecece8;
+  --os-entry-active: #e4e4df;
+  --os-entry-focus: #2a5c91;
+  --os-entry-warning-bg: color-mix(in srgb, #7d530d 10%, #ffffff);
+  --os-entry-warning-strong: #7d530d;
+  --os-entry-cta-ink: #f6f6f6;
+  --os-entry-badge: #2a5c91;
+  --os-entry-focus-tint: #2a5c91;
+  --os-entry-compact-shadow: 0 5px 14px -8px rgba(28, 28, 28, 0.28);
+  --os-entry-compact-shadow-hover: 0 6px 16px -8px rgba(28, 28, 28, 0.36);
+  --os-entry-blue: #2a5c91;
+  --os-entry-blue-bright: #2a5c91;
+  --os-entry-copy-tint: #2a5c91;
+  --os-entry-title: #202321;
+  --os-entry-desc: #606460;
+  --os-entry-cta-bg: #1c1c1c;
+  --os-entry-cta-shadow:
+    0 6px 14px -8px rgba(28, 28, 28, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --os-entry-card-border: #dededa;
+  --os-entry-card-border-hover: color-mix(in srgb, #2a5c91 38%, #dededa);
+  --os-entry-card-bg: linear-gradient(155deg, #ffffff 0%, #fafaf8 68%, #fafaf8 100%);
+  --os-entry-card-wash: radial-gradient(
+    120% 76% at 100% 0%,
+    color-mix(in srgb, #2a5c91 9%, transparent) 0%,
+    transparent 56%
+  );
+  --os-entry-card-shadow:
+    0 2px 5px rgba(32, 35, 33, 0.08),
+    0 14px 32px -18px rgba(32, 35, 33, 0.22);
+  --os-entry-card-shadow-hover:
+    0 3px 8px rgba(32, 35, 33, 0.1),
+    0 18px 36px -16px rgba(32, 35, 33, 0.28);
+  --os-entry-tooltip-shadow:
+    0 1px 2px rgba(32, 35, 33, 0.1),
+    0 8px 22px -10px rgba(32, 35, 33, 0.22);
+  --os-entry-brand-shadow: drop-shadow(0 7px 12px rgba(32, 35, 33, 0.18));
+  --os-entry-focus-halo: 0 0 0 4px color-mix(in srgb, #2a5c91 22%, transparent);
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .os-entry-card,
+html[data-theme="openscience"][data-color-scheme="dark"] .os-entry-sidebar {
+  --os-entry-bg: #141414;
+  --os-entry-surface: #1e1e1e;
+  --os-entry-border: #383838;
+  --os-entry-border-strong: color-mix(in srgb, #a3a3a3 38%, #383838);
+  --os-entry-text: #f3f3f3;
+  --os-entry-text-secondary: #cccccc;
+  --os-entry-text-muted: #a3a3a3;
+  --os-entry-text-faint: #a3a3a3;
+  --os-entry-hover: #2c2c2c;
+  --os-entry-active: color-mix(in srgb, #2c2c2c 70%, #383838);
+  --os-entry-focus: #8ab6de;
+  --os-entry-warning-bg: #2c2c2c;
+  --os-entry-warning-strong: #dab577;
+  --os-entry-cta-ink: #171717;
+  --os-entry-badge: #8ab6de;
+  --os-entry-focus-tint: #8ab6de;
+  --os-entry-compact-shadow: 0 5px 14px -8px rgba(0, 0, 0, 0.55);
+  --os-entry-compact-shadow-hover: 0 6px 16px -8px rgba(0, 0, 0, 0.64);
+  --os-entry-blue: #8ab6de;
+  --os-entry-blue-bright: #8ab6de;
+  --os-entry-copy-tint: #8ab6de;
+  --os-entry-title: #f3f3f3;
+  --os-entry-desc: #a3a3a3;
+  --os-entry-cta-bg: #f2f2f2;
+  --os-entry-cta-shadow:
+    0 6px 16px -8px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --os-entry-card-border: #383838;
+  --os-entry-card-border-hover: color-mix(in srgb, #8ab6de 44%, #383838);
+  --os-entry-card-bg: linear-gradient(155deg, #242424 0%, #1e1e1e 58%, #181818 100%);
+  --os-entry-card-wash: radial-gradient(
+    120% 76% at 100% 0%,
+    color-mix(in srgb, #8ab6de 11%, transparent) 0%,
+    transparent 56%
+  );
+  --os-entry-card-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.38),
+    0 16px 34px -18px rgba(0, 0, 0, 0.76);
+  --os-entry-card-shadow-hover:
+    0 3px 9px rgba(0, 0, 0, 0.44),
+    0 20px 40px -16px rgba(0, 0, 0, 0.84);
+  --os-entry-tooltip-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.36),
+    0 8px 22px -10px rgba(0, 0, 0, 0.5);
+  --os-entry-brand-shadow: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  --os-entry-focus-halo: 0 0 0 4px color-mix(in srgb, #8ab6de 26%, transparent);
+}
+
+html[data-theme="openscience"][data-color-scheme="light"] .os-entry-model-hint {
+  color: #424642;
+}
+
+html[data-theme="openscience"][data-color-scheme="light"] .os-entry-model-hint:hover {
+  background: #f4f4f1;
+  color: #202321;
+}
+
+html[data-theme="openscience"][data-color-scheme="light"] .os-entry-model-link {
+  color: #2a5c91;
+}
+
+html[data-theme="openscience"][data-color-scheme="light"] .os-entry-model-hint:focus-visible {
+  outline-color: #2a5c91;
+}
+
+html[data-theme="openscience"][data-color-scheme="light"] .workspace-composer__setup[data-os-entry-no-model="true"] .os-entry-model-hint {
+  color: #606460;
+}
+
+html[data-theme="openscience"][data-color-scheme="light"] .workspace-composer__setup[data-os-entry-no-model="true"] .os-entry-model-hint:hover {
+  background: #f4f4f1;
+  color: #202321;
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .os-entry-model-hint {
+  color: #cccccc;
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .os-entry-model-hint:hover {
+  background: #2c2c2c;
+  color: #f3f3f3;
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .os-entry-model-link {
+  color: #8ab6de;
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .os-entry-model-hint:focus-visible {
+  outline-color: #8ab6de;
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .workspace-composer__setup[data-os-entry-no-model="true"] .os-entry-model-hint {
+  color: #a3a3a3;
+}
+
+html[data-theme="openscience"][data-color-scheme="dark"] .workspace-composer__setup[data-os-entry-no-model="true"] .os-entry-model-hint:hover {
+  background: #2c2c2c;
+  color: #f3f3f3;
 }
 
 .os-entry-card,
@@ -439,7 +598,7 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
   border-radius: 999px;
   background: var(--os-entry-cta-bg);
   box-shadow: var(--os-entry-cta-shadow);
-  color: #ffffff;
+  color: var(--os-entry-cta-ink);
   font-size: 13px;
   font-weight: var(--font-weight-emphasis, 600);
   line-height: 1;
@@ -531,8 +690,8 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #3b82f6;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #60a5fa 22%, transparent);
+  background: var(--os-entry-badge);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--os-entry-blue-bright) 22%, transparent);
   pointer-events: none;
 }
 
@@ -574,7 +733,7 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
     color-mix(in srgb, var(--os-entry-blue-bright) 18%, var(--os-entry-surface)) 0%,
     color-mix(in srgb, var(--os-entry-blue-bright) 8%, var(--os-entry-surface)) 100%
   );
-  box-shadow: 0 5px 14px -8px rgba(37, 99, 235, 0.55);
+  box-shadow: var(--os-entry-compact-shadow);
 }
 
 .os-entry-card[data-os-entry-mode="compact"]:hover {
@@ -590,7 +749,7 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
     color-mix(in srgb, var(--os-entry-blue-bright) 24%, var(--os-entry-hover)) 0%,
     color-mix(in srgb, var(--os-entry-blue-bright) 11%, var(--os-entry-hover)) 100%
   );
-  box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.5);
+  box-shadow: var(--os-entry-compact-shadow-hover);
 }
 
 .os-entry-card[data-os-entry-mode="compact"]:active {
@@ -655,7 +814,7 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
   height: 6px;
   box-shadow:
     0 0 0 2px var(--os-entry-badge-ring),
-    0 0 0 4px color-mix(in srgb, #60a5fa 22%, transparent);
+    0 0 0 4px color-mix(in srgb, var(--os-entry-blue-bright) 22%, transparent);
 }
 
 .os-entry-card[data-os-entry-mode="compact"][data-os-entry-has-model="false"] {
@@ -711,7 +870,7 @@ html[data-color-scheme="dark"] .os-entry-sidebar,
   box-shadow:
     0 0 0 2px var(--os-entry-badge-ring),
     0 0 0 4px var(--os-entry-focus),
-    0 0 0 7px color-mix(in srgb, #3b82f6 20%, transparent);
+    0 0 0 7px color-mix(in srgb, var(--os-entry-focus-tint) 20%, transparent);
 }
 
 .os-entry-card[data-os-entry-mode="compact"] .os-entry-card__main::after,
