@@ -1,4 +1,6 @@
-# SciNexus Research Workbench Guide (0.8 release candidate)
+# SciNexus Research Workbench Guide (0.9 release candidate)
+
+For guided or delegated work, see [AI collaboration, receipts and rollback](relay.md).
 
 For first-time users resuming and verifying a local project without calling a model. The workbench never moves original files, calls models on its own, or starts independent reviews automatically.
 

@@ -3,6 +3,7 @@ import {fileURLToPath, pathToFileURL} from "node:url"
 import {readdirSync} from "node:fs"
 import {samePath} from "../center/research-store.mjs"
 import {createHost} from "./host.mjs"
+import {workspaceSession} from "./bridge.mjs"
 import {defaultAppearance} from "../appearance.mjs"
 import {configDir, stateDir, profile, settings, isZh} from "../profile.mjs"
 
@@ -16,6 +17,7 @@ export function workbench(options) {
   let opening
   let closed = false
   let notice
+  let nextPage
   const meta = {}
   const current = async () => {
     const source = workspace()
@@ -62,6 +64,14 @@ export function workbench(options) {
     win.setMenu(null)
     const service = createHost({
       ...options, win, dialog, shell, clipboard, stateDir, configDir, profile, settings, current,
+      sessionID: () => workspaceSession(workspace()?.webContents.getURL() || "", address()),
+      progress: change => {
+        if (!win.isDestroyed()) win.webContents.send("scinexus:lab-change",change)
+        const target = workspace()
+        if (target && !target.isDestroyed() && workspaceSession(target.webContents.getURL(),address()) === change.sessionID) {
+          target.webContents.send("scinexus:progress",change)
+        }
+      },
       currentName: () => meta.name,
       styles: readdirSync(new URL("./", import.meta.url)).filter(name => name.endsWith(".css")).map(name => name.slice(0, -4)),
       returnToWorkspace: () => focus(workspace()),
@@ -107,6 +117,10 @@ export function workbench(options) {
       }
       try {
         const data = await service.invoke(action, payload)
+        if (action === "boot" && nextPage) {
+          data.page = nextPage
+          nextPage = undefined
+        }
         return {ok: true, data}
       } catch (error) {
         const detail = (isZh() ? error.zh : error.en) || error.message
@@ -145,6 +159,19 @@ export function workbench(options) {
   }
   return {
     open, updateAppearance,
+    progress(id, change) {
+      if (!view || view.isDestroyed() || host?.context()?.id !== id) return
+      view.webContents.send("scinexus:lab-change", change)
+      if (change.status !== "running") view.webContents.send("scinexus:lab-change", {type:"project"})
+    },
+    async navigate(page) {
+      if (!["relay","journal","versions"].includes(page)) return false
+      if (!view || view.isDestroyed()) nextPage = page
+      if (!await open() || !view || view.isDestroyed()) return false
+      if (nextPage) nextPage = undefined
+      if (host.project()) view.webContents.send("scinexus:lab-change", {type:"navigate",page})
+      return true
+    },
     async excerpt({quote, url}) {
       const folder = await directory(url, address())
       if (!await open() || !view || view.isDestroyed()) return false

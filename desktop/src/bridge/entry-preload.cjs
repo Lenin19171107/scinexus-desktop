@@ -31,6 +31,9 @@ html:not([data-os-entry-upstream-enabled="true"]) .settings-nav__footer[aria-lab
     document.addEventListener("readystatechange", hideUpstream, { once: true })
   } catch {}
   ipcRenderer.once("os-zh:entry-init", (_event, language) => {
+    ipcRenderer.on("scinexus:progress", (_sender, detail) => {
+      window.dispatchEvent(new CustomEvent("scinexus-progress", {detail}))
+    })
     try {
       contextBridge.exposeInMainWorld("__osEntry", {
         version: 1,

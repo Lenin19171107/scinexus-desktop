@@ -1095,8 +1095,8 @@ export async function render(root, ctx) {
           class: "tools-action-hint",
           text: tool.id === "pwsh"
             ? L(
-                "可先从应用顶部菜单“科研枢纽 → PowerShell 7…”进入官方 WinGet 安装（需在原生确认框确认）；也可按下方微软官方步骤手动安装。本页不会直接运行安装器。",
-                "You can start the official WinGet install from the app menu “SciNexus → PowerShell 7…” (confirm in the native dialog), or follow Microsoft's manual steps below. This page never runs an installer directly.",
+                "可先从应用顶部菜单“科研枢纽 → PowerShell 7…”通过本机 WinGet 的 winget 软件源安装（需在原生确认框确认）；也可按下方微软官方步骤手动安装。本页不会直接运行安装器。",
+                "You can start installation through the local WinGet client's winget source from the app menu “SciNexus → PowerShell 7…” (confirm in the native dialog), or follow Microsoft's manual steps below. This page never runs an installer directly.",
               )
             : L("该工具按官方步骤手动安装，应用不会自动运行安装器。", "Install this tool manually using official steps; the app never runs its installer automatically."),
         }),
@@ -1117,7 +1117,7 @@ export async function render(root, ctx) {
           renderLinks(tool, linkWrap)
           return linkWrap.childElementCount ? linkWrap : null
         })(),
-        h("p", { class: "tools-muted tools-small", text: L("以上为近似空间与官方来源说明；自动安装仍以确认框列出的计划与实际下载为准。", "Space figures are approximate and sources are official references; confirmed plans and real downloads govern automated installs.") }),
+        h("p", { class: "tools-muted tools-small", text: L("以上为近似空间与来源参考；自动安装仍以确认框列出的缘由、来源、范围、位置、空间风险和实际下载为准。", "Space figures and sources here are references; the confirmation dialog's reason, sources, scope, destination, space risks, and actual downloads govern automated installs.") }),
       ),
     )
     details.addEventListener("toggle", () => {
@@ -1436,7 +1436,7 @@ export async function render(root, ctx) {
     dialog.replaceChildren(wrapper)
   }
 
-  function openDialog() {
+  function openDialog(focusTarget) {
     if (!dialog.open) {
       try {
         dialog.showModal()
@@ -1445,7 +1445,8 @@ export async function render(root, ctx) {
       }
     }
     const heading = dialog.querySelector("#tools-dialog-title")
-    if (heading) heading.focus()
+    const target = focusTarget instanceof HTMLElement ? focusTarget : heading
+    if (target) target.focus()
   }
 
   function showLoadingDialog() {
@@ -1466,126 +1467,62 @@ export async function render(root, ctx) {
     openDialog()
   }
 
-  function planSteps(plan) {
-    return h(
-      "ol",
-      { class: "tools-plan-steps" },
-      ...(plan.steps || []).map((step) =>
-        h(
-          "li",
-          { class: "tools-plan-step" },
-          h("h4", { text: pick(step.title) }),
-          h("p", { class: "tools-muted", text: pick(step.detail) }),
-          step.command ? code(step.command, "tools-code tools-command") : null,
-        ),
-      ),
+  function planReason(plan) {
+    return pick(plan.reason) || pick(plan.summary)
+  }
+
+  function planScope(plan) {
+    return pick(plan.scope) || L(
+      `仅执行下方所列步骤并写入安装位置 ${plan.destination || ""}；不会运行未列出的下载或安装脚本。`,
+      `Performs only the listed steps and writes to the installation location ${plan.destination || ""}; no unlisted download or installer script will run.`,
     )
   }
 
-  function renderPlanDialog(plan) {
-    const body = []
-    body.push(h("div", { class: "tools-plan-meta" }, badge(plan.status), h("span", { class: "tools-muted tools-small", text: L(`计划生成于 ${formatTime(plan.createdAt)}，过期时间 ${formatTime(plan.expiresAt)}`, `Prepared ${formatTime(plan.createdAt)}, expires ${formatTime(plan.expiresAt)}`) })))
-    body.push(h("p", { class: "tools-plan-summary", text: pick(plan.summary) }))
-    if (plan.task === "r-packages") {
-      body.push(h("p", { class: "tools-small" }, h("span", { text: L("安装目标：", "Destination: ") }), code(plan.destination)))
-    } else {
-      body.push(h("p", { class: "tools-small" }, h("span", { text: L("安装目标：", "Destination: ") }), code(plan.destination)))
-    }
-    if (plan.blocker) {
-      body.push(
-        h(
-          "div",
-          { class: "tools-blocker", role: "note" },
-          h("h3", { text: pick(plan.blocker.title) }),
-          h("p", { text: pick(plan.blocker.detail) }),
-        ),
+  function planSourceNote(plan) {
+    return pick(plan.sourceNote) || L(
+      "下载来源以下方列表和步骤中的命令为准；未列出的软件源不会被本计划使用。",
+      "Download sources are those listed below and in the step commands; this plan uses no unlisted software source.",
+    )
+  }
+
+  function planSkipNote(plan) {
+    return pick(plan.skipNote) || L(
+      "取消或关闭确认框不会下载、创建目录或运行安装命令；现有环境保持不变，可继续使用其他功能，依赖这些组件的需求可能暂时不可用。",
+      "Cancelling or closing the confirmation dialog downloads nothing, creates no folders, and runs no install command. The current environment stays unchanged and other features remain available, but needs that depend on these components may remain unavailable.",
+    )
+  }
+
+  function planSpaceRisk(space) {
+    if (!space) return ""
+    if (pick(space.risk)) return pick(space.risk)
+    if (space.sufficient === null || space.sufficient === undefined) {
+      return L(
+        "无法确认目标磁盘的可用空间，空间是否足够未知，安装可能因磁盘不足失败。",
+        "Available space on the target drive could not be confirmed, so whether there is enough room is unknown and installation may fail for lack of disk space.",
       )
     }
-    if (plan.packages?.length) {
-      body.push(h("p", { class: "tools-small" }, h("span", { text: L("将安装的包：", "Packages to install: ") }), code(plan.packages.join(", "))))
-    }
-    if (plan.downloadsFrom?.length) {
-      body.push(
-        h(
-          "div",
-          { class: "tools-source-block" },
-          h("h4", { text: L("官方下载来源", "Official download sources") }),
-          h("ul", { class: "tools-source-list" }, ...plan.downloadsFrom.map((item) => h("li", {}, h("span", { text: pick(item.label) || item.label }), " · ", code(item.url)))),
-        ),
-      )
-    }
-    if (plan.steps?.length) {
-      body.push(h("div", { class: "tools-plan-step-block" }, h("h4", { text: L("将执行的步骤", "Steps to execute") }), planSteps(plan)))
-    }
-    if (plan.space) {
-      const space = plan.space
-      const freeText = space.freeText || (space.freeBytes == null ? L("未知", "unknown") : `${space.freeBytes} B`)
-      const sufficiency = space.sufficient === null || space.sufficient === undefined
-        ? L("无法确认可用空间，请自行核对磁盘余量。", "Free space could not be confirmed; check available disk space manually.")
-        : space.sufficient
-          ? L("可用空间高于估算需求。", "Free space exceeds the estimate.")
-          : L("可用空间低于估算需求，安装可能因磁盘不足失败；建议先释放空间。", "Free space is below the estimate and installation may fail; free space first.")
-      body.push(
-        h(
-          "div",
-          { class: "tools-space-box" },
-          h("h4", { text: L("空间与费用", "Space and cost") }),
-          h("p", { text: L(`预计占用 ${space.estimatedText}；目标磁盘可用约 ${freeText}。`, `Estimated use ${space.estimatedText}; free on target drive about ${freeText}.`) }),
-          h("p", { class: space.sufficient === false ? "tools-error-text" : "tools-muted tools-small", text: sufficiency }),
-          h("p", { class: "tools-muted tools-small", text: `${pick(space.fee)} · ${pick(space.note)}` }),
-        ),
-      )
-    }
-    if (plan.warnings?.length) {
-      body.push(
-        h(
-          "div",
-          { class: "tools-warning-box" },
-          h("h4", { text: L("执行前须知", "Before you run") }),
-          h("ul", { class: "tools-warning-list" }, ...plan.warnings.map((warning) => h("li", { text: pick(warning) }))),
-        ),
-      )
-    }
-    if (plan.status === "ready") {
-      body.push(
-        h(
-          "p",
-          { class: "tools-consent-note", text: L("确认前不会执行任何安装命令。只有勾选下方复选框并点击“确认并安装”后，应用才会启动这些步骤；运行中可在任务区取消。", "No installation command runs before confirmation. Steps start only after you tick the checkbox below and choose Confirm and install; you can cancel while it runs.") },
-        ),
-      )
-      body.push(h("div", { class: "tools-dialog-alert tools-error-text", role: "alert", hidden: true }))
-      const checkbox = h("input", { type: "checkbox", id: "tools-plan-consent" })
-      const confirmButton = button(L("确认并安装", "Confirm and install"), "tools-button tools-button-primary", () => void confirmPlan(plan, checkbox, confirmButton, dialogAlert), { disabled: true })
-      const cancelButton = button(L("取消", "Cancel"), "tools-button", () => dialog.close())
-      checkbox.addEventListener("change", () => {
-        confirmButton.disabled = !checkbox.checked
-      })
-      body.push(
-        h(
-          "label",
-          { class: "tools-consent", for: "tools-plan-consent" },
-          checkbox,
-          h("span", { text: L("我已核对目标路径、官方来源、空间与步骤，明确确认在这台电脑上运行上述安装操作。", "I reviewed the destination, official sources, space, and steps, and explicitly confirm running these installation steps on this computer.") }),
-        ),
-      )
-      buildDialog(pick(plan.title), body, [cancelButton, confirmButton])
-    } else if (plan.status === "noop") {
-      buildDialog(pick(plan.title), body, [button(L("关闭", "Close"), "tools-button tools-button-primary", () => dialog.close())])
-    } else {
-      const footer = []
-      if (plan.blocker?.manualToolId) {
-        footer.push(
-          button(L("查看对应工具卡", "View the tool card"), "tools-button", () => {
-            const toolId = plan.blocker.manualToolId
-            dialog.close()
-            focusTool(toolId)
-          }),
+    return space.sufficient
+      ? L(
+          "当前可用空间高于估算，但实际下载量、依赖、解包或编译临时文件可能使占用更大；磁盘或系统临时目录不足时仍可能失败。",
+          "Current free space exceeds the estimate, but actual downloads, dependencies, unpacking, or compilation temporary files may use more room; installation can still fail if the drive or system temporary folder runs low.",
         )
-      }
-      footer.push(button(L("关闭", "Close"), "tools-button tools-button-primary", () => dialog.close()))
-      buildDialog(pick(plan.title), body, footer)
-    }
-    dialog.showModal?.() ?? null
+      : L(
+          "目标磁盘可用空间低于估算，安装很可能因磁盘不足失败；请先释放空间或改选其它位置。",
+          "Free space on the target drive is below the estimate, so installation will likely fail for lack of disk space; free space or choose another location first.",
+        )
+  }
+
+  function appendPlanBrief(body, plan) {
+    const brief = h(
+      "div",
+      { class: "tools-space-box" },
+      h("h4", { text: L("本次安装说明", "About this installation") }),
+      h("p", {}, h("strong", { text: L("缘由：", "Why: ") }), planReason(plan)),
+      h("p", {}, h("strong", { text: L("范围与位置：", "Scope and destination: ") }), planScope(plan)),
+      h("p", {}, h("strong", { text: L("来源：", "Sources: ") }), planSourceNote(plan)),
+      h("p", {}, h("strong", { text: L("可以不安装：", "Installation is optional: ") }), planSkipNote(plan)),
+    )
+    body.append(brief)
   }
 
   function focusTool(toolId) {
@@ -1625,7 +1562,6 @@ export async function render(root, ctx) {
   }
 
   function renderDialogPlan(plan) {
-    const body = []
     const dialogAlert = h("div", { class: "tools-dialog-alert tools-error-text", role: "alert", hidden: true })
     const titleText = pick(plan.title)
     const dialogWrap = h("div", { class: "tools-dialog-shell" })
@@ -1653,13 +1589,14 @@ export async function render(root, ctx) {
         ),
       )
     }
+    if (plan.status === "ready") appendPlanBrief(bodyNode, plan)
     if (plan.packages?.length) bodyNode.append(h("p", { class: "tools-small" }, h("span", { text: L("将安装的包：", "Packages to install: ") }), code(plan.packages.join(", "))))
     if (plan.downloadsFrom?.length) {
       bodyNode.append(
         h(
           "div",
           { class: "tools-source-block" },
-          h("h4", { text: L("官方下载来源", "Official download sources") }),
+          h("h4", { text: L("下载来源", "Download sources") }),
           h("ul", { class: "tools-source-list" }, ...plan.downloadsFrom.map((item) => h("li", {}, h("span", { text: pick(item.label) || item.label }), " · ", code(item.url)))),
         ),
       )
@@ -1689,18 +1626,14 @@ export async function render(root, ctx) {
     if (plan.space) {
       const space = plan.space
       const freeText = space.freeText || L("未知", "unknown")
-      const sufficiency = space.sufficient === null || space.sufficient === undefined
-        ? L("无法确认可用空间，请自行核对磁盘余量。", "Free space could not be confirmed; check available disk space manually.")
-        : space.sufficient
-          ? L("可用空间高于估算需求。", "Free space exceeds the estimate.")
-          : L("可用空间低于估算需求，安装可能因磁盘不足失败。", "Free space is below the estimate; installation may fail due to insufficient disk space.")
+      const risk = planSpaceRisk(space)
       bodyNode.append(
         h(
           "div",
           { class: "tools-space-box" },
           h("h4", { text: L("空间与费用", "Space and cost") }),
           h("p", { text: L(`预计占用 ${space.estimatedText}；目标磁盘可用约 ${freeText}。`, `Estimated use ${space.estimatedText}; free on target drive about ${freeText}.`) }),
-          h("p", { class: space.sufficient === false ? "tools-error-text" : "tools-muted tools-small", text: sufficiency }),
+          h("p", { class: space.sufficient === false ? "tools-error-text" : "tools-muted tools-small", text: risk }),
           h("p", { class: "tools-muted tools-small", text: `${pick(space.fee)} · ${pick(space.note)}` }),
         ),
       )
@@ -1717,7 +1650,7 @@ export async function render(root, ctx) {
     }
     if (plan.status === "ready") {
       bodyNode.append(
-        h("p", { class: "tools-consent-note", text: L("确认前不会执行任何安装命令。只有勾选下方复选框并点击“确认并安装”后，应用才会启动这些步骤；运行中可在任务区取消。", "No installation command runs before confirmation. Steps start only after you tick the checkbox below and choose Confirm and install; you can cancel while it runs.") }),
+        h("p", { class: "tools-consent-note", text: L("默认不执行。取消、关闭或按 Esc 不会下载、创建目录或运行安装命令；也可以跳过安装并继续使用其他功能。只有勾选下方复选框并点击“确认并安装”后，才会启动上述步骤；运行中可在任务区取消。", "Nothing runs by default. Cancelling, closing, or pressing Esc downloads nothing, creates no folders, and runs no install command; you may skip installation and keep using other features. Steps start only after you tick the checkbox below and choose Confirm and install; you can cancel while the job runs.") }),
         dialogAlert,
       )
     }
@@ -1737,7 +1670,7 @@ export async function render(root, ctx) {
           "label",
           { class: "tools-consent", for: "tools-plan-consent" },
           consent,
-          h("span", { text: L("我已核对目标路径、官方来源、空间与步骤，明确确认在这台电脑上运行上述安装操作。", "I reviewed the destination, official sources, space, and steps, and explicitly confirm running these installation steps on this computer.") }),
+          h("span", { text: L("我已核对本次安装的缘由、下载来源、范围与位置、空间风险及步骤，明确确认在这台电脑上运行上述安装操作。", "I reviewed the reason, download sources, scope and destination, space risks, and steps for this installation, and explicitly confirm running these steps on this computer.") }),
         ),
       )
       footer.append(cancelButton, confirmButton)
@@ -1755,7 +1688,7 @@ export async function render(root, ctx) {
     }
     dialogWrap.append(footer)
     dialog.replaceChildren(dialogWrap)
-    openDialog()
+    openDialog(plan.status === "ready" ? footer.querySelector("button") : null)
   }
 
   async function confirmPlan(plan, checkbox, confirmButton, dialogAlert) {

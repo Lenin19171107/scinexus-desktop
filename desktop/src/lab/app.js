@@ -1,3 +1,5 @@
+import {selectedContext} from "./selection.js"
+
 const $ = id => document.getElementById(id)
 const root = document.documentElement
 const shell = $("shell")
@@ -18,21 +20,27 @@ const ROUTES = {
   schedule: {zh: ["追踪与提醒", "只按你设定的时间提醒"], en: ["Tracking and reminders", "Reminders only at the times you set"]},
   library: {zh: ["文献", "题录、附件和全文分开看"], en: ["Library", "Records, attachments and full text"]},
   reports: {zh: ["科研表达", "周报和幻灯片引用同一版依据"], en: ["Reports", "One set of evidence for every output"]},
+  relay: {zh: ["AI 协作", "你提需求，它能做什么由你定"], en: ["Work with AI", "You ask, and you decide what it may do"]},
+  journal: {zh: ["工作回执", "什么时候，谁做了什么"], en: ["Work log", "Who did what, and when"]},
+  versions: {zh: ["版本与回滚", "改过的文件可以退回去"], en: ["Versions", "Go back to an earlier copy of a file"]},
 }
 const GROUPS = [
-  [null, ["home", "claims", "results", "tasks"]],
+  [null, ["home", "relay"]],
+  [["研究", "Research"], ["claims", "library", "results", "reports"]],
   [["核对", "Check"], ["numbers", "review"]],
-  [["流程", "Process"], ["flows", "handoff", "schedule"]],
-  [["文献与表达", "Read and write"], ["library", "reports"]],
+  [["推进", "Run"], ["tasks", "flows", "schedule"]],
+  [["留档", "Keep"], ["journal", "versions", "handoff"]],
 ]
 const SWITCHING = new Set(["core.current", "core.choose", "core.relocate", "core.detach"])
+const SELECTION_LIMIT = 1200
+const SIZES = {nav: 236, inspector: 340, dock: 280}
 
 let data = {zh: true, mode: "", state: null}
 let current = null
 let trail = []
 let wanted = null
 let inflight = 0
-const layout = {nav: 236, inspector: 340, open: true, ...remembered()}
+const layout = {...SIZES, open: true, ...remembered()}
 const detail = {title: "", node: null, open: false, stale: false, opener: null}
 let drawerNav = false
 
@@ -115,7 +123,15 @@ async function call(page, action, payload) {
   try {
     const result = await send(action, payload, state)
     if (action.startsWith("ledger.") && Number.isInteger(result?.seq)) state.seq = result.seq
+    if (action === "relay.decide" && payload.accept && result === true) {
+      const next = await send("boot").catch(() => null)
+      if (next?.state?.id === state.id && data.state === state) {
+        data.state = next.state
+        paintRoutes()
+      }
+    }
     if (!action.startsWith("core.")) drafts.sent(payload)
+    if (["relay.control", "relay.decide"].includes(action)) void readRelay()
     return result
   } catch (error) {
     if (error.code === "conflict" && current?.visit === page.visit) {
@@ -262,8 +278,10 @@ function arrange() {
   $("inspector-show").hidden = !detail.node || inspecting
   root.style.setProperty("--nav-w", layout.nav + "px")
   root.style.setProperty("--inspector-w", layout.inspector + "px")
+  root.style.setProperty("--dock-h", layout.dock + "px")
   $("nav-size").setAttribute("aria-valuenow", layout.nav)
   $("inspector-size").setAttribute("aria-valuenow", layout.inspector)
+  $("dock-size").setAttribute("aria-valuenow", layout.dock)
 }
 function toggleNav(open) {
   if (roomy.matches) {
@@ -273,18 +291,19 @@ function toggleNav(open) {
   arrange()
   $(open ? "nav-hide" : "nav-show").focus({preventScroll: true})
 }
-function resizable(handle, key, min, max, side) {
+function resizable(handle, key, min, max, side, upright = false) {
   handle.setAttribute("aria-valuemin", min)
   handle.setAttribute("aria-valuemax", max)
-  const set = width => {
-    layout[key] = Math.round(Math.min(max, Math.max(min, width)))
+  const set = size => {
+    layout[key] = Math.round(Math.min(max, Math.max(min, size)))
     arrange()
   }
   handle.addEventListener("pointerdown", event => {
     if (event.button) return
-    const from = event.clientX
-    const width = handle.parentElement.offsetWidth
-    const move = moved => set(width + (moved.clientX - from) * side)
+    const at = pointer => upright ? pointer.clientY : pointer.clientX
+    const from = at(event)
+    const size = upright ? handle.parentElement.offsetHeight : handle.parentElement.offsetWidth
+    const move = moved => set(size + (at(moved) - from) * side)
     handle.setPointerCapture(event.pointerId)
     handle.dataset.dragging = ""
     handle.addEventListener("pointermove", move)
@@ -295,11 +314,11 @@ function resizable(handle, key, min, max, side) {
     }, {once: true})
   })
   handle.addEventListener("dblclick", () => {
-    set(min)
+    set(SIZES[key])
     rememberLayout()
   })
   handle.addEventListener("keydown", event => {
-    const step = {ArrowLeft: -12, ArrowRight: 12}[event.key]
+    const step = (upright ? {ArrowUp: -24, ArrowDown: 24} : {ArrowLeft: -12, ArrowRight: 12})[event.key]
     if (!step) return
     event.preventDefault()
     set(layout[key] + step * side)
@@ -308,6 +327,7 @@ function resizable(handle, key, min, max, side) {
 }
 resizable($("nav-size"), "nav", 236, 300, 1)
 resizable($("inspector-size"), "inspector", 340, 440, -1)
+resizable($("dock-size"), "dock", 170, 640, -1, true)
 
 function paintFrame() {
   const {state} = data
@@ -330,26 +350,49 @@ function paintFrame() {
   label("inspector-close", t("收起详情", "Hide details"), "Ctrl+J")
   label("nav-size", t("调整导航宽度", "Resize navigation"))
   label("inspector-size", t("调整详情宽度", "Resize details"))
+  $("assist-label").textContent = $("assist-title").textContent = t("让 AI 帮我", "Ask AI to help")
+  label("assist-show", t("让 AI 帮我", "Ask AI to help"), "Ctrl+I")
+  $("assist-go").textContent = t("去写需求", "Write the request")
+  $("dock").setAttribute("aria-label", t("AI 操作", "AI activity"))
+  label("dock-size", t("调整高度", "Resize"))
+  $("dock-scope").textContent = t("暂停、接管和停止只拦住工作台接下来的操作。已经发出的请求仍可能计费，你自己开的终端不受影响。",
+    "Pause, take over and stop only block what the workbench does next. A request already sent may still be billed, and your own terminals are not affected.")
+  $("dock-journal").textContent = t("全部回执", "Full log")
+  $("dock-relay").textContent = t("它能做什么", "What it may do")
+  $("hand-label").textContent = t("给 AI 的说明（可选，500 字以内）", "Note for the AI (optional, up to 500 characters)")
+  $("hand-yes").textContent = t("交还给 AI", "Hand back to AI")
+  $("hand-no").textContent = t("取消", "Cancel")
   label("palette-input", t("搜索页面、结论和项目记忆", "Search pages, claims and project memory"))
   $("palette-input").placeholder = $("palette-input").title
   $("routes").setAttribute("aria-label", t("工作台页面", "Workbench pages"))
-
+  paintRoutes()
+  paintDock()
+}
+function paintRoutes() {
+  const {state} = data
   const moved = (state?.claims || []).filter(claim => !claim.withdrawn && claim.files?.some(file => ["changed", "missing"].includes(file.status))).length
+  const alerts = {
+    claims: [moved, t(`${moved} 条结论的依据有变化或缺失`, `Evidence changed or missing for ${moved} claims`)],
+    relay: [relay.drafts, t(`${relay.drafts} 份 AI 草稿等你决定`, `${relay.drafts} AI drafts wait for your decision`)],
+  }
+  const focused = $("routes").contains(document.activeElement) && document.activeElement.dataset.route
   $("routes").replaceChildren(...GROUPS.flatMap(([heading, pages]) => [
     heading && make("h2", {}, t(...heading)),
     ...pages.map(page => {
-      const alert = page === "claims" && moved > 0
+      const [count, meaning] = alerts[page] || []
       return make("button", {type: "button", class: "route", "data-route": page, "aria-current": current?.page === page && "page", onclick: () => go(page)},
         icon(page), make("span", {}, nameOf(page)),
-        alert && make("span", {class: "count", title: t(`${moved} 条结论的依据有变化或缺失`, `Evidence changed or missing for ${moved} claims`), "aria-label": t(`${moved} 条依据有变化`, `${moved} with changed evidence`)}, String(moved)))
+        count > 0 && make("span", {class: "count", title: meaning, "aria-label": meaning}, String(count)))
     }),
   ]).filter(Boolean))
+  if (focused) $("routes").querySelector(`[data-route="${focused}"]`)?.focus({preventScroll: true})
 }
 function paintHeading() {
   const [title, about] = ROUTES[current.page][data.zh ? "zh" : "en"]
   $("title").textContent = title
   $("about").textContent = about
   $("back").hidden = !trail.length
+  $("assist-show").hidden = current.page === "relay"
   document.title = [title, data.state?.name, "SciNexus"].filter(Boolean).join(" · ")
   for (const button of $("routes").querySelectorAll("[data-route]")) {
     if (button.dataset.route === current.page) button.setAttribute("aria-current", "page")
@@ -456,15 +499,15 @@ const signature = node => [node.tagName, node.id, node.getAttribute("name"), nod
 const controls = area => [...area.querySelectorAll("button,input,textarea,select,summary,a[href],[tabindex]")]
 function focusMark() {
   const node = document.activeElement
-  const area = [view, inspectorBody].find(item => item !== node && item.contains(node))
+  const area = [view, inspectorBody, $("runs")].find(item => item !== node && item.contains(node))
   if (!area) return null
   const key = signature(node)
   return {area, key, index: controls(area).filter(item => signature(item) === key).indexOf(node)}
 }
-function refocus({area, key, index}) {
+function refocus({area, key, index}, fallback = $("title")) {
   if (document.activeElement && document.activeElement !== document.body) return
   const matches = controls(area).filter(item => signature(item) === key)
-  ;(matches[index] || matches[0] || $("title")).focus({preventScroll: true})
+  ;(matches[index] || matches[0] || fallback).focus({preventScroll: true})
 }
 
 function failure(error) {
@@ -495,6 +538,7 @@ async function show(name, params = {}, {again = false, scroll = 0} = {}) {
   }
   retire(previous)
   if (!again) {
+    if ($("assist").matches(":popover-open")) $("assist").hidePopover()
     dropDetail()
     drawerNav = false
     arrange()
@@ -579,8 +623,10 @@ async function refresh() {
 async function adopt(next) {
   const same = Boolean(next.state) && next.state.id === data.state?.id
   data = next
+  if (!same) forgetRelay()
   paintFrame()
   if (!data.state) return showStart()
+  void readRelay()
   if (same && current) return show(current.page, current.params, {again: true})
   trail = []
   const target = wanted && Object.hasOwn(ROUTES, wanted.page) ? wanted : Object.hasOwn(ROUTES, next.page) ? next : {page: "home"}
@@ -663,6 +709,271 @@ const leave = async () => {
   return false
 }
 const settings = async page => { await send("core.settings", {page}, data.state) }
+
+/* AI activity: shows what the workbench did for the AI and stops it. It never grants anything. */
+// The fourth value marks work that may still go on, so the user can take it over or stop it.
+const RUN = {
+  running: ["进行中", "Running", "accent", true],
+  idle: ["等下一步", "Between steps", "", true],
+  pending: ["等待中", "Waiting", "", true],
+  waiting: ["等你确认", "Needs you", "warn", true],
+  paused: ["已暂停", "Paused", "warn", true],
+  takeover: ["你已接管", "You took over", "warn"],
+  done: ["已完成", "Done", "ok"],
+  completed: ["已完成", "Done", "ok"],
+  failed: ["没有完成", "Failed", "bad", true],
+  stopped: ["已停止", "Stopped", ""],
+  cancelled: ["已停止", "Stopped", ""],
+  expired: ["已过期", "Expired", "warn"],
+  skipped: ["已跳过", "Skipped", ""],
+  unknown: ["结果未确认", "Unconfirmed", "warn"],
+}
+const relay = {paused: false, runs: [], drafts: 0, lost: false, open: false, hand: null, busy: new Set(), folds: new Map(), turn: 0, said: "", painted: ""}
+let relayTimer
+let relayWait
+const hintedDrafts = new Set()
+const isRunning = item => item.status === "running"
+// A status this window does not know can still be held, so the controls cannot vanish by accident.
+const canHold = run => Object.hasOwn(RUN, run.status) ? RUN[run.status][3] === true : true
+const statusName = status => (RUN[status] || RUN.running)[data.zh ? 0 : 1]
+const runName = status => status === "failed" ? t("有步骤没完成", "Step not finished") : statusName(status)
+const statusTone = status => (RUN[status] || RUN.running)[2]
+const clock = value => Number.isFinite(value) && value > 0 ? new Intl.DateTimeFormat(data.zh ? "zh-CN" : "en-US", {month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"}).format(value) : ""
+
+function forgetRelay() {
+  clearTimeout(relayTimer)
+  relay.turn++
+  Object.assign(relay, {paused: false, runs: [], drafts: 0, lost: false, said: "", painted: ""})
+  relay.folds.clear()
+  closeHand()
+  toggleDock(false)
+}
+function relaySoon() {
+  relayWait ??= setTimeout(() => {
+    relayWait = undefined
+    void readRelay()
+  }, 150)
+}
+async function readRelay() {
+  clearTimeout(relayTimer)
+  const {state} = data
+  const turn = ++relay.turn
+  if (!state) return
+  const [status, waiting] = await Promise.allSettled([send("relay.status", {}, state), send("relay.drafts", {}, state)])
+  if (turn !== relay.turn) return
+  relay.lost = status.status === "rejected"
+  if (!relay.lost) {
+    relay.paused = status.value?.paused === true
+    relay.runs = (Array.isArray(status.value?.runs) ? status.value.runs : []).filter(run => run?.id)
+      .sort((left, right) => isRunning(right) - isRunning(left) || (right.startedAt || 0) - (left.startedAt || 0))
+  }
+  const undecided = Array.isArray(waiting.value) ? waiting.value.filter(item => item.status === "pending").length : relay.drafts
+  if (undecided !== relay.drafts) {
+    const latest = waiting.value.find(item => item.status === "pending")
+    if (undecided > relay.drafts && latest && !hintedDrafts.has(latest.id)) {
+      hintedDrafts.add(latest.id)
+      void send("authority.get", {}, state).then(policy => {
+        if (!policy.hints || data.state !== state || !relay.drafts || !$("bar").hidden) return
+        bar(t("有新的 AI 草稿。采纳前，项目记录不会改变。", "New AI draft. Project records stay unchanged until you accept it."),
+          t("查看草稿", "Review drafts"), async () => {
+            if (state !== data.state || (current?.page !== "relay" && !await go("relay"))) return
+            if (current?.page === "relay") current.container.querySelector(".relay-drafts .relay-refresh")?.click()
+            current?.container.querySelector(".relay-drafts")?.scrollIntoView({block:"start"})
+          })
+      }).catch(() => {})
+    }
+    relay.drafts = undecided
+    paintRoutes()
+  }
+  paintDock()
+  // Change events drive this. The slow poll only covers a missed one while something is running.
+  if (relay.runs.some(isRunning)) relayTimer = setTimeout(readRelay, 5000)
+}
+async function control(id, command, instruction = "") {
+  const key = command + id
+  if (relay.busy.has(key)) return false
+  relay.busy.add(key)
+  paintDock()
+  try {
+    if (await send("relay.control", {id, command, ...(instruction && {instruction})}, data.state) === false) {
+      throw new LabError(t("没有生效，请看最新状态。", "That had no effect. Check the current status."))
+    }
+    return true
+  } catch (error) {
+    complain(error)
+    return false
+  } finally {
+    relay.busy.delete(key)
+    paintDock()
+    void readRelay()
+  }
+}
+
+function toggleDock(open) {
+  const inside = $("dock-body").contains(document.activeElement)
+  relay.open = open
+  $("dock").dataset.open = String(open)
+  $("dock-body").hidden = !open
+  $("dock-toggle").setAttribute("aria-expanded", String(open))
+  paintDock()
+  if (!open && inside) $("dock-toggle").focus({preventScroll: true})
+}
+function openHand(run) {
+  relay.hand = run.id
+  $("hand-title").textContent = t(`交还「${run.title}」`, `Hand back “${run.title}”`)
+  $("hand").hidden = false
+  toggleDock(true)
+  $("hand").scrollIntoView({block: "nearest"})
+  $("hand-text").focus()
+}
+function closeHand() {
+  const inside = $("hand").contains(document.activeElement)
+  relay.hand = null
+  $("hand").hidden = true
+  $("hand-text").value = ""
+  paintDock()
+  if (inside) $("dock-toggle").focus({preventScroll: true})
+}
+
+function paintDock() {
+  const {runs, paused, busy} = relay
+  const running = runs.filter(isRunning).length
+  const run = runs[0]
+  $("dock").hidden = !run && !paused
+  if ($("dock").hidden) return
+  const status = paused ? "paused" : run.status
+  const steps = run?.steps || []
+  const step = steps.find(isRunning)
+  $("dock-status").textContent = runName(status)
+  $("dock-status").className = "badge " + statusTone(status)
+  $("dock-text").textContent = [
+    !paused ? run.title : running ? t("已开始的这一步可能还会做完，之后不再执行 AI 的操作", "The step under way may still finish. No AI actions run after it")
+      : t("工作台不再执行 AI 的操作", "The workbench is not carrying out AI actions"),
+    !paused && step && t(`第 ${steps.indexOf(step) + 1} 步，${step.title}`, `Step ${steps.indexOf(step) + 1}, ${step.title}`),
+    status === "takeover" && t("这一轮不会再开始下一步", "No further steps start in this turn"),
+    !paused && running > 1 && t(`共 ${running} 项在进行`, `${running} running`),
+    relay.lost && t("暂时读不到最新状态", "Latest status unavailable"),
+  ].filter(Boolean).join(" · ")
+  $("dock-toggle").title = $("dock-text").textContent
+  $("dock-pause").textContent = paused ? t("继续", "Resume") : t("暂停", "Pause")
+  $("dock-pause").disabled = busy.has(paused ? "resume*" : "pause*")
+  const mine = run?.status === "takeover"
+  $("dock-take").hidden = relay.open || !run || !mine && !canHold(run)
+  $("dock-take").textContent = mine ? t("交还给 AI…", "Hand back to AI…") : t("接管", "Take over")
+
+  // The note belongs to one turn of the chat. A new message starts another run that never sees it.
+  const over = Boolean(relay.hand) && runs.find(item => item.id === relay.hand)?.status !== "takeover"
+  $("hand-note").textContent = over ? t("这项工作现在不在你手里，不用交还。", "This work is no longer in your hands, so there is nothing to hand back.")
+    : t("修改说明只交给同一对话。若 AI 已停下，请在原对话发送「按更新后的要求继续」，不会自动重发或计费。",
+      "Instructions stay with this conversation. If the AI has stopped, ask it to continue in that chat. No automatic resend.")
+  $("hand-yes").disabled = over || busy.has("resume" + relay.hand)
+
+  const said = `${status}|${run?.id}`
+  if (relay.said && relay.said !== said) $("dock-live").textContent = [run?.title, runName(status)].filter(Boolean).join(t("，", ", "))
+  relay.said = said
+
+  const painted = JSON.stringify([runs, paused, [...busy], data.zh])
+  if (painted === relay.painted) return
+  relay.painted = painted
+  const mark = $("runs").contains(document.activeElement) ? focusMark() : null
+  $("runs").replaceChildren(...runs.slice(0, 20).map(paintRun))
+  if (mark) refocus(mark, $("dock-toggle"))
+}
+function paintRun(run, index) {
+  const act = (text, command) => make("button", {type: "button", disabled: relay.busy.has(command + run.id), onclick: () => control(run.id, command)}, text)
+  const status = relay.paused && canHold(run) && !isRunning(run) ? "paused" : run.status
+  const steps = run.steps || []
+  return make("section", {class: "run"},
+    make("div", {class: "run-head"},
+      make("span", {class: "badge " + statusTone(status)}, runName(status)),
+      make("strong", {}, run.title || t("未命名的操作", "Untitled activity")),
+      make("span", {class: "muted"}, clock(run.startedAt)),
+      make("div", {class: "run-actions"},
+        run.status === "paused" && !relay.paused && act(t("继续", "Resume"), "resume"),
+        run.status === "takeover" && make("button", {type: "button", onclick: () => openHand(run)}, t("交还给 AI…", "Hand back to AI…")),
+        canHold(run) && act(t("接管", "Take over"), "takeover"),
+        canHold(run) && act(t("停止", "Stop"), "stop"),
+        make("button", {type: "button", class: "quiet", onclick: () => go("journal", {runId: run.id})}, t("看回执", "Open log")))),
+    run.plan?.length > 0 && make("details", {},
+      make("summary", {}, t("查看计划（不是完成回执）", "Plan, not a completion receipt")),
+      make("ol", {class:"steps"}, ...run.plan.map(title => make("li", {}, title)))),
+    steps.length > 0 && make("details", {open: relay.folds.get(run.id) ?? index === 0, ontoggle: event => relay.folds.set(run.id, event.currentTarget.open)},
+      make("summary", {}, t(`${steps.length} 步`, steps.length === 1 ? "1 step" : `${steps.length} steps`)),
+      make("ol", {class: "steps"}, ...steps.map(step => make("li", {},
+        make("div", {}, step.title || t("未命名的步骤", "Untitled step"), make("span", {class: statusTone(step.status) || "muted"}, statusName(step.status))),
+        step.detail && make("small", {}, step.detail))))))
+}
+$("dock-toggle").addEventListener("click", () => toggleDock(!relay.open))
+$("dock-pause").addEventListener("click", () => control("*", relay.paused ? "resume" : "pause"))
+$("dock-take").addEventListener("click", () => {
+  const run = relay.runs[0]
+  if (run.status === "takeover") openHand(run)
+  else void control(run.id, "takeover")
+})
+$("dock-journal").addEventListener("click", () => go("journal"))
+$("dock-relay").addEventListener("click", () => go("relay"))
+$("hand-no").addEventListener("click", closeHand)
+$("hand-yes").addEventListener("click", async () => {
+  if (!await control(relay.hand, "resume", $("hand-text").value.trim())) return
+  closeHand()
+  toast(t("已交还。它如果已经停下，请在对话里发新消息。", "Handed back. If it has already stopped, send it a new message in the chat."))
+})
+
+/* Ask AI: the user sees exactly what goes along. Writing and sending happen later, by hand. */
+let request = null
+const clip = (text, limit) => text.slice(0, limit).replace(/[\uD800-\uDBFF]$/, "")
+function pickedText({page, container, state}) {
+  const panes = [container, inspectorBody]
+  const range = getSelection().rangeCount ? getSelection().getRangeAt(0) : null
+  const area = range && !range.collapsed && panes.find(pane => range.intersectsNode(pane))
+  const field = document.activeElement
+  const typed = panes.some(pane => pane.contains(field)) && field.selectionStart !== field.selectionEnd
+  const text = area ? selectedContext(area, {page, state}).selection : ""
+  return {text, refused: !text && Boolean(area || typed)}
+}
+function fillAssist() {
+  const page = current
+  // A detached copy holds no text selection, so this always yields the item the page has open.
+  const item = selectedContext(page.container.cloneNode(true), page)
+  const {text, refused} = pickedText(page)
+  const extra = text === item.selection ? "" : text
+  const about = clip(item.selection, extra ? 400 : SELECTION_LIMIT)
+  const passage = clip(extra, SELECTION_LIMIT - (about ? about.length + 2 : 0))
+  // selection.js already cuts at the limit and trims the end, so a text this long was cut.
+  const cut = passage.length < extra.length || extra.length > SELECTION_LIMIT - 4
+  const attach = (name, text) => {
+    const box = make("input", {type: "checkbox", checked: true})
+    return {box, row: make("div", {}, make("label", {}, box, name), make("blockquote", {tabindex: "0", "aria-label": name}, text))}
+  }
+  const quote = passage ? attach(cut ? t(`选中的文字，只带前 ${passage.length} 字`, `Selected text, first ${passage.length} characters only`)
+    : t(`选中的文字，${passage.length} 字`, `Selected text, ${passage.length} characters`), passage) : null
+  const object = about ? attach(item.objectId ? t("这条结论", "This claim") : t("页面里选中的条目", "Item selected on this page"), about) : null
+  const kept = t("表格和输入框里的文字，以及含密钥或本机路径的文字，不会带上。", "Text in tables and input boxes, and text with secrets or local paths, is never included.")
+  $("assist-body").replaceChildren(...[
+    make("p", {class: "muted"}, t(`从「${nameOf(page.page)}」带上这些内容。下一步写需求，现在不会发送。`, `Bring this along from ${nameOf(page.page)}. You write the request next. Nothing is sent now.`)),
+    object?.row,
+    quote?.row,
+    refused ? make("p", {class: "notice"}, t("刚才选中的文字没有带上。", "The text you selected was left out. ") + kept)
+      : !text && make("p", {class: "muted"}, t("想让它看某段文字，先在页面里选中，再点这里。", "To include a passage, select it on the page first, then open this. ") + kept),
+    page.page === "review" && make("p", {class: "notice"}, t("AI 不能发起或批准独立审查，只能帮你准备材料或解释意见。", "AI cannot start or approve an independent review. It can only help you prepare material or explain an opinion.")),
+  ].filter(Boolean))
+  request = () => {
+    const selection = [object?.box.checked && about, quote?.box.checked && passage].filter(Boolean).join("\n\n")
+    return {page: page.page, ...(selection && {selection}), ...(object?.box.checked && item.objectId && {objectId: item.objectId})}
+  }
+}
+// Keep the selection and the caret where they are when the button is clicked.
+$("assist-show").addEventListener("mousedown", event => event.preventDefault())
+$("assist").addEventListener("beforetoggle", event => {
+  if (event.newState === "open") fillAssist()
+})
+$("assist").addEventListener("toggle", event => {
+  if (event.newState === "open") $("assist-go").focus({preventScroll: true})
+})
+$("assist-go").addEventListener("click", () => {
+  $("assist").hidePopover()
+  void go("relay", request())
+})
 
 /* Search */
 let options = []
@@ -756,23 +1067,25 @@ $("skip").addEventListener("click", event => {
 })
 
 document.addEventListener("keydown", event => {
-  if (event.isComposing || event.defaultPrevented || !current || document.querySelector("dialog[open]") || menu.matches(":popover-open")) return
+  if (event.isComposing || event.defaultPrevented || !current || document.querySelector("dialog[open], :popover-open")) return
   const key = event.key.toLowerCase()
   const command = event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey ? {
     k: openPalette,
     b: () => toggleNav(shell.dataset.nav !== "open"),
     j: () => foldDetail(!detail.open),
+    i: () => { if (current.page !== "relay" && !$("main").inert) $("assist").showPopover() },
     r: reload,
     ",": () => openSettings("models"),
   }[key] : event.altKey && !event.ctrlKey && key === "arrowleft" ? back : {
     f5: reload,
     f6: () => {
-      const panes = [$("nav"), $("main"), $("inspector")].filter(pane => !pane.inert && pane.offsetWidth)
+      const panes = [$("nav"), $("main"), $("inspector"), $("dock")].filter(pane => !pane.inert && pane.offsetWidth)
       const at = panes.findIndex(pane => pane.contains(document.activeElement))
       const pane = panes[(at + (event.shiftKey ? panes.length - 1 : 1)) % panes.length]
-      ;({nav: $("routes").querySelector("[aria-current]"), main: $("title"), inspector: $("inspector-title")})[pane.id]?.focus()
+      ;({nav: $("routes").querySelector("[aria-current]"), main: $("title"), inspector: $("inspector-title"), dock: $("dock-toggle")})[pane.id]?.focus()
     },
-    escape: shell.dataset.drawer === "nav" ? () => toggleNav(false) :
+    escape: relay.open && $("dock").contains(document.activeElement) ? () => relay.hand ? closeHand() : toggleDock(false) :
+      shell.dataset.drawer === "nav" ? () => toggleNav(false) :
       detail.open && (shell.dataset.drawer || $("inspector").contains(document.activeElement)) ? () => foldDetail() : undefined,
   }[key]
   if (!command) return
@@ -815,6 +1128,7 @@ if (window.lab) {
   window.lab.onChange?.(change => {
     if (change?.type === "appearance" && ["light", "dark"].includes(change.mode)) data.mode = root.dataset.colorScheme = change.mode
     if (change?.type === "project") projectChanged()
+    if (change?.type === "relay") relaySoon()
     if (change?.type === "workspace") {
       bar(t("当前对话属于另一个项目。已保留此页和草稿。", "Your conversation belongs to another project. This page and draft are kept."),
         t("切换到对话项目", "Switch to chat project"), projectAction("core.current"))

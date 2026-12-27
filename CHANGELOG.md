@@ -6,6 +6,12 @@
 
 ---
 
+## [0.9.0-rc.1](https://github.com/Lenin19171107/scinexus-desktop/releases/tag/v0.9.0-rc.1) · 预发布 / Pre-release
+
+- 保留手动工作台，增加对话内科研工具、项目授权、暂停与接手。AI 草稿需手动采纳，安装单独确认，独立审查不接受代理授权。
+- 增加折叠回执、受控文件备份与回滚、按会话的用量限制和按需读取的喜鹊应用统计。详见 [协作指南](docs/zh-CN/relay.md)。
+- Keep the manual workbench, delegate bounded actions from chat, take over runs and approve drafts yourself. Inspect receipts, restore tracked files, or set usage guardrails. See the [collaboration guide](docs/en/relay.md).
+
 ## [0.8.0-rc.1](https://github.com/Lenin19171107/scinexus-desktop/releases/tag/v0.8.0-rc.1) · 预发布 / Pre-release
 
 - 0.5：项目侧栏和 `Ctrl+Shift+J` 打开独立科研工作台。版本记录、项目记忆、任务回执与成果索引保留原对话和磁盘原件。

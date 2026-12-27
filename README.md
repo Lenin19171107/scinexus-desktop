@@ -1,34 +1,62 @@
-> **SciNexus v0.8.0-rc.1** · [下载 Windows 11 x64 安装包 · 预发布，未签名](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.8.0-rc.1/SciNexus-0.8.0-rc.1-Windows-x64.exe) · [工作台指南](docs/zh-CN/workbench.md)
->
-> 科研工作台：按 Ctrl+Shift+J 进入项目续接、数值核对、文献与报告。 此标签按留存应用归档还原源码。下方为此前稳定版介绍。
+<div align="center">
 
-<img src="artwork/exports/scinexus-256.png" width="72" alt="SciNexus · 科研枢纽图标（星航·暮蓝 Starways Twilight）">
+<img src="artwork/exports/scinexus-256.png" width="76" alt="星航·暮蓝">
 
 # SciNexus · 科研枢纽
 
-**科研智能体工作台（Research Agent Workspace） · 连接模型、工具与研究**
-
 **让每一位科研人都无门槛地使用上科研 Agent！**
 
-把你常用的模型接到同一个科研工作台，从一句研究想法开始，整理证据、比较方案，留下能复查的研究记录。
+[**下载 0.9 候选版 · Windows 11 x64**](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.9.0-rc.1/SciNexus-0.9.0-rc.1-Windows-x64.exe)　·　[稳定版 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[全部版本](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[English](README.en.md)
 
-**[下载 Windows 安装包（v0.4.1）](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)** · **[最新发布页](https://github.com/Lenin19171107/scinexus-desktop/releases/latest)** · **[喜鹊插件仓库](https://github.com/Lenin19171107/magpie-agent-scinexus)** · **[使用教程](docs/zh-CN/guide.md)** · [English](README.en.md)
+[开始使用](docs/zh-CN/guide.md)　/　[科研工作台](docs/zh-CN/workbench.md)　/　[AI 协作](docs/zh-CN/relay.md)　/　[喜鹊插件](https://github.com/Lenin19171107/magpie-agent-scinexus)
 
-[科研环境指南](docs/zh-CN/environment.md) · [隐私与费用](docs/zh-CN/privacy.md) · [更新日志](CHANGELOG.md) · [构建说明](desktop/README.md) · [商标与声明](TRADEMARKS.md)
+</div>
 
-![SciNexus · 科研枢纽封面](artwork/scinexus-cover.svg)
+上周的结论用了哪一份数据？删掉重复行，结果还成立吗？SciNexus 把**结论、原始依据、分析步骤和交付文件**放在同一个项目里。你可以自己做，也可以让接入的模型在你划定的范围内接手。
 
-> **v0.4.1 图标更新（星航·暮蓝 / Starways Twilight）**：主程序与配套喜鹊插件（`v0.2.1`）已换用新设计图标——深空靛蓝底色、中央月白四芒导航星与三条汇向中央的星际航道，连接模型、研究与工具；此前 `v0.4.0` 的 N 形标志保留于对应历史标签。
+![AI 协作：左侧写目标、预览材料，右侧选择权限，底部随时接管。图中为虚构项目。](docs/images/rc/collaboration.png)
+
+> **选择版本**　图中为 **0.9.0-rc.1**。首次安装只需下载一个 `.exe`，不必按版本依次安装。升级前先保存工作并从托盘退出。安装包未签名，请核对仓库与文件名。0.4.1 是较早的稳定版，不含新版科研工作台。
 >
-> 基于 Synthetic Sciences 的 [OpenScience 2.0.156](https://github.com/synthetic-sciences/openscience/tree/v2.0.156) 独立维护的 Windows 11 x64 社区衍生版，非上游官方产品（详见 [商标与来源声明](TRADEMARKS.md)），与同名开源项目无关联。`SciNexus-0.4.1-Windows-x64.exe` 暂未签名，Windows 可能提示未知发布者，运行前请核对发布页来源。
+> 基于 Synthetic Sciences 的 [OpenScience 2.0.156](https://github.com/synthetic-sciences/openscience/tree/v2.0.156) 独立维护的社区衍生版，非上游官方产品，与同名开源项目无关联。[来源与商标](TRADEMARKS.md) · [隐私与费用](docs/zh-CN/privacy.md)
 
-## 一分钟看懂能做什么 · 示例优先
+## 从你手头的问题开始
 
-![SciNexus 新手教程与本地示例（合成数据截图）](docs/images/welcome-zh.png)
+打开项目，按 **`Ctrl+Shift+J`**。不接模型也可以先试第一种用法。
 
-1. **不接 API 密钥也能先看真实流程**：按 `Ctrl+,` 打开内置 **科研示例**（4 个虚构片段，展示一行重复数据如何影响萌发率统计；[查看示例](docs/images/examples-zh.png)）与 10 节 **离线入门** 短课（[预览第一课](docs/images/guide-zh.png)），或点 **向 AI 许愿** 生成纯文字首轮提问（不触发工具）。源码还附带只用 Python 标准库的 [虚构幼苗试验](examples/seedling-trial/README.zh-CN.md)，离线执行 `python scripts/analyze.py --output results` 即可复算。
-2. **把结论与文件状态落成可复查记录**：在 **研究记录**（[查看研究记录](docs/images/research-zh.png)）按项目记录目标、结论、方法与局限并关联证据文件，对比文件大小与修改时间，一键导出 Markdown 交接文档（仅检查文件状态，不替代实验验证）。
-3. **安装桌面端并接入自己的模型**：下载运行 [`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)（[最新发布页](https://github.com/Lenin19171107/scinexus-desktop/releases/latest)）或按 [构建说明](desktop/README.md) 从源码构建。在 **模型与推理** 填入任意 OpenAI 兼容地址与密钥，或在工作区使用受支持的订阅与本地模型，无需上游账号；项目选择器只展示已接入且可见的模型。从 `OpenScience Enhanced` `0.1.x–0.3.0` 或早期 `SciNexus` 版本原地升级自动沿用原安装路径与 `%APPDATA%\OpenScience Enhanced` 中的项目、对话和配置。
+| 我想做什么 | 从哪里开始 | 能得到什么 |
+| --- | --- | --- |
+| 自己核对一个数字 | **数值核对 → 打开离线试点** | 用虚构数据看重复行、分母和判断阈值如何影响结论。 |
+| 请 AI 带着我做 | **AI 协作 → 不知道怎么写？让 AI 先问我** | 预览问题和材料，再由你发送。也可选中一段内容按 `Ctrl+I`。 |
+| 交给 AI 做几步 | **在约定范围内推进** | 限定操作类型与有效期，随时暂停或接手。结论草稿由你采纳。 |
+| 回看结果、撤回修改 | **工作回执**、**版本与回滚** | 看清谁做了什么，恢复受保护的文本文件，不用模型额度。 |
+
+**可以直接复制到对话里：**
+
+> 我想把这个项目继续做下去。先问我这次最想解决的问题，每次只问一个。了解现有材料后，告诉我哪些步骤我可以自己做、哪些你能代办。等我确认，再用科研工作台完成第一步。最后把已完成、待我决定和没验证的事分开列出。
+
+<details>
+<summary><strong>看一次实际操作：核对数字 → 查看回执 → 恢复文件</strong></summary>
+
+**核对数字** · 示例里有一条重复记录。删除重复行后，实际增幅没有超过原文声称的阈值。
+
+![内置虚构数据的复算结果](docs/images/rc/numbers.png)
+
+**查看回执** · 只在你点击时读取统计。本次会话与喜鹊应用的用量范围不同，不要相加。价格仅供估算，缺失不代表免费。
+
+![会话用量和工作回执](docs/images/rc/journal.png)
+
+**恢复文件** · 受控的文本编辑先保留旧版。若你在别处改过文件，工作台不会直接覆盖。任意终端脚本和外部程序不在保护范围内。
+
+![按文件或按运行回滚](docs/images/rc/versions.png)
+
+</details>
+
+## 连接模型，或先离线试用
+
+- **手动模式**：按 `Ctrl+,` 进入教程与设置，查看 [离线示例](docs/images/examples-zh.png)。另附只用 Python 标准库即可复算的 [虚构幼苗试验](examples/seedling-trial/README.zh-CN.md)。
+- **模型接入**：在 **模型与推理** 填入兼容接口与密钥，或使用支持的本地模型、订阅或转接工具。无需注册上游账号；AI 代办需要模型支持工具调用。
+- **先问再做**：默认逐步询问。安装工具须单独批准，独立审查默认关闭。对话与第三方服务可能计费，可设置[用量护栏](docs/images/rc/budget.png)，它不能代替服务商的消费上限。
 
 ## 喜鹊 Agent 插件接入（v0.2.1）
 
@@ -47,7 +75,7 @@
 | 桌面与安装体验 | 核心多轮研究对话、内置工具调用与安全审批/沙箱框架 | 原创「星航·暮蓝（Starways Twilight）」图标体系、深色单窗口安装与双语启动页、简体中文优先与英文切换、托盘驻留、缩放记忆、非破坏性项目删除与受保护路径拦截 |
 | 无门槛入门与复查 | 直接进入工作区对话与文件读写 | 10 节离线入门、纯教学禁工具防触发、`向 AI 许愿`模板、4 个虚构科研示例、离线幼苗复算案例、研究记录与文件元数据重查 |
 | 模型、隐私与隔离 | 上游账号体系与可选 Ace 托管服务 | 默认 BYOK（隐藏 Ace）、默认过滤 324 项环境变量密钥、通用 OpenAI 兼容接入、逐模型窗口校准、上下文用量指示、喜鹊 `v0.2.1` 联动 |
-| 工具、终端与协作 | 原生子体与科研计算任务框架 | PowerShell 7 统一终端（不退回 PS 5.1/cmd）、10+ Windows 科研工具检测与确认制 `.venv`/`r-library`、可选 Model-Coop `0.16.0`（含 `Ctrl+Shift+K` 与受管子体控制）及语音听写 |
+| 工具、终端与协作 | 原生子体与科研计算任务框架 | PowerShell 7 统一终端（不退回 PS 5.1/cmd）、10+ Windows 科研工具检测与确认制 `.venv`/`r-library`、可选 Model-Coop `0.17.0`（含 `Ctrl+Shift+K` 与受管子体控制）及语音听写 |
 
 - **可选外部服务边界**：用户自选的云端/本地模型 API、服务商订阅、兼容语音转写服务、PyPI/PyTorch/CRAN 软件源，以及高级选项中手动开启后的原作者 [Ace 托管服务](https://openscience.sh/docs/#/openscience/models) 均属独立外部服务，按各自条款运行和计费。
 
@@ -65,7 +93,7 @@
 
 - **免费范围**：SciNexus 桌面端、全部离线课程、虚构示例、研究记录、科研环境检测与配套喜鹊插件均基于 `Apache-2.0` 免费开源，无订阅费、无加价抽成、无遥测数据上传；对话所接第三方模型、订阅（不一定含 API 额度）、语音转写及手动开启后的 Ace 各自独立计费。
 - **升级与兼容性**：新装产品名与目录叶名为 `SciNexus`，同时保留 `appId`（`org.openscienceenhanced.desktop`）、原 npm 包名 `openscience-enhanced`、数据根目录 `%APPDATA%\OpenScience Enhanced`、喜鹊配置 `~/.config/openscience-enhanced/magpie.json`（`ose-magpie`）及上游 `openscience.exe` 命令名；从旧版升级保留数据，卸载不删用户数据，不设开机自启。
-- **未签名与验证范围**：`SciNexus-0.4.1-Windows-x64.exe` 暂未进行代码签名（Windows SmartScreen 可能提示未知发布者）。`v0.4.1` 仅变更「星航·暮蓝（Starways Twilight）」图标及配套版本文件，沿用 `0.4.0` / `0.4.0-rc.1` 基线的独立构建、离屏启动与图文预览、插件单元测试（`node --test`）及喜鹊 `0.1.7582` CLI 隔离验证；真实桌面交互安装、旧版原地升级及真实付费模型端到端运行需结合本机环境核验。
+- **验证范围**：0.9 候选版在 Windows 11 上完成了从 0.8 的原位升级和启动检查。协作链路使用真实后端与模拟模型隔离验证，覆盖草稿采纳、项目隔离、调用上限、备份与恢复；没有验证每一款第三方模型或真实账单。
 - **命令与隐私提示**：若缺少沙箱后端导致命令被拒，请检查工作区隔离与审批设置（专用 POSIX 作业另需 Git Bash）；更新检查默认未配置仓库且不自动下载安装包；若主动开启上游账号并登录，使用未发表材料前请在 **自定义 → 操作权限 → 数据与隐私** 检查“共享对话轨迹”（上游登录后默认开启）。
 
 ## 文档、版本与贡献

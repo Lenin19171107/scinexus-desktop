@@ -19,7 +19,7 @@ const modules = {
   voice: () => import("./voice.mjs"),
 }
 const pages = ["welcome", "examples", "desktop", "coop", ...Object.keys(modules)]
-export const isCenterPage = page => page === "lab" || pages.includes(page)
+export const isCenterPage = page => ["lab","relay","journal","versions"].includes(page) || pages.includes(page)
 const modelChanges = new Set(["models.connect-custom", "models.remove-custom", "models.rename", "models.set-capabilities",
   "models.set-limits", "models.refresh-limits"])
 const filler = new URL("../runtime/fill-prompt.js", import.meta.url)
@@ -255,10 +255,11 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
   }
   async function open(page = "welcome", excerpt) {
     if (!isCenterPage(page)) return false
-    if (page === "lab") {
+    if (["lab","relay","journal","versions"].includes(page)) {
       try {
         const {workbench} = await import("../lab/window.mjs")
         lab ??= workbench({workspace, address, directory, appearance, openSettings: open, log: console.warn})
+        if (page !== "lab") return await lab.navigate(page)
         return excerpt ? await lab.excerpt(excerpt) : await lab.open()
       } catch {
         dialog.showErrorBox("SciNexus", isZh() ? "工作台加载失败，原对话仍可使用。" : "Workbench unavailable. The conversation is still available.")
@@ -338,6 +339,7 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
   }
   return {
     open, magpie, updateAppearance,
+    progress: (id, change) => lab?.progress(id,change),
     dispose: () => {generation++; lab?.dispose(); magpie.dispose(); updateNotice?.close(); window?.destroy()},
     async start() {
       if (!settings().welcomed) await open("welcome")

@@ -74,6 +74,10 @@ export function entryBridge({windows, address, workspaceSender, openCenter}) {
         if (contents.isDestroyed() || frame !== contents.mainFrame || !local(contents)) return
         const source = readFileSync(script, "utf8").replace("__SCI_WORKSPACE_LOGO__", () => JSON.stringify(readFileSync(logo, "utf8")))
         await contents.executeJavaScript(`window.__oseLanguage = ${JSON.stringify(language)};\n${source}`)
+        if (!contents.isDestroyed() && frame === contents.mainFrame && local(contents)) {
+          await contents.insertCSS(readFileSync(new URL("./runtime/relay-status.css",import.meta.url),"utf8"))
+          await contents.executeJavaScript(readFileSync(new URL("./runtime/relay-status.js",import.meta.url),"utf8"))
+        }
       } catch { log("工作区入口界面注入失败") }
     })
     contents.ipc.handle("os-zh:entry-state", event => {

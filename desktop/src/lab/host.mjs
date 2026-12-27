@@ -3,8 +3,15 @@ import {readFile} from "node:fs/promises"
 import path from "node:path"
 import {relativeFileInsideProject, samePath, writeNewExportFile} from "../center/research-store.mjs"
 import {bind, bindings, detach, lookup, projectStorage, withLegacyLock} from "./projects.mjs"
+import {manualEvent} from "./manual-events.mjs"
 
 const handlers = {
+  authority: () => import("./authority.mjs"),
+  limits: () => import("./limits.mjs"),
+  journal: () => import("./journal.mjs"),
+  versions: () => import("./versions.mjs"),
+  usage: () => import("./usage.mjs"),
+  relay: () => import("./runs.mjs"),
   ledger: () => import("./ledger.mjs"),
   results: () => import("./results.mjs"),
   tasks: () => import("./tasks.mjs"),
@@ -35,6 +42,7 @@ export function createHost(options) {
 
   async function confirm(title, detail) {
     if (disposed) return false
+    if (options.confirmRelay) return options.confirmRelay(title, detail)
     const result = await dialog.showMessageBox(win, {
       type: "question", message: String(title), detail: String(detail || ""),
       buttons: zh ? ["取消", "确认"] : ["Cancel", "Confirm"], defaultId: 0, cancelId: 0, noLink: true,
@@ -52,7 +60,12 @@ export function createHost(options) {
     const storage = await projectStorage(stateDir, binding, current)
     const ctx = {
       ...storage, win, dialog, configDir, profile, settings, address: address(), zh, name: binding.name,
+      get sessionID() { return options.sessionID?.() || "" },
+      async events(runId) {
+        return (await handlers.journal()).handle("journal.list", runId ? {runId} : {}, ctx)
+      },
       onScheduleNotice: options.onScheduleNotice,
+      progress: options.progress,
       allowLegacy: binding.allowLegacy !== false, bindingEpoch: randomUUID(),
       boundSince: binding.allowLegacy === false ? binding.relocatedAt ?? binding.createdAt : 0,
       async confirm(title, detail) {
@@ -118,6 +131,7 @@ export function createHost(options) {
     ctx.signal = abort.signal
     if (generation !== revision) throw changed()
     active = {ctx, abort}
+    if (options.backgroundOnly) return true
     try {
       const scheduler = await handlers.schedule()
       if (active?.ctx === ctx) {
@@ -200,7 +214,7 @@ export function createHost(options) {
     } finally { filling = false }
   }
 
-  async function invoke(action, payload = {}) {
+  async function invokeCore(action, payload = {}) {
     if (disposed || !payload || typeof payload !== "object" || typeof action !== "string") throw unsupported()
     if (action === "boot") {
       const subject = active
@@ -251,7 +265,8 @@ export function createHost(options) {
     if (!Object.hasOwn(handlers, prefix)) throw unsupported()
     if (!ctx.allowLegacy && action === "ledger.preview") return {exists: false, digest: "", record: {entries: []}}
     if (!ctx.allowLegacy && action === "ledger.import") throw changed()
-    const handler = await handlers[prefix]()
+    const handler = action === "relay.drafts" || action === "relay.decide"
+      ? await import("./drafts.mjs") : await handlers[prefix]()
     await ctx.assertCurrent()
     if (switching) throw changed()
     const input = {...payload, commandId: payload.commandId || randomUUID()}
@@ -259,11 +274,36 @@ export function createHost(options) {
     try {
       const run = () => handler.handle(action, input, ctx)
       const result = await (action === "ledger.import" ? withLegacyLock(run) : run())
+      if (action === "relay.decide" && result === true) {
+        const {decideStep} = await handlers.relay()
+        await decideStep(ctx,payload.id,payload.accept).catch(()=>options.log?.("Failed to update the draft receipt"))
+      }
       if (ctx !== active?.ctx) throw changed()
       return result
     } finally { modifying-- }
   }
+  async function invoke(action, payload = {}) {
+    const startedAt = Date.now()
+    const ctx = active?.ctx
+    let result
+    let error
+    try {
+      result = await invokeCore(action, payload)
+      return result
+    } catch (cause) {
+      error = cause
+      throw cause
+    } finally {
+      if (ctx && ctx === active?.ctx && payload?.projectId === ctx.id && !options.backgroundOnly) {
+        const observed = action.startsWith("ledger.") && Number.isInteger(result?.seq)
+          ? {...result, changed:result.seq > payload.expectedSeq} : result
+        const input = action === "relay.decide" && !error ? {...payload,commandId:"decision-"+payload.id+"-"+payload.accept} : payload
+        await manualEvent(ctx,action,input,observed,startedAt,error).catch(() => options.log?.("Could not store workbench receipt"))
+      }
+    }
+  }
   return {
+    context: () => active?.ctx,
     project: () => active?.ctx.root,
     invoke, select: (directory, name) => change(() => select(directory, false, name)),
     dispose() { disposed = true; release() },

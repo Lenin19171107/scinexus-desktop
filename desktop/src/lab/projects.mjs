@@ -53,7 +53,18 @@ export async function lookup(stateDir, directory) {
   return {root, key, entries, matching, used}
 }
 
-export async function bind(stateDir, directory, {restore = false, previousId, name} = {}) {
+let registryTail = Promise.resolve()
+function changeRegistry(operation) {
+  const task = registryTail.then(operation)
+  registryTail = task.catch(() => {})
+  return task
+}
+
+export function bind(stateDir, directory, options) {
+  return changeRegistry(() => bindFolder(stateDir, directory, options))
+}
+
+async function bindFolder(stateDir, directory, {restore = false, previousId, name} = {}) {
   const {root, key, entries, matching, used} = await lookup(stateDir, directory)
   if (path.dirname(root) === root || samePath(root, stateDir) || isPathInside(stateDir, root)) {
     throw new Error("请选择项目文件夹 / Select a project folder")
@@ -79,7 +90,11 @@ export async function bind(stateDir, directory, {restore = false, previousId, na
   return item
 }
 
-export async function detach(stateDir, id) {
+export function detach(stateDir, id) {
+  return changeRegistry(() => detachFolder(stateDir, id))
+}
+
+async function detachFolder(stateDir, id) {
   const entries = await bindings(stateDir)
   const item = entries.find(entry => entry.id === id)
   if (!item) return

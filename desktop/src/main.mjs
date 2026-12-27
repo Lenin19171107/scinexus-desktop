@@ -4,6 +4,7 @@ import "./launch-guard.mjs"
 import { initialize, configDir, profile, settings, stateDir, isZh, prepareWorkspace } from "./profile.mjs"
 import { providerEnvironment } from "./provider-env.mjs"
 import { center } from "./center/window.mjs"
+import {connectRelay} from "./lab/bridge.mjs"
 import { desktopFeatures } from "./zh-desktop.mjs"
 import { attachChineseOverrides, log } from "./zh-override.mjs"
 import { detectPowerShell, shellEnvironment } from "./terminal/index.mjs"
@@ -17,7 +18,7 @@ import { createServer } from "node:http"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeTheme, protocol, session, shell } from "electron"
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, nativeTheme, Notification, protocol, session, shell } from "electron"
 import {
   apply as applyUpdate,
   current as currentUpdate,
@@ -449,6 +450,16 @@ async function start() {
   rotateLogs(output)
   writeFileSync(output, "", { mode: 0o600 })
   state.address = `http://127.0.0.1:${selected}`
+  state.relay = await connectRelay({
+    profile, configDir, stateDir, settings, dialog, windows, address: () => state.address,
+    isLocal: win => !remoteWindows.has(win) && localNavigation(win.webContents.getURL()),
+    exiting: () => state.exiting, notify: (id, progress) => panel.progress(id,progress),
+    warning: body => {
+      if (Notification.isSupported() && settings().notificationsDefaultOn !== false) {
+        new Notification({title: "SciNexus", body, icon: appIcon}).show()
+      }
+    },
+  })
   state.serviceExecutable = path.resolve(executable)
   const healthRequest = validateUpdateHealthRequest()
   state.runtimeLifecycle = "spawning"
@@ -458,6 +469,7 @@ async function start() {
       env: {
         ...runtimeEnv,
         ...shellEnv,
+        ...state.relay.env,
         ...(state.updateAddress && state.updateToken
           ? {
               OPENSCIENCE_DESKTOP_UPDATE_URL: `${state.updateAddress}/update`,
@@ -901,6 +913,7 @@ function stop() {
       Promise.all(Array.from(windows, (window) => rememberAppearance(window))),
       new Promise((resolve) => setTimeout(resolve, 3_000)),
     ])
+    state.relay?.close()
     await drainService()
     // After the sidecar, so none of its visual commands is cut off mid-flight.
     await state.visual?.stop().catch((error) => console.warn(error instanceof Error ? error.message : String(error)))
@@ -1017,6 +1030,9 @@ function applicationMenu() {
     label: isZh() ? "科研枢纽" : "SciNexus",
     submenu: [
       openPage(isZh() ? "科研工作台…" : "Research workbench…", "lab", "CmdOrCtrl+Shift+J"),
+      openPage(isZh() ? "AI 协作与权限…" : "AI collaboration and permissions…", "relay"),
+      openPage(isZh() ? "工作回执与用量…" : "Receipts and usage…", "journal"),
+      openPage(isZh() ? "版本与回滚…" : "Versions and rollback…", "versions"),
       {
         label: isZh() ? "将所选文字摘入结论草稿…" : "Draft a claim from selected text…",
         click: async (_item, window) => {

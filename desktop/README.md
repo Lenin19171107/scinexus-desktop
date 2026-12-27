@@ -1,5 +1,7 @@
 # SciNexus · 科研枢纽 桌面版：构建与调试 / Desktop: Build and Debugging
 
+> **当前源码 / Current source** · `0.9.0-rc.1` · `npm run dist` → `dist/SciNexus-0.9.0-rc.1-Windows-x64.exe`（未签名 / unsigned）。下文的 0.4.1 是稳定版历史说明。For the stable build, check out `v0.4.1`.
+
 ## 1. 产品与来源 / Product and Provenance
 
 **中文**  

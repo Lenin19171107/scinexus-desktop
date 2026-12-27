@@ -51,6 +51,9 @@
           <p id="about" class="about"></p>
           <span id="draft" class="draft" role="status" hidden></span>
           <div class="top-actions">
+            <button id="assist-show" class="quiet" type="button" popovertarget="assist" aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#i-relay"></use></svg><span id="assist-label"></span>
+            </button>
             <button id="reload" class="icon-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
             <button id="inspector-show" class="quiet" type="button" hidden>
               <svg class="icon" aria-hidden="true"><use href="#i-detail"></use></svg><span id="inspector-label"></span>
@@ -75,6 +78,37 @@
         <div id="inspector-size" class="resize" role="separator" aria-orientation="vertical" tabindex="0"></div>
       </aside>
 
+      <section id="dock" class="dock" data-open="false" hidden>
+        <div id="dock-size" class="resize" role="separator" aria-orientation="horizontal" tabindex="0"></div>
+        <div class="dock-bar">
+          <button id="dock-toggle" class="dock-toggle quiet" type="button" aria-expanded="false" aria-controls="dock-body">
+            <svg class="icon small" aria-hidden="true"><use href="#i-right"></use></svg>
+            <span id="dock-status" class="badge"></span>
+            <span id="dock-text" class="dock-text"></span>
+          </button>
+          <button id="dock-take" class="quiet" type="button"></button>
+          <button id="dock-pause" type="button"></button>
+        </div>
+        <div id="dock-body" class="dock-body" hidden>
+          <div class="dock-note">
+            <p id="dock-scope" class="muted"></p>
+            <button id="dock-journal" class="link" type="button"></button>
+            <button id="dock-relay" class="link" type="button"></button>
+          </div>
+          <div id="hand" class="hand" role="group" aria-labelledby="hand-title" hidden>
+            <h3 id="hand-title"></h3>
+            <label><span id="hand-label"></span><textarea id="hand-text" maxlength="500" aria-describedby="hand-note"></textarea></label>
+            <p id="hand-note" class="muted"></p>
+            <div class="row">
+              <button id="hand-yes" class="primary" type="button"></button>
+              <button id="hand-no" type="button"></button>
+            </div>
+          </div>
+          <div id="runs"></div>
+        </div>
+        <p id="dock-live" class="sr" role="status"></p>
+      </section>
+
       <div id="scrim" class="scrim"></div>
 
       <section id="start" class="start" aria-live="polite">
@@ -86,6 +120,12 @@
     </div>
 
     <div id="menu" class="menu" role="menu" popover="auto"></div>
+
+    <div id="assist" class="assist" role="dialog" aria-labelledby="assist-title" popover="auto">
+      <h2 id="assist-title"></h2>
+      <div id="assist-body" class="assist-body"></div>
+      <button id="assist-go" class="primary" type="button"></button>
+    </div>
 
     <dialog id="palette" class="palette">
       <div class="palette-field">
@@ -136,6 +176,9 @@
       <symbol id="i-schedule" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8" /><path d="M12 7.2V12l3.2 2" /></symbol>
       <symbol id="i-library" viewBox="0 0 24 24"><path d="M12 6.6C10 5 7 4.5 3.2 4.8v13.3c3.8-.3 6.8.2 8.8 1.8 2-1.6 5-2.1 8.8-1.8V4.8C17 4.5 14 5 12 6.6ZM12 6.6v13.3" /></symbol>
       <symbol id="i-reports" viewBox="0 0 24 24"><path d="M3 4h18M5 4v11.2h14V4M12 15.2v2.6M8.6 21l3.4-3.2 3.4 3.2M9 11.8V9.6M12 11.8V7.8M15 11.8v-1.4" /></symbol>
+      <symbol id="i-relay" viewBox="0 0 24 24"><path d="M12 3.4c.8 5.2 3.4 7.8 8.6 8.6-5.2.8-7.8 3.4-8.6 8.6-.8-5.2-3.4-7.8-8.6-8.6 5.2-.8 7.8-3.4 8.6-8.6Z" /></symbol>
+      <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 3.4h12v17.2l-3-1.8-3 1.8-3-1.8-3 1.8V3.4ZM9.2 8.2h5.6M9.2 12h5.6" /></symbol>
+      <symbol id="i-versions" viewBox="0 0 24 24"><path d="M4.4 4.6v4.8h4.8M4.8 9.2A8.1 8.1 0 1 1 4 13.6" /><circle cx="12" cy="12.4" r="1.6" /></symbol>
       <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4.6l2 2.2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" /></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M6 4.8h12a2 2 0 0 1 2 2v7.4a2 2 0 0 1-2 2h-6.4L7.2 20v-3.8H6a2 2 0 0 1-2-2V6.8a2 2 0 0 1 2-2Z" /></symbol>
       <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2l-5 8.4A2.25 2.25 0 0 0 6.9 21h10.2a2.25 2.25 0 0 0 1.9-3.4l-5-8.4V3M7.4 14.5h9.2" /></symbol>

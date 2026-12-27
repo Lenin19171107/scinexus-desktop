@@ -170,17 +170,33 @@ function resolveTarget({ profile, project, target }) {
 function spaceInfo(destination, estimatedBytes, fee, diskFreePath = destination) {
   const disk = diskInfo(diskFreePath)
   const sufficient = disk.freeBytes == null ? null : disk.freeBytes >= estimatedBytes
+  const estimate = formatBytes(estimatedBytes)
+  const spaceUnknown = disk.freeBytes == null
+    ? text(
+        `无法确认目标磁盘的可用空间，空间是否足够未知，安装可能因磁盘不足失败。`,
+        `Available space on the target drive could not be confirmed, so whether there is enough room is unknown and installation may fail for lack of disk space.`,
+      )
+    : sufficient
+      ? text(
+          `当前可用空间高于估算，但实际下载量、传递依赖、解包或编译临时文件可能使占用更大；磁盘或系统临时目录空间不足时仍可能失败。`,
+          `Current free space exceeds the estimate, but actual downloads, transitive dependencies, unpacking, or compilation temporary files may use more space; installation can still fail if the drive or system temporary folder runs out of room.`,
+        )
+      : text(
+          `目标磁盘可用空间低于估算，安装很可能因磁盘不足失败；请先释放空间或改选其它位置。`,
+          `Free space on the target drive is below the estimate, so installation will likely fail for lack of disk space; free space or choose another location first.`,
+        )
   return {
     estimatedBytes,
-    estimatedText: formatBytes(estimatedBytes),
+    estimatedText: estimate,
     freeBytes: disk.freeBytes,
     freeText: disk.freeBytes == null ? "" : formatBytes(disk.freeBytes),
     sufficient,
     fee,
     note: text(
-      "空间为含常见依赖的粗略估算，实际以下载量和安装结果为准；安装不使用付费服务。",
-      "Space is a rough estimate including common dependencies; actual usage depends on downloads and installed files. No paid service is used.",
+      `约 ${estimate} 是含常见依赖的粗略预计，不是预留或保证值；以下载量和实际安装结果为准，安装不使用付费服务。`,
+      `About ${estimate} is a rough estimate including common dependencies, not a reservation or guarantee; downloads and installed files determine actual use. No paid service is used.`,
     ),
+    risk: spaceUnknown,
   }
 }
 
@@ -194,7 +210,30 @@ function insufficientSpaceWarning(space) {
   ]
 }
 
-function basePlan({ id, task, target, needId = null, title, summary, status, steps = [], packages = [], downloadsFrom = [], destination, space, warnings = [], affectedTools = [], blocker = null }) {
+function basePlan({
+  id,
+  task,
+  target,
+  needId = null,
+  title,
+  summary,
+  reason = text("", ""),
+  scope = text("", ""),
+  sourceNote = null,
+  skipNote = text(
+    "取消或关闭确认框不会下载、创建目录或运行安装命令；现有环境保持不变，可继续使用其他功能，依赖这些组件的需求可能暂时不可用。",
+    "Cancelling or closing the confirmation dialog downloads nothing, creates no folders, and runs no install command. The current environment stays unchanged and other features remain available, but needs that depend on these components may remain unavailable.",
+  ),
+  status,
+  steps = [],
+  packages = [],
+  downloadsFrom = [],
+  destination,
+  space,
+  warnings = [],
+  affectedTools = [],
+  blocker = null,
+}) {
   const createdMs = Date.now()
   return {
     id: id || randomUUID(),
@@ -203,6 +242,10 @@ function basePlan({ id, task, target, needId = null, title, summary, status, ste
     target,
     title,
     summary,
+    reason,
+    scope,
+    sourceNote,
+    skipNote,
     status,
     steps,
     packages,
@@ -484,6 +527,18 @@ async function createPythonGroupPlan({ need, resolvedTarget, context }) {
           `${resolvedTarget.label.zh}（${resolvedTarget.venvPath}）${prepare.venvWasCreated ? "尚不存在，将先创建；随后" : ""}安装 ${groups.length} 组需求中缺失的 ${packages.length} 个包。`,
           `${resolvedTarget.label.en} (${resolvedTarget.venvPath}) ${prepare.venvWasCreated ? "does not exist yet and will be created first; then " : ""}installs ${packages.length} missing package${packages.length === 1 ? "" : "s"} for ${groups.length} selected group${groups.length === 1 ? "" : "s"}.`,
         ),
+        reason: text(
+          `为了满足所选科研需求“${need?.title?.zh || groups[0]?.title?.zh || "Python 科研依赖"}”：${groups.map((group) => group.summary?.zh || group.title?.zh).filter(Boolean).join("；")}。当前 ${resolvedTarget.label.zh} 缺少其中列出的 ${packages.length} 个 Python 包；安装后它们才能在隔离环境中使用。`,
+          `To support the selected research need “${need?.title?.en || groups[0]?.title?.en || "Python research packages"}”: ${groups.map((group) => group.summary?.en || group.title?.en).filter(Boolean).join("; ")}. The ${resolvedTarget.label.en} is missing the ${packages.length} listed Python package${packages.length === 1 ? "" : "s"}; they become available in the isolated environment only after installation.`,
+        ),
+        scope: text(
+          `只在目标虚拟环境 ${resolvedTarget.venvPath} 内${prepare.venvWasCreated ? "先创建环境，再" : ""}安装所列包以及 pip 自动解析的传递依赖，可能更新该环境内的依赖版本；不修改系统 Python、其他 venv 或项目文件。`,
+          `Writes only inside the target virtual environment ${resolvedTarget.venvPath}: ${prepare.venvWasCreated ? "creates it first, then " : ""}installs the listed packages and transitive dependencies resolved by pip, which may update dependency versions in that environment. System Python, other venvs, and project files are not changed.`,
+        ),
+        sourceNote: text(
+          "使用固定的 PyPI 官方索引；命令启用 pip 隔离模式并清除下载相关环境变量，不读取 pip 配置、用户镜像或额外索引源。实际 wheel 由 PyPI 指向的发布者提供。",
+          "Uses the fixed official PyPI index. pip runs isolated with download-related environment variables cleared, so pip configuration, user mirrors, and extra index sources are not used. Actual wheels come from their publishers as referenced by PyPI.",
+        ),
         status: "ready",
         steps,
         packages,
@@ -528,6 +583,18 @@ async function createPythonGroupPlan({ need, resolvedTarget, context }) {
       target: resolvedTarget.target,
       title: text("环境可创建，依赖需在创建后复查", "Environment can be created; packages need a post-create check"),
       summary: text("当前计划只包含创建 venv。", "The current plan only creates the venv."),
+      reason: text(
+        `当前无法确认科研包是否已安装，但${resolvedTarget.label.zh}尚未就绪；先创建隔离环境，之后再复查并按需安装包。`,
+        `Installed research packages could not be confirmed and the ${resolvedTarget.label.en} is not ready yet, so this plan first creates the isolated environment and leaves package installation for a later check.`,
+      ),
+      scope: text(
+        `只在 ${resolvedTarget.venvPath} 创建虚拟环境及其自带 pip；此计划不安装第三方科研包，不修改基础 Python、其他 venv 或项目源码。`,
+        `Creates only the virtual environment and its bundled pip at ${resolvedTarget.venvPath}. This plan installs no third-party research packages and changes no base Python, other venvs, or project sources.`,
+      ),
+      sourceNote: text(
+        `无需从网络下载：使用本机检测到的 Python ${basePython.version}（${basePython.executable}）创建环境。`,
+        `No network download: the environment is created from the detected local Python ${basePython.version} (${basePython.executable}).`,
+      ),
       status: "ready",
       steps,
       destination: resolvedTarget.venvPath,
@@ -746,6 +813,18 @@ async function createPytorchPlan({ need, resolvedTarget, context, requestedVaria
         `${resolvedTarget.label.zh}（${resolvedTarget.venvPath}）${prepare.venvWasCreated ? "尚不存在，将先创建；随后" : ""}安装 ${variantInfo.label.zh}（torch、torchvision、torchaudio）。`,
         `${resolvedTarget.label.en} (${resolvedTarget.venvPath}) ${prepare.venvWasCreated ? "does not exist yet and will be created first; then " : ""}installs ${variantInfo.label.en} (torch, torchvision, torchaudio).`,
       ),
+      reason: text(
+        `为了满足所选科研需求“${need?.title?.zh || "深度学习与 GPU 训练"}”，需要在 ${resolvedTarget.label.zh} 使用 PyTorch ${variantInfo.label.zh}；当前环境未安装匹配构建${forceReinstall ? "，或现有构建需要替换/修复" : ""}。`,
+        `To support the selected research need “${need?.title?.en || "Deep learning and GPU training"}”, the ${resolvedTarget.label.en} needs PyTorch ${variantInfo.label.en}; the matching build is not installed${forceReinstall ? ", or the existing build needs replacement/repair" : ""}.`,
+      ),
+      scope: text(
+        `只在目标虚拟环境 ${resolvedTarget.venvPath} 内${prepare.venvWasCreated ? "先创建环境，再" : ""}安装或更新 PyTorch 构建及 pip 解析的依赖；不安装或修改 NVIDIA 驱动、系统 Python 或其他 venv。`,
+        `Writes only inside the target virtual environment ${resolvedTarget.venvPath}: ${prepare.venvWasCreated ? "creates it first, then " : ""}installs or updates the PyTorch build and dependencies resolved by pip. NVIDIA drivers, system Python, and other venvs are not installed or changed.`,
+      ),
+      sourceNote: text(
+        "使用固定的 PyTorch 官方 wheel 索引；pip 以隔离模式运行并清除下载相关环境变量，不读取 pip 配置、用户镜像或额外索引源。",
+        "Uses the fixed official PyTorch wheel index. pip runs isolated with download-related environment variables cleared, so pip configuration, user mirrors, and extra index sources are not used.",
+      ),
       status: "ready",
       steps,
       packages: [...group.packages],
@@ -834,6 +913,18 @@ async function createVenvPlan({ resolvedTarget, context }) {
       summary: text(
         `将使用 Python ${basePython.version} 在 ${resolvedTarget.venvPath} 创建隔离环境；完成后自动复查。`,
         `Creates an isolated environment at ${resolvedTarget.venvPath} with Python ${basePython.version}, then rechecks it.`,
+      ),
+      reason: text(
+        `准备${resolvedTarget.label.zh}，让后续 Python 科研包写入隔离环境，而不改动基础 Python。`,
+        `Prepares the ${resolvedTarget.label.en} so later Python research packages can be installed in isolation without changing the base Python.`,
+      ),
+      scope: text(
+        `只在 ${resolvedTarget.venvPath} 创建虚拟环境及其自带 pip；不安装第三方科研包、不下载外部包，不修改基础 Python、其他 venv 或项目源码。`,
+        `Creates only the virtual environment and its bundled pip at ${resolvedTarget.venvPath}. No third-party research packages are installed, no external packages are downloaded, and the base Python, other venvs, and project sources are unchanged.`,
+      ),
+      sourceNote: text(
+        `无需从网络下载：使用本机检测到的 Python ${basePython.version}（${basePython.executable}）创建环境。`,
+        `No network download: the environment is created from the detected local Python ${basePython.version} (${basePython.executable}).`,
       ),
       status: "ready",
       steps: prepare.steps,
@@ -966,6 +1057,18 @@ async function createRPlan({ context, profile }) {
       summary: text(
         `将从 CRAN 官方源安装 ${installed.missing.length} 个缺失包到 ${rLibrary}。`,
         `Installs ${installed.missing.length} missing package(s) from the official CRAN mirror into ${rLibrary}.`,
+      ),
+      reason: text(
+        `为了使用 R 统计建模与绘图（${group.summary.zh}），当前 R 库缺少 ${installed.missing.join("、")}，因此需要安装这些包。`,
+        `To use R statistics and plotting (${group.summary.en}), the inspected R libraries are missing ${installed.missing.join(", ")}, so these packages need installing.`,
+      ),
+      scope: text(
+        `只写入科研枢纽管理的 R 库 ${rLibrary}，并安装所列包及 R 解析的运行依赖；不修改系统、个人 R 库或项目文件。部分包可能依赖本机编译工具，缺失时安装可能失败。`,
+        `Writes only into SciNexus's managed R library ${rLibrary} and installs the listed packages plus runtime dependencies resolved by R. System or personal R libraries and project files are unchanged. Some packages may need local compilation tools and can fail without them.`,
+      ),
+      sourceNote: text(
+        "固定使用 CRAN 官方镜像 https://cloud.r-project.org；R 以 --vanilla 启动并清除用户配置环境变量，不读取 .Rprofile、预配置的 repos 镜像或额外来源。",
+        "Uses the fixed official CRAN mirror https://cloud.r-project.org. R starts with --vanilla and user configuration environment variables cleared, so .Rprofile, preconfigured repos mirrors, and extra sources are not used.",
       ),
       status: "ready",
       steps: [step],
@@ -1273,6 +1376,21 @@ function snapshotJob(job) {
   }
 }
 
+export function hasInstallDisclosure(plan) {
+  const localized = (value) =>
+    Boolean(value && typeof value === "object" && typeof value.zh === "string" && value.zh.trim() && typeof value.en === "string" && value.en.trim())
+  return Boolean(
+    plan &&
+    localized(plan.reason) &&
+    localized(plan.scope) &&
+    localized(plan.sourceNote) &&
+    localized(plan.skipNote) &&
+    localized(plan.space?.risk) &&
+    localized(plan.space?.note) &&
+    typeof plan.destination === "string" && plan.destination.trim(),
+  )
+}
+
 export function startPlan({
   planId,
   confirmed,
@@ -1304,6 +1422,14 @@ export function startPlan({
   if (record.plan.status !== "ready" || !record.actions.length) {
     plans.delete(planId)
     throw new ToolInputError("PLAN_NOT_READY", "该计划无需执行或尚未就绪。", "This plan is not ready to execute.")
+  }
+  if (!hasInstallDisclosure(record.plan)) {
+    plans.delete(planId)
+    throw new ToolInputError(
+      "PLAN_INCOMPLETE",
+      "安装计划缺少执行前的缘由、来源、范围或空间说明；未运行任何命令，请重新预览并确认。",
+      "The installation plan is missing its pre-install reason, source, scope, or space disclosure. No command was run; preview and confirm a new plan.",
+    )
   }
   if (activeJobId) {
     const running = jobs.get(activeJobId)
