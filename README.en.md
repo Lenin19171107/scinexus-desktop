@@ -1,6 +1,6 @@
-> **SciNexus v0.4.2-rc.1** · [Download for Windows 11 x64 · unsigned pre-release](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.2-rc.1/SciNexus-0.4.2-rc.1-Windows-x64.exe)
+> **SciNexus v0.8.0-rc.1** · [Download for Windows 11 x64 · unsigned pre-release](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.8.0-rc.1/SciNexus-0.8.0-rc.1-Windows-x64.exe) · [Workbench guide](docs/en/workbench.md)
 >
-> Warm light and neutral dark themes, research record and reminder fixes. Source reconstructed from the archived app. The previous stable release is described below.
+> Research workbench: press Ctrl+Shift+J for evidence, numerical checks, references and reports. Source reconstructed from the archived app. The previous stable release is described below.
 
 <img src="artwork/exports/scinexus-256.png" width="72" alt="SciNexus Starways Twilight icon">
 

@@ -19,7 +19,7 @@ const modules = {
   voice: () => import("./voice.mjs"),
 }
 const pages = ["welcome", "examples", "desktop", "coop", ...Object.keys(modules)]
-export const isCenterPage = page => pages.includes(page)
+export const isCenterPage = page => page === "lab" || pages.includes(page)
 const modelChanges = new Set(["models.connect-custom", "models.remove-custom", "models.rename", "models.set-capabilities",
   "models.set-limits", "models.refresh-limits"])
 const filler = new URL("../runtime/fill-prompt.js", import.meta.url)
@@ -49,7 +49,7 @@ function sandboxHash(directory) {
   return (hash >>> 0).toString(36)
 }
 
-async function directory(url, address) {
+export async function directory(url, address, meta) {
   if (!address || !URL.canParse(url)) return ""
   const target = new URL(url)
   if (target.origin !== address) return ""
@@ -64,6 +64,7 @@ async function directory(url, address) {
   const response = await fetch(route, {redirect:"error", signal: AbortSignal.timeout(3500)})
   if (!response.ok) return ""
   const info = await response.json()
+  if (meta && typeof info.name === "string") meta.name = info.name.trim().slice(0, 160)
   const folder = hash ? info.sandboxes?.find(candidate => sandboxHash(candidate) === hash) : info.worktree
   return folder && path.isAbsolute(folder) && path.dirname(folder) !== folder ? folder : ""
 }
@@ -71,6 +72,7 @@ async function directory(url, address) {
 export function center({address, workspace, createWorkspace, restart, ignoredEnvKeys, canApplyLimits, magpieChanged, entryChanged = () => {}, appearance = defaultAppearance}) {
   let window
   let guideWindow
+  let lab
   let updateNotice
   let project = ""
   let sourceWindow
@@ -245,13 +247,24 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
     return result
   }
   function updateAppearance() {
+    lab?.updateAppearance()
     if (!window || window.isDestroyed()) return
     const {mode} = appearance()
     window.setBackgroundColor(defaultAppearance(mode).background)
     window.webContents.send("ose:appearance", mode)
   }
-  async function open(page = "welcome") {
+  async function open(page = "welcome", excerpt) {
     if (!isCenterPage(page)) return false
+    if (page === "lab") {
+      try {
+        const {workbench} = await import("../lab/window.mjs")
+        lab ??= workbench({workspace, address, directory, appearance, openSettings: open, log: console.warn})
+        return excerpt ? await lab.excerpt(excerpt) : await lab.open()
+      } catch {
+        dialog.showErrorBox("SciNexus", isZh() ? "工作台加载失败，原对话仍可使用。" : "Workbench unavailable. The conversation is still available.")
+        return false
+      }
+    }
     const current = ++generation
     const source = workspace()
     const currentProject = await directory(source?.webContents.getURL(), address()).catch(() => "")
@@ -325,7 +338,7 @@ export function center({address, workspace, createWorkspace, restart, ignoredEnv
   }
   return {
     open, magpie, updateAppearance,
-    dispose: () => {generation++; magpie.dispose(); updateNotice?.close(); window?.destroy()},
+    dispose: () => {generation++; lab?.dispose(); magpie.dispose(); updateNotice?.close(); window?.destroy()},
     async start() {
       if (!settings().welcomed) await open("welcome")
       void modules.models().then(models => models.refreshConnectedLimits(context())).then(result => {

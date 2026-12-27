@@ -490,6 +490,7 @@ function parseSuccess(result) {
   if (!result.record || typeof result.record !== "object") return null;
   return {
     project: result.project,
+    readOnly: result.readOnly === true,
     record: normalizeRecord(result.record),
     files: normalizeStatuses(result.files),
     exported: stringValue(result.exported),
@@ -1347,7 +1348,13 @@ export async function render(root, ctx) {
       nodes.push(buildNoProject());
       return nodes;
     }
-    nodes.push(buildStartNote(), buildProjectBar(), buildDock(), buildOverview(), buildEntriesSection());
+    if (state.readOnly) {
+      const note = document.createElement("p");
+      note.textContent = zh ? "只读存档 · 已迁移到科研工作台。按 Ctrl+Shift+J 继续编辑新版本。" :
+        "Read-only archive · Open the research workbench (Ctrl+Shift+J) to edit the new version.";
+      nodes.push(note);
+    } else nodes.push(buildStartNote());
+    nodes.push(buildProjectBar(), buildDock(), buildOverview(), buildEntriesSection());
     return nodes;
   }
 
@@ -1356,6 +1363,12 @@ export async function render(root, ctx) {
     page.replaceChildren(...buildPageNodes());
     renderBanner();
     syncChrome();
+    if (state.readOnly) {
+      for (const field of page.querySelectorAll("textarea, input")) field.readOnly = true;
+      for (const control of page.querySelectorAll("select, [data-research-action]")) {
+        if (control.matches("select") || ["save", "attach", "add-entry", "remove-entry", "remove-file"].includes(control.dataset.researchAction)) control.disabled = true;
+      }
+    }
     if (focusKey) focusByKey(focusKey, { reveal: revealFocus });
     else restoreFocus(token);
   }
@@ -1403,6 +1416,7 @@ export async function render(root, ctx) {
     state.loadFailure = null;
     state.everSaved = false;
     state.project = parsed.project;
+    state.readOnly = parsed.readOnly;
     if (!state.project) {
       state.draft = emptyRecord();
       state.saved = emptyRecord();

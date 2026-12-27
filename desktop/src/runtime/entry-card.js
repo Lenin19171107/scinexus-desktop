@@ -58,6 +58,7 @@
       completeSubtitle: '模型 · 协作 · 工具 · 技能',
       noModel: '还没有接入模型，点这里接入',
       sidebar: '教程与设置',
+      lab: '科研工作台',
     },
     en: {
       incompleteTitle: 'Tutorial · Setup',
@@ -67,6 +68,7 @@
       completeSubtitle: 'Models · Multi-agent · Tools · Skills',
       noModel: 'No model connected yet — connect one',
       sidebar: 'Tutorial & settings',
+      lab: 'Research workbench',
     },
   }[language]
 
@@ -408,14 +410,16 @@
     return { card, main, title, subtitle, ctaText, alertText }
   }
 
-  function createSidebarButton() {
+  function createSidebarButton(page = 'welcome') {
+    const workbench = page === 'lab'
+    const caption = workbench ? COPY.lab : COPY.sidebar
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'os-entry-sidebar'
-    button.setAttribute(UI_ATTR, 'sidebar')
+    button.setAttribute(UI_ATTR, workbench ? 'lab' : 'sidebar')
     button.setAttribute('data-os-entry-collapsed', 'false')
-    button.setAttribute('data-os-entry-tooltip', COPY.sidebar)
-    button.setAttribute('aria-label', COPY.sidebar)
+    button.setAttribute('data-os-entry-tooltip', caption)
+    button.setAttribute('aria-label', caption)
     button.setAttribute('data-no-translate', '')
     button.setAttribute('translate', 'no')
     button.setAttribute('lang', language === 'en' ? 'en' : 'zh-CN')
@@ -423,20 +427,22 @@
     const icon = document.createElement('span')
     icon.className = 'os-entry-sidebar__icon'
     icon.setAttribute('aria-hidden', 'true')
-    const svg = createSvg(MARK_SVG, 'sidebar')
+    const svg = workbench ? createSvg(MARK_SVG, 'lab') : createSvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>', 'guide')
     if (svg) icon.appendChild(svg)
 
     const label = document.createElement('span')
     label.className = 'os-entry-sidebar__label'
-    label.textContent = COPY.sidebar
+    label.textContent = caption
 
     button.append(icon, label)
-    button.addEventListener('click', () => openPage('welcome'))
+    button.addEventListener('click', () => openPage(page))
     return { button, label }
   }
 
   const homeCard = createHomeCard()
   const sidebar = createSidebarButton()
+  const lab = createSidebarButton('lab')
 
   function render() {
     const complete = snapshot.tutorialDone && snapshot.hasModel
@@ -565,25 +571,22 @@
 
   function syncSidebar() {
     const aside = document.querySelector(SIDEBAR_SELECTOR)
-    const button = sidebar.button
-    if (!aside) {
-      if (button.isConnected) button.remove()
-      return
-    }
-    const top = aside.querySelector(SIDEBAR_TOP_SELECTOR)
+    const top = aside?.querySelector(SIDEBAR_TOP_SELECTOR)
     if (!top) {
-      if (button.isConnected) button.remove()
+      sidebar.button.remove()
+      lab.button.remove()
       return
-    }
-    if (button.parentElement !== aside || button.previousElementSibling !== top) {
-      aside.insertBefore(button, top.nextSibling)
     }
     const collapsed = aside.getAttribute('data-collapsed') === 'true'
-    setAttr(button, 'data-os-entry-collapsed', collapsed ? 'true' : 'false')
-    if (collapsed) {
-      if (button.hasAttribute('title')) button.removeAttribute('title')
-    } else {
-      setAttr(button, 'title', COPY.sidebar)
+    let previous = top
+    for (const {button} of [lab, sidebar]) {
+      if (button.parentElement !== aside || button.previousElementSibling !== previous) {
+        aside.insertBefore(button, previous.nextSibling)
+      }
+      setAttr(button, 'data-os-entry-collapsed', collapsed ? 'true' : 'false')
+      if (collapsed) button.removeAttribute('title')
+      else setAttr(button, 'title', button.getAttribute('aria-label'))
+      previous = button
     }
   }
 
@@ -645,7 +648,7 @@
 
   function nodeContainsOurs(node) {
     if (!node || typeof node.contains !== 'function') return false
-    return node.contains(homeCard.card) || node.contains(sidebar.button)
+    return node.contains(homeCard.card) || node.contains(sidebar.button) || node.contains(lab.button)
   }
 
   function mutationRelevant(records) {

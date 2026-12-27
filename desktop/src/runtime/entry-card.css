@@ -955,6 +955,16 @@ html[data-theme="openscience"][data-color-scheme="dark"] .workspace-composer__se
     transform 120ms var(--os-entry-ease);
 }
 
+.os-entry-sidebar[data-os-entry="lab"] {
+  font-weight: 600;
+  color: var(--os-entry-text);
+  background: var(--os-entry-hover);
+}
+
+.os-entry-sidebar[data-os-entry="lab"]:hover {
+  background: var(--os-entry-active);
+}
+
 .os-entry-sidebar:hover {
   background: var(--os-entry-hover);
   color: var(--os-entry-text);

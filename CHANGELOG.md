@@ -6,6 +6,14 @@
 
 ---
 
+## [0.8.0-rc.1](https://github.com/Lenin19171107/scinexus-desktop/releases/tag/v0.8.0-rc.1) · 预发布 / Pre-release
+
+- 0.5：项目侧栏和 `Ctrl+Shift+J` 打开独立科研工作台。版本记录、项目记忆、任务回执与成果索引保留原对话和磁盘原件。
+- 0.6：文件摘要、原文摘录、数值复算及用户单独授权的独立审查。默认不审查、不传材料。
+- 0.7：可复用的本地两组率比较、参数矩阵、预检、确认后续跑、只读交接与按需提醒。
+- 0.8：只读题录导入、PDF 页级依据、筛选版本与领域模板；可导出 Word 周报、PPTX、离线 HTML 和 Markdown。
+- Introduces a project workbench, evidence checks, repeatable local workflows, PDF references and report exports. [English guide](docs/en/workbench.md) · [中文教程](docs/zh-CN/workbench.md)
+
 ## [0.4.2-rc.1](https://github.com/Lenin19171107/scinexus-desktop/releases/tag/v0.4.2-rc.1) · 预发布 / Pre-release
 
 - 默认工作区主题改为暖白与中性黑，保留配色方案、跟随系统、其他主题和缩放选择。启动页与「教程与设置」窗口跟随工作区明暗。The default workspace uses warm white and neutral black without resetting theme, system-following, or zoom preferences.

@@ -1,4 +1,5 @@
 import path from "node:path"
+import {legacyAccess, withLegacyLock} from "../lab/projects.mjs"
 import {
   ROLE_SET,
   ResearchError,
@@ -107,11 +108,25 @@ function result(project, record, files, extra = {}) {
   return { ok: true, project, record, files, ...extra }
 }
 
+async function checkLegacy(stateDir, project, editing = false) {
+  const access = await legacyAccess(stateDir, project)
+  if (access === "unrelated") {
+    throw new ResearchError("folder-reused", "项目路径已变更。为保护原记录，请在科研工作台重新关联。",
+      "Folder binding changed. Reconnect the project in the research workbench.")
+  }
+  if (editing && access === "archive") {
+    throw new ResearchError("migrated", "此记录已转入科研工作台，旧版只读。请在工作台继续编辑。",
+      "This record was migrated. The archive is read-only; continue in the research workbench.")
+  }
+  return access
+}
+
 async function loadProject(ctx, project, stateDir = resolveStateDir(ctx)) {
+  const readOnly = await checkLegacy(stateDir, project) === "archive"
   const saved = await readSavedProject(stateDir, project)
   const files = await inspectRecordFiles(project, saved.record, saved.baseline)
   draftObservations.delete(windowKey(ctx))
-  return result(project, saved.record, files)
+  return result(project, saved.record, files, {readOnly})
 }
 
 async function loadCurrent(ctx) {
@@ -207,6 +222,7 @@ async function parseRequest(ctx, payload) {
 }
 
 async function readDraft(ctx, stateDir, project, record) {
+  await checkLegacy(stateDir, project)
   const saved = await readSavedProject(stateDir, project)
   const draft = draftObservations.get(windowKey(ctx))
   if (draft?.project === project && draft.stateDir === stateDir) {
@@ -250,7 +266,10 @@ async function confirmBaseline(ctx, dialog, project, stateDir, saved, record, st
       "The file or record changed during confirmation. The baseline was kept. Reload and try again.")
   }
   latest.baseline.set(status.path, current)
-  await writeSavedProject(stateDir, project, latest.record, [...latest.baseline.values()], latest.source)
+  await withLegacyLock(async () => {
+    await checkLegacy(stateDir, project, true)
+    await writeSavedProject(stateDir, project, latest.record, [...latest.baseline.values()], latest.source)
+  })
   return true
 }
 
@@ -352,7 +371,10 @@ async function saveRecord(ctx, payload) {
       status.changed = false
     }
   }
-  await writeSavedProject(stateDir, project, record, observations, saved.source)
+  await withLegacyLock(async () => {
+    await checkLegacy(stateDir, project, true)
+    await writeSavedProject(stateDir, project, record, observations, saved.source)
+  })
   draftObservations.delete(windowKey(ctx))
   return result(project, record, files)
 }

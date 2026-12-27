@@ -52,7 +52,7 @@ export function agentBridge(Notification, workspaceSender, address) {
     }
   }
   const control = workerControl({
-    paths: {profile, configDir}, preferences: settings, agents: () => agents, changed,
+    paths: {profile, configDir, stateDir}, preferences: settings, agents: () => agents, changed,
     translate: (zh, en) => isZh() ? zh : en,
     notify(body) {
       if (Notification.isSupported()) new Notification({title: messages[locale()].app, body, icon}).show()

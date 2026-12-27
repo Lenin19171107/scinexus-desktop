@@ -1,0 +1,26 @@
+pot_id,block,treatment,seeds_sown,germinated_day7,mean_shoot_height_mm,protocol_flag,notes
+C01,B1,control,10,6,42,,Fictional pot
+C02,B1,control,10,7,45,,Fictional pot
+C03,B1,control,10,6,41,,Fictional pot
+T01,B1,biostimulant,10,8,51,,Fictional pot
+T02,B1,biostimulant,10,7,49,,Fictional pot
+T03,B1,biostimulant,10,8,50,,Fictional pot
+C04,B2,control,10,7,44,,Fictional pot
+C05,B2,control,10,5,43,contamination,Mould observed at day 7
+C06,B2,control,10,7,46,,Fictional pot
+T04,B2,biostimulant,10,7,52,,Fictional pot
+T05,B2,biostimulant,10,8,48,,Fictional pot
+T06,B2,biostimulant,10,7,,,Height photo unavailable
+C07,B3,control,10,6,40,,Fictional pot
+C08,B3,control,10,6,44,,Fictional pot
+C09,B3,control,10,5,42,,Fictional pot
+T07,B3,biostimulant,10,8,50,,Fictional pot
+T08,B3,biostimulant,10,8,53,,Fictional pot
+T09,B3,biostimulant,10,7,49,,Fictional pot
+C10,B4,control,10,7,45,,Fictional pot
+C11,B4,control,10,6,43,,Fictional pot
+C12,B4,control,10,7,47,,Fictional pot
+T10,B4,biostimulant,10,8,52,,Fictional pot
+T11,B4,biostimulant,10,7,51,,Fictional pot
+T12,B4,biostimulant,10,8,54,,Fictional pot
+C01,B1,control,10,6,42,,Fictional pot

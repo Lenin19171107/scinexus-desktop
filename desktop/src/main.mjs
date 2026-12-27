@@ -1016,6 +1016,23 @@ function applicationMenu() {
   template.splice(3, 0, {
     label: isZh() ? "科研枢纽" : "SciNexus",
     submenu: [
+      openPage(isZh() ? "科研工作台…" : "Research workbench…", "lab", "CmdOrCtrl+Shift+J"),
+      {
+        label: isZh() ? "将所选文字摘入结论草稿…" : "Draft a claim from selected text…",
+        click: async (_item, window) => {
+          if (!windows.has(window) || remoteWindows.has(window) || window.isDestroyed()) return
+          const contents = window.webContents
+          const url = contents.getURL()
+          if (!localNavigation(url)) return
+          const quote = await contents.executeJavaScript("window.getSelection()?.toString().trim().slice(0, 12001)").catch(() => "")
+          if (window.isDestroyed() || contents.getURL() !== url) return
+          if (typeof quote !== "string" || !quote || quote.length > 12000) {
+            await dialog.showMessageBox(window, {message: isZh() ? "先在对话中选择不超过 12000 字的段落。" : "Select up to 12,000 characters in the conversation first."})
+            return
+          }
+          await panel.open("lab", {quote, url})
+        },
+      },
       openPage(isZh() ? "教程与设置…" : "Tutorial & settings…", "welcome", "CmdOrCtrl+,"),
       openPage(isZh() ? "模型与推理" : "Models & reasoning", "models"),
       openPage(isZh() ? "科研示例" : "Research examples", "examples"),

@@ -1,0 +1,643 @@
+[data-page="tasks"] .ti-inbox {
+  container-name: ti-inbox;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+[data-page="tasks"] .ti-top {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-intro {
+  flex: 1 1 24rem;
+  max-width: 74ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-continue {
+  flex: none;
+  min-height: 36px;
+  white-space: nowrap;
+}
+
+[data-page="tasks"] .ti-status-host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-gaps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+}
+
+[data-page="tasks"] .ti-gaps-title,
+[data-page="tasks"] .ti-gaps-lead,
+[data-page="tasks"] .ti-count,
+[data-page="tasks"] .ti-footnote {
+  margin: 0;
+}
+
+[data-page="tasks"] .ti-gaps-title {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+[data-page="tasks"] .ti-gaps-lead {
+  max-width: 78ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+[data-page="tasks"] .ti-gap-list {
+  margin: 2px 0 0;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-gap-list li + li {
+  margin-top: 4px;
+}
+
+[data-page="tasks"] .ti-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-count {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-page="tasks"] .ti-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+[data-page="tasks"] .ti-filter:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+[data-page="tasks"] .ti-filter[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--raised);
+  color: var(--text);
+}
+
+[data-page="tasks"] .ti-filter-count {
+  color: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-page="tasks"] .ti-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-page="tasks"] .ti-row-item {
+  min-width: 0;
+  margin: 0;
+}
+
+[data-page="tasks"] .ti-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+
+[data-page="tasks"] .ti-row:hover {
+  background: var(--raised);
+}
+
+[data-page="tasks"] .ti-row[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+[data-page="tasks"] .ti-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-row-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 640;
+  line-height: 1.5;
+  letter-spacing: -.005em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-row-detail {
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 14px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+[data-page="tasks"] .ti-meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-meta-label {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+[data-page="tasks"] .ti-meta-value,
+[data-page="tasks"] .ti-model-value {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-mono {
+  color: inherit;
+  font-family: var(--mono);
+  font-size: .93em;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-missing {
+  color: var(--muted);
+}
+
+[data-page="tasks"] .ti-ack-mark {
+  color: var(--muted);
+}
+
+[data-page="tasks"] .ti-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
+  max-width: min(15rem, 45%);
+  text-align: right;
+}
+
+[data-page="tasks"] .ti-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 620;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+[data-page="tasks"] .ti-badge-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-page="tasks"] .ti-badge--ok { color: var(--ok); }
+[data-page="tasks"] .ti-badge--warn { color: var(--warn); }
+[data-page="tasks"] .ti-badge--bad { color: var(--bad); }
+[data-page="tasks"] .ti-badge--accent { color: var(--accent); }
+[data-page="tasks"] .ti-badge--muted { color: var(--muted); }
+
+[data-page="tasks"] .ti-tone-text--ok { color: var(--ok); }
+[data-page="tasks"] .ti-tone-text--warn { color: var(--warn); }
+[data-page="tasks"] .ti-tone-text--bad { color: var(--bad); }
+[data-page="tasks"] .ti-tone-text--muted { color: var(--muted); }
+
+[data-page="tasks"] .ti-receipt-row {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+[data-page="tasks"] .ti-footnote {
+  max-width: 78ch;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+[data-page="tasks"] .ti-state-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 640;
+  line-height: 1.5;
+}
+
+[data-page="tasks"] .ti-state-body {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-state-error {
+  border-color: var(--bad);
+}
+
+[data-page="tasks"] .ti-state-error .ti-state-title {
+  color: var(--bad);
+}
+
+[data-page="tasks"] .ti-retry {
+  margin-top: 6px;
+}
+
+[data-page="tasks"] .ti-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+[data-page="tasks"] .ti-detail-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 640;
+  line-height: 1.5;
+  letter-spacing: -.005em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-guidance {
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-guidance--ok { border-color: var(--ok); }
+[data-page="tasks"] .ti-guidance--warn { border-color: var(--warn); }
+[data-page="tasks"] .ti-guidance--bad { border-color: var(--bad); }
+[data-page="tasks"] .ti-guidance--accent { border-color: var(--accent); }
+
+[data-page="tasks"] .ti-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+[data-page="tasks"] .ti-detail-section h4 {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+[data-page="tasks"] .ti-section-hint {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+[data-page="tasks"] .ti-raw {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-raw.ti-missing {
+  background: transparent;
+  color: var(--muted);
+}
+
+[data-page="tasks"] .ti-receipt-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[data-page="tasks"] .ti-receipt-box.ti-tone-text--ok { color: var(--ok); }
+[data-page="tasks"] .ti-receipt-box.ti-tone-text--warn { color: var(--warn); }
+[data-page="tasks"] .ti-receipt-box.ti-tone-text--bad { color: var(--bad); }
+[data-page="tasks"] .ti-receipt-box.ti-tone-text--muted { color: var(--muted); }
+
+[data-page="tasks"] .ti-receipt-label {
+  margin: 0;
+  color: inherit;
+  font-weight: 620;
+  line-height: 1.55;
+}
+
+[data-page="tasks"] .ti-receipt-origin {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+[data-page="tasks"] .ti-receipt-origin code {
+  color: var(--text);
+}
+
+[data-page="tasks"] .ti-inline-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+[data-page="tasks"] .ti-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-page="tasks"] .ti-file {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+[data-page="tasks"] .ti-file-path {
+  max-width: 100%;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 580;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+[data-page="tasks"] .ti-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+[data-page="tasks"] .ti-button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+
+[data-page="tasks"] .ti-button[aria-pressed="true"],
+[data-page="tasks"] .ti-button[aria-pressed="true"]:disabled {
+  border-color: var(--line);
+  background: var(--raised);
+  color: var(--text);
+}
+
+[data-page="tasks"] .ti-button.ti-ack[aria-pressed="true"]:disabled {
+  opacity: 1;
+}
+
+[data-page="tasks"] .ti-button[aria-busy="true"],
+[data-page="tasks"] .ti-continue[aria-busy="true"],
+[data-page="tasks"] .ti-retry[aria-busy="true"] {
+  cursor: progress;
+}
+
+[data-page="tasks"] .ti-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 12px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+[data-page="tasks"] .ti-facts dt {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+[data-page="tasks"] .ti-facts dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+[data-page="tasks"] .ti-detail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+[data-page="tasks"] .ti-filter:focus-visible,
+[data-page="tasks"] .ti-row:focus-visible,
+[data-page="tasks"] .ti-button:focus-visible,
+[data-page="tasks"] .ti-continue:focus-visible,
+[data-page="tasks"] .ti-retry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@container ti-inbox (max-width: 40rem) {
+  [data-page="tasks"] .ti-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-page="tasks"] .ti-row-side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page="tasks"] .ti-filter,
+  [data-page="tasks"] .ti-row,
+  [data-page="tasks"] .ti-button {
+    transition: none;
+  }
+}
