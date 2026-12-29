@@ -1,11 +1,11 @@
 # SciNexus · 科研枢纽上手教程
 
-> **当前源码候选版 `v0.9.0-rc.2`（Windows 11 x64，预发布候选、尚未公开发布、未签名）**
-> - **获取与构建**：计划安装包名 `SciNexus-0.9.0-rc.2-Windows-x64.exe`（发布后见 [全部版本](https://github.com/Lenin19171107/scinexus-desktop/releases)；源码构建与可选后端补丁见 [desktop/README.md](../../desktop/README.md)）
-> - **本轮核心调整**：统一 **Model-Coop `0.17.0`**（默认协作与本机同步均关闭，采用 opt-in 导入）、上下文用量预计触发线与跨模型/Responses/唤醒修复、兼容接口按页读 PDF（`scinexus_pdf_page`）及按需保存聊天图片（`scinexus_save_chat_images`），不把个人模型或喜鹊作为默认依赖
+> **当前源码候选版 `v0.9.0-rc.3`（Windows 11 x64，预发布候选、尚未公开发布、未签名）**
+> - **获取与构建**：计划安装包名 `SciNexus-0.9.0-rc.3-Windows-x64.exe`（发布后见 [全部版本](https://github.com/Lenin19171107/scinexus-desktop/releases)；源码构建与运行时补丁见 [desktop/README.md](../../desktop/README.md)）
+> - **本轮核心调整**：对话输入框可选择任意本地文件（不设固定应用层大小上限，实际限制取决于本机、传输链路、接口协议和服务商；能否解析取决于所接入模型或服务商）；统一 **Model-Coop `0.17.0`**（默认协作与本机同步均关闭，采用 opt-in 导入）、上下文用量预计触发线与跨模型/Responses/唤醒修复、兼容接口按页读 PDF（`scinexus_pdf_page`）及按需保存聊天图片（`scinexus_save_chat_images`），不把个人模型或喜鹊作为默认依赖
 > - **科研工作台与配套指南**：打开项目后点左上方 **科研工作台** 或按 `Ctrl+Shift+J` 使用 **AI 协作**、**工作回执**、**版本与回滚**；详见 [科研工作台上手](workbench.md) · [AI 协作指南](relay.md)
 
-> **稳定版与旧版教程资料**：**SciNexus · 科研枢纽**（**Research Agent Workspace** · 寓意：“连接模型、工具与研究”），基于 Synthetic Sciences 的 OpenScience 2.0.156 独立维护的 Windows 社区衍生版，非上游官方产品。原名 `OpenScience 科研增强版` / `OpenScience Enhanced`；下方长教程主要基于已公开发布的稳定版 **`v0.4.1`**（`2026-12-26`，仅图标更新，未签名，[下载 `SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe) · [主仓库 `Lenin19171107/scinexus-desktop`](https://github.com/Lenin19171107/scinexus-desktop)），配套喜鹊插件 **`v0.2.1`**（[`magpie-agent-scinexus-0.2.1.zip`](https://github.com/Lenin19171107/magpie-agent-scinexus/releases/download/v0.2.1/magpie-agent-scinexus-0.2.1.zip) · [插件仓库](https://github.com/Lenin19171107/magpie-agent-scinexus) · [喜鹊入口](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)）。本版非官方也未获上游或喜鹊背书，与同名开源项目无关联。
+> **稳定版与旧版教程资料**：**SciNexus · 科研枢纽**（**Research Agent Workspace** · 寓意：“连接模型、工具与研究”），基于 Synthetic Sciences 的 OpenScience 2.0.156 独立维护的 Windows 社区衍生版，**不是上游官方产品**。原名 `OpenScience 科研增强版` / `OpenScience Enhanced`；下方长教程主要基于已公开发布的稳定版 **`v0.4.1`**（`2026-12-26`，仅图标更新，未签名，[下载 `SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe) · [主仓库 `Lenin19171107/scinexus-desktop`](https://github.com/Lenin19171107/scinexus-desktop)），配套喜鹊插件 **`v0.2.1`**（[`magpie-agent-scinexus-0.2.1.zip`](https://github.com/Lenin19171107/magpie-agent-scinexus/releases/download/v0.2.1/magpie-agent-scinexus-0.2.1.zip) · [插件仓库](https://github.com/Lenin19171107/magpie-agent-scinexus) · [喜鹊入口](https://usemagpie.ai/p/github/Lenin19171107/magpie-agent-scinexus)）。本版非官方也未获上游或喜鹊背书，与同名开源项目无关联。
 
 本教程面向第一次使用 **SciNexus · 科研枢纽**（下称“本版”）的科研人员和学生，按保留的上游 OpenScience 2.0.156 桌面工作流与当前源码整理。不同版本、接入方式或操作系统上，个别提示文字可能略有差异，请以你安装版本的实际界面为准。
 
@@ -57,7 +57,7 @@
 
 ## 2. 首次启动：从新手教程与入口卡片开始
 
-当前源码候选版 **`v0.9.0-rc.2`** 尚未公开发布，计划 Windows 安装包名为 **`SciNexus-0.9.0-rc.2-Windows-x64.exe`**（**未签名**，预发布候选；如需自源码构建含跨模型、Responses 与唤醒修复的后端，请按 [desktop/README.md](../../desktop/README.md) 应用 `context-recovery.patch`）。以下安装说明沿用自当前已发布稳定版 **`v0.4.1`**（`2026-12-26`，仅图标更新，未签名，**[`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)**；此前正式版 `0.4.0` 使用 `SciNexus-0.4.0-Windows-x64.exe`，候选版 `0.4.0-rc.1` 使用 `SciNexus-0.4.0-rc.1-Windows-x64.exe`，更早的 `0.3.0` / `0.2.3` 预览包沿用 `OpenScience-Enhanced-<version>-Windows-x64.exe`）。双击后只会出现一个深色安装窗口，从选择一路用到完成；新装默认安装目录叶名为 `SciNexus`，窗口左侧是应用图标与三条进度轨道，右上角可切换 **中文** / **EN**（中文系统默认显示中文，其他系统默认显示英文）。安装过程很简单：
+当前源码候选版 **`v0.9.0-rc.3`** 尚未公开发布，计划 Windows 安装包名为 **`SciNexus-0.9.0-rc.3-Windows-x64.exe`**（**未签名**，预发布候选；如需自源码构建含附件与上下文修复的后端，请按 [desktop/README.md](../../desktop/README.md) 默认同时应用 `context-recovery.patch` 与 `attachment-universal.patch`，或显式选择不含这两个补丁的官方预编译运行时）。以下安装说明沿用自当前已发布稳定版 **`v0.4.1`**（`2026-12-26`，仅图标更新，未签名，**[`SciNexus-0.4.1-Windows-x64.exe`](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)**；此前正式版 `0.4.0` 使用 `SciNexus-0.4.0-Windows-x64.exe`，候选版 `0.4.0-rc.1` 使用 `SciNexus-0.4.0-rc.1-Windows-x64.exe`，更早的 `0.3.0` / `0.2.3` 预览包沿用 `OpenScience-Enhanced-<version>-Windows-x64.exe`）。双击后只会出现一个深色安装窗口，从选择一路用到完成；新装默认安装目录叶名为 `SciNexus`，窗口左侧是应用图标与三条进度轨道，右上角可切换 **中文** / **EN**（中文系统默认显示中文，其他系统默认显示英文）。安装过程很简单：
 
 1. **选择安装位置**：在 **安装位置** 输入框直接修改路径，或点 **更改** 选择文件夹；下方会显示所需空间与可用空间。
 2. **阅读许可与声明**：点 **许可与声明** 可打开完整许可页阅读，点 **返回** 回到首页。
@@ -92,6 +92,8 @@
 - 使用本地模型时，先启动本地模型服务并加载模型，再在 **自定义 → 本地及自定义模型**（英文界面为 **Customize → Local models**）中连接正在运行的端点。端点没启动、模型未下载或基础地址不对，都会导致列表为空或请求失败。
 
 回到项目对话后，在输入框附近的模型选择器中选择已接入的模型。项目模型选择器只展示实际接入且用户可见的模型，不再显示带“连接后可用”字样的上游推荐占位；空列表会提示并显示 **去接入模型** 入口，点击跳转到 **模型与推理** 页后，需要在该页勾选模型并点击 **保存** 才会出现在项目选择器里。推理档位或其他模型选项取决于服务商和模型是否提供，不是每个模型都有相同控件。增强版默认不读取电脑环境变量中的模型密钥，列表只显示你亲手接入的模型；配置中心的 **模型与推理** 页、来源标签、能力声明、转接工具接入以及高级选项中的环境变量读取开关见第 4.2 节与第 4.3 节。没有模型时，你仍然可以先完成本教程第 5.2 节的本地复算。
+
+**对话附件（任意本地文件，不设固定应用层大小上限）**：输入框文件选择器不再按扩展名过滤，可选择任意本地文件（包括图片、PDF、文本/代码、科研数据、办公文档及其他二进制文件）。应用不再用固定大小上限拦截；实际能否完成读取和发送取决于本机内存、桌面传输、接口协议与所接入模型或服务商的限制。已知类型沿用对应 MIME，未知或通用二进制类型以 `application/octet-stream` 发送，附件仍按原文件名与 MIME 类型交给所选模型或服务商。**能否直接解析附件内容取决于所接入的模型或服务商**：允许选择和发送不等于每个模型都原生支持该格式，也不代表 SciNexus 在本地解析了所有文件。
 
 **在 OpenAI 兼容接口中读 PDF 与保存聊天图片**：把 PDF 拖进对话，或让助手读取项目内的 PDF。对于不接收原始 PDF 的 OpenAI 兼容路由（适用于喜鹊或其他兼容网关），SciNexus 用本机 Python 和 PyMuPDF 提取带页码的文字，向所选模型发送节选；支持看图时还可附上扫描页。长文不会一次全部发送。可以追问“查看第 5 页原图，核对图例和单位”，助手可用 `scinexus_pdf_page` 按页查看；支持 `responses` 协议的路由则声明原生 PDF 输入模态。文档内容及页图仍会发给你选择的服务，可能消耗额度；加密文件请提供解锁后的副本。仅当你明确要求保存或归档聊天中的图片时，助手才可调用 `scinexus_save_chat_images` 将当前消息中的原始图片附件保存到项目内（默认 `attachments/chat-images`，不覆盖已有文件）。
 
@@ -268,7 +270,7 @@ my-project/
 
 **工作区「上下文用量」面板。** 在项目工作区输入框附近，点击 **上下文** 徽标可展开 **上下文用量** 面板。你可以在同一对话中先后使用不同渠道和不同模型工作；面板按最近一次实际发送请求的模型（**上次实际模型**；尚未发生模型调用前显示 **尚无实际模型调用**，切换模型选择器但尚未发送时不会替换它）展示上下文状态，包括 **上次请求用量**（按来源标为 **已报告**、**估算**、**未知** 或 **上次结果**）、占窗口比例、**剩余窗口**（及 **窗口余量** / **已超窗口**）、**可用输入预算**（当前有效窗口扣除 **输出预留**，模型另设输入上限时也会纳入限制）、**输出预留**、**自动压缩** 开关与 **预计触发线**、**最近 200 条消息内压缩 N 次**，以及 **预算来源**（**手工校准**、**模型目录**、**工作区配置** 或 **默认回退**）。开启 **自动压缩** 时，预计触发线取当前有效窗口 $90\%$ 与 **可用输入预算** 中较低者（例如有效窗口为 $100$ 万 tokens 时，预计触发线约为 $90$ 万 tokens；若可用输入预算更低，则受其限制）；显式关闭 **自动压缩** 时不会按触发线自动触发，但服务商仍可能拒绝超长请求。压缩及相关续答会保持该次选择的模型。本地估算仅作参考、**并非服务商账单统计**，并按同渠道、同模型的真实用量分开校正，不同渠道互不混用；缺少上下文数据时显示 **未知**（或提示暂时不可用），不会把缺失值充作 `0`。若请求触发超限，会提前尝试压缩并做有界续答；严重超出时仅缩短送去生成摘要的旧历史，原始对话仍会保留，但摘要可能有遗漏。不承诺所有上游渠道都支持上述压缩、用量回报或超限处理能力。点击面板中的 **校准模型窗口** 可直接跳转到 **模型与推理** 调整对应模型窗口。
 
-**自动请求与唤醒防误切模型（`v0.9.0-rc.2`）。** `relay-plugin.mjs` 会拦截 `title`、`summary`、`compaction` 等内部自动请求与当前所选模型不一致时的静默换模。搭配 [desktop/README.md](../../desktop/README.md) 中 `context-recovery.patch` 构建的本地运行时，还可一并获得 Responses 流失败与 `context_length_exceeded` / `context_window_exceeded` / `model_context_window_exceeded` 超限识别、按当前渠道与模型校正的输入估算，以及后台任务唤醒跳过已分离唤醒消息、不覆盖用户后续切换主模型的修复。
+**自动请求与唤醒防误切模型（`v0.9.0-rc.2` 起）。** `relay-plugin.mjs` 会拦截 `title`、`summary`、`compaction` 等内部自动请求与当前所选模型不一致时的静默换模。搭配 [desktop/README.md](../../desktop/README.md) 中 `context-recovery.patch` 构建的本地运行时，还可一并获得 Responses 流失败与 `context_length_exceeded` / `context_window_exceeded` / `model_context_window_exceeded` 超限识别、按当前渠道与模型校正的输入估算，以及后台任务唤醒跳过已分离唤醒消息、不覆盖用户后续切换主模型的修复。
 
 ### 4.4 同时选择模型并使用 `@` 引用
 
@@ -578,6 +580,6 @@ py -3 scripts/analyze.py --output results
 
 ## 8. 本教程的核实范围
 
-以下长教程与核实范围主要沿用自稳定版 **`v0.4.1`** 及更早版本；当前源码候选版 **`v0.9.0-rc.2`**（未发布）在 `v0.9.0-rc.1` 工作台基础上对齐了 Model-Coop `0.17.0`、上下文/跨模型/Responses/唤醒修复、PDF 读取与聊天图片按需归档，并保持协作与同步默认关闭。`v0.9.0-rc.2` 目前仅完成静态文档、链接、JSON 与包版本检查，尚未重新打包发布或完成新版安装/实机端到端验证。工作台功能请另见 [科研工作台上手](workbench.md) 与 [AI 协作指南](relay.md)。
+以下长教程与核实范围主要沿用自稳定版 **`v0.4.1`** 及更早版本；当前源码候选版 **`v0.9.0-rc.3`**（未发布）在 `v0.9.0-rc.1` 工作台基础上放开任意本地文件附件选择（不设固定应用层大小上限，解析能力取决于模型或服务商），对齐 Model-Coop `0.17.0`、上下文/跨模型/Responses/唤醒修复、PDF 读取与聊天图片按需归档，并保持协作与同步默认关闭。`v0.9.0-rc.3` 目前完成静态文档、链接、JSON、包版本与运行时补丁配置检查，尚未重新打包发布或完成新版安装/实机端到端验证。工作台功能请另见 [科研工作台上手](workbench.md) 与 [AI 协作指南](relay.md)。
 
 本教程的上游工作流、模型与本地模型路线、权限模式、技能说明、文件位置和账户边界来自本仓库保留的上游 2.0.156 桌面源码与文档；中文界面用语按 **SciNexus · 科研枢纽 `v0.4.1`**（`2026-12-26`，未签名；配套喜鹊插件 **`v0.2.1`**）接口约定与源码核对，并保留英文原称与历史菜单称谓以便对应。`v0.4.1`（配套插件 `v0.2.1`）仅更新应用图标（深空靛蓝、月白导航星、三条航道），不改变其他功能；此前 `v0.4.0`（配套插件 `v0.2.0`）承接候选版 `0.4.0-rc.1`（配套插件 `0.2.0-rc.1`），正式发布至 `Lenin19171107/scinexus-desktop` 与 `Lenin19171107/magpie-agent-scinexus`，继续保留兼容标识与旧路径（`org.openscienceenhanced.desktop`、`openscience-enhanced`、`%APPDATA%\OpenScience Enhanced`、`~/.config/openscience-enhanced/magpie.json`、`ose-magpie` 与上游 `openscience.exe` 命令名）。其余历史能力保留不变：`0.3.0` 增加了喜鹊开关接入说明、纯教学模式禁工具与减少重复加载 `plan`（其早期 Model-Coop `0.16.0` 文档已由 `v0.9.0-rc.2` 的 `0.17.0` 取代）；`0.2.3` 及更早版本涵盖统一深色安装窗口（基于 `desktop/build/setup/` 的 `Text.cs`、`Window.xaml` 与 `installer-OpenScience.nsh`，含语言切换、安装位置与更新/运行中/失败分支、完整许可页与自动打开及 `/S` / `--force-run` 静默行为）、新版 **新手教程** 启动面板（主按钮 **向 AI 许愿** 与 **免费离线入门** / **继续离线入门** 并排、首页示例、**接入我的模型**、**科研示例**、**进入工作区**、**研究记录** 与 **更多设置**）、工作区项目模型选择器去除“连接后可用”上游推荐占位并只展示实际接入且用户可见的模型（空列表提供 **去接入模型**，需在 **模型与推理** 勾选并保存）、从课程与许愿页面跳转到设置后的显式返回（**返回第 N 课** / **返回我的提问** / **返回更多设置**）、**离线入门** 10 课浏览（含第 4 课许愿示范）与 `state/tutorial-progress.json` 进度管理、**科研示例** 4 个内置虚构片段（`examples.js` / `example-data.js`）、**研究记录**（`research.js`、`research.mjs`、`research.css`）、**模型与推理** 中立转接工具指南（`models.js`）、模型 **校准窗口**、工作区 **上下文用量** 面板、**桌面设置**、`@`/`$` 引用、**多智能体协作**（含 **导入 Model Coop 角色**）及草稿快捷键、工作区 **子体** 面板、**科研工具**、**技能**、**语音输入**、**更新**、托盘退出与退出前队列确认说明，以及应用内项目记录删除。历史候选版已完成独立打包归档检查、离屏启动与图文预览、插件单元测试及喜鹊 `0.1.7582` CLI 隔离验证；但本教程未宣称已完成全部实机桌面安装、旧版原地升级、真实喜鹊桌面客户端、转写、付费模型或多智能体端到端验证，安装与使用前请以实际环境为准。案例脚本、虚构数据和预期数值已在本地实际运行核对；你可以先执行第 5.2 节，再决定是否连接模型使用。

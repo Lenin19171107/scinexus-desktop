@@ -6,7 +6,7 @@
 
 **让每一位科研人都无门槛地使用上科研 Agent！**
 
-[**全部版本与预发布**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[稳定版 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[构建 0.9.0-rc.2](desktop/README.md)　·　[English](README.en.md)
+[**全部版本与预发布**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[稳定版 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[构建 0.9.0-rc.3](desktop/README.md)　·　[English](README.en.md)
 
 [开始使用](docs/zh-CN/guide.md)　/　[科研工作台](docs/zh-CN/workbench.md)　/　[AI 协作](docs/zh-CN/relay.md)　/　[可选喜鹊插件](https://github.com/Lenin19171107/magpie-agent-scinexus)
 
@@ -16,9 +16,9 @@
 
 ![AI 协作：左侧写目标、预览材料，右侧选择权限，底部随时接管。图中为虚构项目。](docs/images/rc/collaboration.png)
 
-> **选择版本**　当前仓库源码为未发布的候选版 **`v0.9.0-rc.2`**（计划安装包名 `SciNexus-0.9.0-rc.2-Windows-x64.exe`，未签名；截图仍来自 `0.9.0-rc.1` 虚构项目）。首次安装只需下载一个 `.exe`，不必按版本依次安装。升级前先保存工作并从托盘退出。0.4.1 是当前已发布的稳定版，不含新版科研工作台。
+> **选择版本**　当前仓库源码为未发布的候选版 **`v0.9.0-rc.3`**（计划安装包名 `SciNexus-0.9.0-rc.3-Windows-x64.exe`，未签名；截图仍来自 `0.9.0-rc.1` 虚构项目）。首次安装只需下载一个 `.exe`，不必按版本依次安装。升级前先保存工作并从托盘退出。0.4.1 是当前已发布的稳定版，不含新版科研工作台。
 >
-> 基于 Synthetic Sciences 的 [OpenScience 2.0.156](https://github.com/synthetic-sciences/openscience/tree/v2.0.156) 独立维护的社区衍生版，非上游官方产品，与同名开源项目无关联。[来源与商标](TRADEMARKS.md) · [隐私与费用](docs/zh-CN/privacy.md)
+> 基于 Synthetic Sciences 的 [OpenScience 2.0.156](https://github.com/synthetic-sciences/openscience/tree/v2.0.156) 独立维护的社区衍生版，**不是上游官方产品**，与上游及同名开源项目无隶属或背书关系。[来源与商标](TRADEMARKS.md) · [隐私与费用](docs/zh-CN/privacy.md)
 
 ## 从你手头的问题开始
 
@@ -52,11 +52,12 @@
 
 </details>
 
-## v0.9.0-rc.2 候选版重点更新（未发布）
+## v0.9.0-rc.3 候选版重点更新（未发布）
 
+- **任意本地文件可选择，不设固定应用层大小上限**：对话输入框的文件选择器不再按扩展名限制，可选择任意本地文件；已知类型保留对应 MIME，未知或通用二进制类型回退为 `application/octet-stream`，附件仍按原文件名与 MIME 发送，后端也不再按非文本二进制附件的 base64 传输长度误计提示词。应用不再用固定 `20 MiB` 上限拦截文件，实际可上传大小由本机内存、桌面传输能力、接口协议和所接入模型或服务商的限制决定。**附件能否被直接解析取决于所接入的模型或服务商**；允许选择和发送不等于每个模型都原生支持该格式，也不代表 SciNexus 在本地解析了所有文件。对应补丁为 [attachment-universal.patch](desktop/script/attachment-universal.patch)。
 - **Model-Coop `0.17.0` 与默认关闭协作**：多智能体协作（`coop.enabled`）与本机 Codex 同步（`modelCoopSync`）均**默认关闭**。角色导入采用手动只读预览，不自动生效；不内置个人模型 ID、白名单，也不把喜鹊（Magpie）作为默认依赖。
 - **上下文用量与跨模型压缩**：上下文面板按“上次实际模型”统计，显示预计触发线（开启自动压缩时取有效窗口 $90\%$ 与可用输入预算中较低者），并禁止 `title`、`summary`、`compaction` 等自动请求静默换模。
-- **附件保存、PDF 读取与唤醒修复**：支持按需将当前消息原始图片保存到项目（`scinexus_save_chat_images`，不覆盖已有文件）；OpenAI 兼容接口可通过本机 Python + PyMuPDF 按页读取 PDF（`scinexus_pdf_page`），Responses 路由声明原生 PDF 输入模态。后端补丁 [context-recovery.patch](desktop/script/context-recovery.patch) 同步修复 Responses 流失败识别、超限压缩摘录和后台任务唤醒时的模型继承问题（构建说明见 [desktop/README.md](desktop/README.md)）。
+- **附件保存、PDF 读取与唤醒修复**：支持按需将当前消息原始图片保存到项目（`scinexus_save_chat_images`，不覆盖已有文件）；OpenAI 兼容接口可通过本机 Python + PyMuPDF 按页读取 PDF（`scinexus_pdf_page`），Responses 路由声明原生 PDF 输入模态。本地运行时构建默认同时应用 [context-recovery.patch](desktop/script/context-recovery.patch) 与 [attachment-universal.patch](desktop/script/attachment-universal.patch)（非严格构建失败时回退到官方预编译运行时，显式选择官方运行时也使用该包，均不含这两个补丁）；前者修复 Responses 流失败识别、超限压缩摘录和后台任务唤醒时的模型继承问题（构建说明见 [desktop/README.md](desktop/README.md)）。
 - **语音目录回退与忙会话提示**：回环网关在 `/models` 未列出转写模型时回退查询 `/models?kind=transcription`；会话繁忙时提示并保留输入草稿。
 
 ## 连接模型，或先离线试用
@@ -100,7 +101,7 @@
 
 - **免费范围**：SciNexus 桌面端、全部离线课程、虚构示例、研究记录、科研环境检测与配套喜鹊插件均基于 `Apache-2.0` 免费开源，无订阅费、无加价抽成、无遥测数据上传；对话所接第三方模型、订阅（不一定含 API 额度）、语音转写及手动开启后的 Ace 各自独立计费。
 - **升级与兼容性**：新装产品名与目录叶名为 `SciNexus`，同时保留 `appId`（`org.openscienceenhanced.desktop`）、原 npm 包名 `openscience-enhanced`、数据根目录 `%APPDATA%\OpenScience Enhanced`、喜鹊配置 `~/.config/openscience-enhanced/magpie.json`（`ose-magpie`）及上游 `openscience.exe` 命令名；从旧版升级保留数据，卸载不删用户数据，不设开机自启。
-- **验证范围**：此前 `0.9.0-rc.1` 已在 Windows 11 上完成从 `0.8` 的原位升级、启动检查及协作链路隔离验证（草稿采纳、项目隔离、调用上限、备份与恢复）。本轮 `0.9.0-rc.2` 源码整理目前仅完成静态文档、链接、JSON 与包版本检查，尚未重新打包发布或完成新版安装/实机端到端验证；未验证每一款第三方模型或真实账单。
+- **验证范围**：此前 `0.9.0-rc.1` 已在 Windows 11 上完成从 `0.8` 的原位升级、启动检查及协作链路隔离验证（草稿采纳、项目隔离、调用上限、备份与恢复）。本轮 `0.9.0-rc.3` 源码整理完成静态文档、链接、JSON、包版本与运行时补丁配置检查，尚未重新打包发布或完成新版安装/实机端到端验证；未验证每一款第三方模型或真实账单。
 - **命令与隐私提示**：若缺少沙箱后端导致命令被拒，请检查工作区隔离与审批设置（专用 POSIX 作业另需 Git Bash）；更新检查默认未配置仓库且不自动下载安装包；若主动开启上游账号并登录，使用未发表材料前请在 **自定义 → 操作权限 → 数据与隐私** 检查“共享对话轨迹”（上游登录后默认开启）。
 
 ## 文档、版本与贡献

@@ -1,7 +1,7 @@
 """Prepare the OpenScience Windows runtime for desktop builds.
 
 Builds OpenScience 2.0.156 from the pinned upstream source archive with
-context-recovery.patch applied. If the patched build cannot run, the official
+the context-recovery and attachment patches applied. If the patched build cannot run, the official
 prebuilt runtime is used as a fallback unless strict mode is requested.
 """
 import argparse
@@ -36,6 +36,7 @@ BUN_SHA256 = "0a0620930b6675d7ba440e81f4e0e00d3cfbe096c4b140d3fff02205e9e18922"
 DESKTOP = Path(__file__).resolve().parents[1]
 DEST = DESKTOP / ".runtime"
 PATCH = Path(__file__).resolve().with_name("context-recovery.patch")
+ATTACHMENT_PATCH = Path(__file__).resolve().with_name("attachment-universal.patch")
 STAMP = DEST / "runtime-build.json"
 EXE = DEST / "openscience.exe"
 OFFICIAL_ARCHIVE = DEST / f"openscience-windows-x64-{VERSION}.zip"
@@ -52,7 +53,10 @@ PATCH_TEST_FILES = [
     "./test/session/retry.test.ts",
     "./test/session/compaction-edge.test.ts",
 ]
-FRONTEND_PATCH_TEST = "./src/pages/session-context.test.ts"
+FRONTEND_PATCH_TESTS = [
+    "./src/pages/session-context.test.ts",
+    "./src/components/prompt-attachment.test.ts",
+]
 
 NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
@@ -60,6 +64,14 @@ NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 def sha256(file):
     with file.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def patch_sha256():
+    digest = hashlib.sha256()
+    for patch in (PATCH, ATTACHMENT_PATCH):
+        digest.update(patch.name.encode("utf-8"))
+        digest.update(patch.read_bytes())
+    return digest.hexdigest()
 
 
 def verified(file, expected):
@@ -101,7 +113,7 @@ def write_stamp(mode, details):
 
 
 def cached_patched_runtime():
-    if not PATCH.is_file():
+    if not PATCH.is_file() or not ATTACHMENT_PATCH.is_file():
         return False
     try:
         record = json.loads(STAMP.read_text(encoding="utf-8"))
@@ -111,7 +123,7 @@ def cached_patched_runtime():
         return False
     if record.get("version") != VERSION or record.get("source_sha256") != SOURCE_SHA256:
         return False
-    if record.get("bun_version") != BUN_VERSION or record.get("patch_sha256") != sha256(PATCH):
+    if record.get("bun_version") != BUN_VERSION or record.get("patch_sha256") != patch_sha256():
         return False
     binary = record.get("binary_sha256")
     return bool(binary) and EXE.is_file() and sha256(EXE) == binary
@@ -218,9 +230,9 @@ def extract_source(workdir):
                     shutil.copyfileobj(source, output)
 
 
-def apply_patch(source, git):
+def apply_patch(source, git, patch):
     check = subprocess.run(
-        [git, "apply", "--check", str(PATCH)],
+        [git, "apply", "--check", str(patch)],
         cwd=source,
         capture_output=True,
         text=True,
@@ -231,11 +243,11 @@ def apply_patch(source, git):
     if check.returncode != 0:
         detail = (check.stderr or check.stdout or "").strip()
         raise ValueError(
-            f"context-recovery.patch does not cleanly apply to OpenScience {VERSION}."
+            f"{patch.name} does not cleanly apply to OpenScience {VERSION}."
             + (f" {detail}" if detail else "")
         )
-    run([git, "apply", str(PATCH)], cwd=source)
-    print("Applied context-recovery.patch to the OpenScience source tree.")
+    run([git, "apply", str(patch)], cwd=source)
+    print(f"Applied {patch.name} to the OpenScience source tree.")
 
 
 def tests_requested():
@@ -245,14 +257,15 @@ def tests_requested():
 def run_patch_checks(bun, source, env):
     if not tests_requested():
         return
-    print("Running context-recovery patch checks...")
+    print("Running runtime patch checks...")
     run([str(bun), "run", "--cwd", "backend/cli", "test", *PATCH_TEST_FILES], cwd=source, env=env)
-    run([str(bun), "test", FRONTEND_PATCH_TEST], cwd=source / "frontend" / "workspace", env=env)
+    run([str(bun), "test", *FRONTEND_PATCH_TESTS], cwd=source / "frontend" / "workspace", env=env)
 
 
 def build_patched_runtime(env):
-    if not PATCH.is_file():
-        raise FileNotFoundError(f"Missing context-recovery patch: {PATCH}")
+    for patch in (PATCH, ATTACHMENT_PATCH):
+        if not patch.is_file():
+            raise FileNotFoundError(f"Missing runtime patch: {patch}")
     git = shutil.which("git")
     if not git:
         raise RuntimeError("git is required to apply context-recovery.patch.")
@@ -262,7 +275,8 @@ def build_patched_runtime(env):
     with tempfile.TemporaryDirectory(prefix="scx-runtime-") as scratch:
         source = Path(scratch)
         extract_source(source)
-        apply_patch(source, git)
+        apply_patch(source, git, PATCH)
+        apply_patch(source, git, ATTACHMENT_PATCH)
         with ascii_safe_bun(bun) as build_bun:
             build_env = {**env, "OPENSCIENCE_CHANNEL": "local", "OPENSCIENCE_VERSION": VERSION}
             print(f"Installing OpenScience {VERSION} dependencies with Bun {BUN_VERSION} (frozen lockfile)...")
@@ -292,13 +306,13 @@ def prepare_patched(rebuild):
         "patched",
         {
             "binary_sha256": sha256(EXE),
-            "patch_sha256": sha256(PATCH),
+            "patch_sha256": patch_sha256(),
             "source_sha256": SOURCE_SHA256,
             "bun_version": BUN_VERSION,
             "checks": tests_requested(),
         },
     )
-    print(f"OpenScience runtime {VERSION} ready (patched with context-recovery.patch)")
+    print(f"OpenScience runtime {VERSION} ready (patched with context-recovery.patch and attachment-universal.patch)")
 
 
 def parse_args():

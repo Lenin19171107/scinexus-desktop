@@ -1,10 +1,19 @@
 # 更新日志（SciNexus · 科研枢纽）
 
-本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前稳定版为 **`0.4.1`**（2026-12-26，未进行代码签名），当前源码候选版为 **`0.9.0-rc.2`**（本地预发布候选，尚未公开发布、未签名）；`0.9.0-rc.1`、`0.8.0-rc.1`、`0.4.2-rc.1`、`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的历史记录保留在下方。
+本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前稳定版为 **`0.4.1`**（2026-12-26，未进行代码签名），当前源码候选版为 **`0.9.0-rc.3`**（本地预发布候选，尚未公开发布、未签名）；`0.9.0-rc.2`、`0.9.0-rc.1`、`0.8.0-rc.1`、`0.4.2-rc.1`、`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的历史记录保留在下方。
 
 本项目衍生自 Synthetic Sciences 的 OpenScience `v2.0.156`（`Apache-2.0`，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)），完整保留上游版权、第三方署名与知识产权声明（见 [TRADEMARKS.md](TRADEMARKS.md)）。自 `0.1.2` 起默认以自带密钥（BYOK）模式运行，默认隐藏上游账号登录与 Ace 托管入口，需要时可在高级选项中显式开启。
 
 ---
+
+## [0.9.0-rc.3] · 预发布候选（未发布 / Unreleased）
+
+- **任意本地文件附件，不设固定应用层大小上限**：新增 `desktop/script/attachment-universal.patch`，将对话输入框附件选择从扩展名白名单放开为 `*/*`，允许选择任意本地文件；已知扩展名继续映射对应 MIME，未知或通用二进制类型回退为 `application/octet-stream` 并保留原文件名。应用层不再用固定 `20 MiB`（`MAX_ATTACHMENT_BYTES = Infinity`）拦截文件，实际可上传大小由本机内存、传输链路、接口协议和服务商限制决定；后端不再将非文本二进制附件的 base64 传输按提示词长度计数，避免普通二进制文件在到达服务商前被误拒。**能否直接解析附件内容取决于所接入的模型或服务商**；允许选择和发送不代表每个模型原生支持该格式，也不代表本应用在本地解析所有文件。
+- **本地运行时默认应用两份补丁**：`runtime.py` 在固定上游 `v2.0.156` 源码上依次应用 `context-recovery.patch` 与 `attachment-universal.patch`，并将两份补丁的合并摘要写入 `runtime-build.json` 的 `patch_sha256`；非严格构建失败时会回退到官方预编译运行时，显式选择官方运行时也使用该包，二者均不含这两个补丁。构建说明同步更新于 [desktop/README.md](desktop/README.md)。
+- **版本号与公共文档**：`desktop/package.json` 与 `desktop/package-lock.json` 更新为 `0.9.0-rc.3`；中英文首页、上手教程与构建文档同步当前候选版安装包名、任意本地文件附件与无固定应用层大小上限说明，并重申 SciNexus 是基于上游 `v2.0.156` 独立维护的社区衍生版，**不是上游官方产品**，与上游无隶属或背书关系。
+- **Any local file as a chat attachment without a fixed app-level size cap**: Adds `desktop/script/attachment-universal.patch`, changing the composer’s attachment picker from an extension allowlist to `*/*` so any local file can be selected. Known extensions keep their MIME mappings; unknown or generic binary files fall back to `application/octet-stream` while retaining the original filename. The app no longer rejects files at a fixed `20 MiB` (`MAX_ATTACHMENT_BYTES = Infinity`) threshold; actual limits come from local memory, transport, protocol, and provider behavior. The backend also stops counting base64 transport of non-text binary attachments as prompt tokens so ordinary binary uploads are not rejected before reaching the provider. **Whether attachment contents can be interpreted depends on the connected model or provider**; being able to select and send a file does not mean every model natively supports that format or that this app parses every file locally.
+- **Both runtime patches applied by default**: `runtime.py` applies `context-recovery.patch` and `attachment-universal.patch` in order to the pinned upstream `v2.0.156` source, recording a combined digest of both patches in `runtime-build.json` as `patch_sha256`; non-strict build failures fall back to the official prebuilt runtime, and explicit selection uses that runtime too, neither including either patch. Build steps are updated in [desktop/README.md](desktop/README.md).
+- **Version and public docs**: Updates `desktop/package.json` and `desktop/package-lock.json` to `0.9.0-rc.3`; syncs the bilingual homepages, getting-started guides, and build docs with the current candidate installer name, arbitrary local-file attachment support, and the absence of a fixed app-level size cap, and restates that SciNexus is an independently maintained community edition derived from upstream `v2.0.156`, **not an official upstream product**, with no affiliation or endorsement from upstream.
 
 ## [0.9.0-rc.2] · 预发布候选（未发布 / Unreleased）
 
@@ -164,7 +173,7 @@
 
 # Changelog (SciNexus · 科研枢纽)
 
-This file tracks changes in **SciNexus · 科研枢纽** (formerly **OpenScience Enhanced** / **OpenScience 科研增强版**) for **Windows 11 x64**. Current stable version is **`0.4.1`** (2026-12-26, unsigned), and the current source candidate is **`0.9.0-rc.2`** (local pre-release candidate, unpublished, unsigned); historical records for `0.4.0`, `0.4.0-rc.1`, and `0.1.0`–`0.3.0` are preserved below.
+This file tracks changes in **SciNexus · 科研枢纽** (formerly **OpenScience Enhanced** / **OpenScience 科研增强版**) for **Windows 11 x64**. Current stable version is **`0.4.1`** (2026-12-26, unsigned), and the current source candidate is **`0.9.0-rc.3`** (local pre-release candidate, unpublished, unsigned); historical records for `0.9.0-rc.2`, `0.9.0-rc.1`, `0.8.0-rc.1`, `0.4.2-rc.1`, `0.4.0`, `0.4.0-rc.1`, and `0.1.0`–`0.3.0` are preserved below.
 
 Derived from Synthetic Sciences' OpenScience `v2.0.156` under `Apache-2.0` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), this edition preserves upstream copyright notices, third-party attributions, and trademark/IP notices (see [TRADEMARKS.md](TRADEMARKS.md)). Since `0.1.2`, it runs in BYOK mode by default with upstream sign-in and Ace hosted entries hidden unless explicitly enabled in advanced settings.
 

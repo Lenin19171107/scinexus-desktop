@@ -79,6 +79,13 @@ jobs:
             throw "Required .NET Framework C# compiler not found: $csc"
           }
           Write-Host "Found C# compiler: $csc"
+          foreach ($patchName in @("context-recovery.patch", "attachment-universal.patch")) {
+            $patchPath = Join-Path "script" $patchName
+            if (-not (Test-Path -LiteralPath $patchPath -PathType Leaf) -or (Get-Item -LiteralPath $patchPath).Length -le 0) {
+              throw "Required runtime patch missing or empty: desktop/script/$patchName"
+            }
+            Write-Host "Found runtime patch: desktop/script/$patchName"
+          }
 
       - name: Install desktop dependencies
         run: npm ci
@@ -166,16 +173,29 @@ jobs:
           assert.equal(sha256(packedSidecar), sha256(sourceSidecar), "Packaged sidecar SHA-256 differs from .runtime/openscience.exe")
 
           // Runtime provenance: CI must package the patched OpenScience build
+          const runtimePatchNames = ["context-recovery.patch", "attachment-universal.patch"]
+          const combinedPatchDigest = createHash("sha256")
+          const runtimePatchDigests = {}
+          for (const patchName of runtimePatchNames) {
+            const patchPath = path.join(desktopDir, "script", patchName)
+            assertNonEmptyFile(patchPath, `script/${patchName}`)
+            const patchBytes = readFileSync(patchPath)
+            runtimePatchDigests[patchName] = createHash("sha256").update(patchBytes).digest("hex")
+            combinedPatchDigest.update(Buffer.from(patchName, "utf8"))
+            combinedPatchDigest.update(patchBytes)
+          }
+          const expectedPatchSha256 = combinedPatchDigest.digest("hex")
+
           const runtimeStampPath = path.join(desktopDir, ".runtime/runtime-build.json")
           assertNonEmptyFile(runtimeStampPath, ".runtime/runtime-build.json")
           const runtimeStamp = JSON.parse(readFileSync(runtimeStampPath, "utf8"))
           assert.equal(runtimeStamp.mode, "patched", "Runtime must be built from patched source in CI")
           assert.equal(runtimeStamp.version, RUNTIME_VERSION, "Runtime version differs from the desktop runtime version")
-          assert.equal(runtimeStamp.checks, true, "Context-recovery patch checks did not run during the CI runtime build")
+          assert.equal(runtimeStamp.checks, true, "Runtime patch checks did not run during the CI runtime build")
           assert.equal(
             runtimeStamp.patch_sha256,
-            sha256(path.join(desktopDir, "script/context-recovery.patch")),
-            "Runtime stamp does not match desktop/script/context-recovery.patch",
+            expectedPatchSha256,
+            "Runtime stamp does not match combined digest of context-recovery.patch and attachment-universal.patch",
           )
           assert.equal(runtimeStamp.binary_sha256, sha256(sourceSidecar), "Runtime stamp does not match .runtime/openscience.exe")
 
@@ -224,7 +244,8 @@ jobs:
             `- Installer: \`desktop/dist/${installerName}\` (${(installerSize / 1024 / 1024).toFixed(2)} MiB)`,
             `- Installer SHA-256: \`${installerDigest}\``,
             `- Packaged executable: \`${executableName}\``,
-            `- Runtime: patched OpenScience ${runtimeStamp.version} (context-recovery.patch SHA-256 \`${runtimeStamp.patch_sha256}\`)`,
+            `- Runtime: patched OpenScience ${runtimeStamp.version} (combined patches SHA-256 \`${runtimeStamp.patch_sha256}\`)`,
+            `- Runtime patches: \`context-recovery.patch\` (\`${runtimePatchDigests["context-recovery.patch"]}\`), \`attachment-universal.patch\` (\`${runtimePatchDigests["attachment-universal.patch"]}\`)`,
             `- Coop files verified: ${coopFiles.length}`,
             `- Offline visual library entries verified: ${manifestKeys.length}`,
             `- Signing: unsigned (\`OPENSCIENCE_DESKTOP_SIGNED=false\`)`,
