@@ -6,7 +6,7 @@
 
 **Making AI research agents accessible to every researcher!**
 
-[**All releases & pre-releases**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[Stable 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[Build 0.9.0-rc.3](desktop/README.md)　·　[简体中文](README.md)
+[**All releases & pre-releases**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[Stable 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[Download 0.9.0-rc.3](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.9.0-rc.3/SciNexus-0.9.0-rc.3-Windows-x64.exe)　·　[简体中文](README.md)
 
 [Get started](docs/en/guide.md)　/　[Research workbench](docs/en/workbench.md)　/　[Work with AI](docs/en/relay.md)　/　[Optional Magpie plugin](https://github.com/Lenin19171107/magpie-agent-scinexus)
 
@@ -16,7 +16,7 @@ Which dataset supported last week's finding? Does it still hold after removing d
 
 ![Work with AI: describe a goal, inspect context and set permissions. Synthetic project, Chinese UI.](docs/images/rc/collaboration.png)
 
-> **Choose your build.** Current source targets the unpublished release candidate **`v0.9.0-rc.3`** (planned installer `SciNexus-0.9.0-rc.3-Windows-x64.exe`, unsigned; screenshot still shows `0.9.0-rc.1` with a synthetic project). Download just one `.exe`. Save your work and quit from the tray before upgrading. The published stable release 0.4.1 does not include the new workbench.
+> **Choose your build.** The current public build is the pre-release candidate **`v0.9.0-rc.3`** ([download the Windows x64 installer](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.9.0-rc.3/SciNexus-0.9.0-rc.3-Windows-x64.exe), unsigned; screenshot still shows `0.9.0-rc.1` with a synthetic project). Download just one `.exe`. Save your work and quit from the tray before upgrading. The stable release 0.4.1 does not include the new workbench.
 >
 > Independently maintained community edition based on [OpenScience 2.0.156 by Synthetic Sciences](https://github.com/synthetic-sciences/openscience/tree/v2.0.156). **Not an official upstream product or release**, and not affiliated with or endorsed by upstream or similarly named projects. [Provenance](TRADEMARKS.md) · [Privacy and costs](docs/en/privacy.md)
 

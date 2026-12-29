@@ -6,7 +6,7 @@
 
 **让每一位科研人都无门槛地使用上科研 Agent！**
 
-[**全部版本与预发布**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[稳定版 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[构建 0.9.0-rc.3](desktop/README.md)　·　[English](README.en.md)
+[**全部版本与预发布**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[稳定版 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[下载 0.9.0-rc.3](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.9.0-rc.3/SciNexus-0.9.0-rc.3-Windows-x64.exe)　·　[English](README.en.md)
 
 [开始使用](docs/zh-CN/guide.md)　/　[科研工作台](docs/zh-CN/workbench.md)　/　[AI 协作](docs/zh-CN/relay.md)　/　[可选喜鹊插件](https://github.com/Lenin19171107/magpie-agent-scinexus)
 
@@ -16,7 +16,7 @@
 
 ![AI 协作：左侧写目标、预览材料，右侧选择权限，底部随时接管。图中为虚构项目。](docs/images/rc/collaboration.png)
 
-> **选择版本**　当前仓库源码为未发布的候选版 **`v0.9.0-rc.3`**（计划安装包名 `SciNexus-0.9.0-rc.3-Windows-x64.exe`，未签名；截图仍来自 `0.9.0-rc.1` 虚构项目）。首次安装只需下载一个 `.exe`，不必按版本依次安装。升级前先保存工作并从托盘退出。0.4.1 是当前已发布的稳定版，不含新版科研工作台。
+> **选择版本**　当前公开的是预发布候选版 **`v0.9.0-rc.3`**（[下载 Windows x64 安装包](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.9.0-rc.3/SciNexus-0.9.0-rc.3-Windows-x64.exe)，未签名；截图仍来自 `0.9.0-rc.1` 虚构项目）。首次安装只需下载一个 `.exe`，不必按版本依次安装。升级前先保存工作并从托盘退出。0.4.1 仍是稳定版，不含新版科研工作台。
 >
 > 基于 Synthetic Sciences 的 [OpenScience 2.0.156](https://github.com/synthetic-sciences/openscience/tree/v2.0.156) 独立维护的社区衍生版，**不是上游官方产品**，与上游及同名开源项目无隶属或背书关系。[来源与商标](TRADEMARKS.md) · [隐私与费用](docs/zh-CN/privacy.md)
 
