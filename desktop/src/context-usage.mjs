@@ -44,6 +44,7 @@ function emptyResult(ok, code) {
     context: null,
     usable: null,
     output: null,
+    trigger: null,
     auto: null,
     compacting: false,
     compactions: 0,
@@ -339,13 +340,9 @@ function analyzeMessages(entries) {
       ? lastNormalUser.info.model.modelID
       : ""
 
-  const chosenContextEntry = findLast(
-    entries,
-    (entry) =>
-      entry.info.role === "user" &&
-      entry.info.internal?.type !== "compaction" &&
-      positiveInt(entry.info.context) !== undefined,
-  )
+  const chosenContextEntry = lastModelAssistant
+    ? findLast(entries, entry => entry.info.role === "user" && entry.info.id === lastModelAssistant.info.parentID)
+    : lastNormalUser
   const requestedContext = chosenContextEntry ? positiveInt(chosenContextEntry.info.context) : undefined
 
   const completedCompactions = new Set()
@@ -451,6 +448,7 @@ export async function contextUsage({ request, sessionID, profile, configDir } = 
       context: null,
       usable: null,
       output: null,
+      trigger: null,
       auto,
       compacting,
       compactions: analyzed.compactions,
@@ -460,6 +458,9 @@ export async function contextUsage({ request, sessionID, profile, configDir } = 
   }
 
   const budget = computeUsableContext(model, config, analyzed.requestedContext)
+  const trigger = auto === false
+    ? null
+    : Math.min(Math.floor(budget.context * 0.9), budget.usable)
   const source = resolveContextSource({
     providerId: analyzed.providerId,
     modelId: analyzed.modelId,
@@ -476,6 +477,7 @@ export async function contextUsage({ request, sessionID, profile, configDir } = 
     context: budget.context,
     usable: budget.usable,
     output: budget.output,
+    trigger,
     auto,
     compacting,
     compactions: analyzed.compactions,

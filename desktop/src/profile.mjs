@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseVoiceModel, parseVoiceUrl, TRANSCRIPTION_MODEL } from "./zh-voice.mjs"
+import { syncModelCoop } from "./model-coop-sync.mjs"
 
 app.setName("SciNexus")
 // Keep the legacy profile directory: existing installs store their projects, history and encrypted profile there.
@@ -77,6 +78,7 @@ const defaults = {
   ui: { zoom: 1.3, terminalFontSize: 12 },
   voice: { enabled: false, language: "zh", url: "", model: "" },
   coop: { enabled: false, preset: "balanced", roles: [], maxParallel: 2, maxTasks: 6 },
+  modelCoopSync: false,
   projectCoop: {}, tools: {}, updates: {},
 }
 
@@ -126,6 +128,18 @@ export function settings() {
     return read(file).prefs
   } catch {
     return structuredClone(defaults)
+  }
+}
+
+export async function syncCurrentModelCoop(log) {
+  if (settings().modelCoopSync !== true) return {ok: false, reason: "opt-in-required"}
+  try {
+    const dataRoot = path.join(profile, "data")
+    mkdirSync(dataRoot, {recursive: true})
+    return await syncModelCoop({profile, configDir, dataDir: dataRoot, log})
+  } catch (error) {
+    log?.("Model-Coop synchronization failed: " + (error instanceof Error ? error.message : String(error)))
+    return {ok: false, reason: "sync-failed"}
   }
 }
 

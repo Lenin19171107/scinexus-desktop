@@ -1,10 +1,25 @@
 # 更新日志（SciNexus · 科研枢纽）
 
-本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前稳定版为 **`0.4.1`**（2026-12-26，未进行代码签名）；`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的完整历史记录保留在下方。
+本文件记录 **SciNexus · 科研枢纽**（原 **OpenScience 科研增强版 / OpenScience Enhanced**）面向 **Windows 11 x64** 的变更。当前稳定版为 **`0.4.1`**（2026-12-26，未进行代码签名），当前源码候选版为 **`0.9.0-rc.2`**（本地预发布候选，尚未公开发布、未签名）；`0.9.0-rc.1`、`0.8.0-rc.1`、`0.4.2-rc.1`、`0.4.0`、`0.4.0-rc.1` 与 `0.1.0`–`0.3.0` 的历史记录保留在下方。
 
 本项目衍生自 Synthetic Sciences 的 OpenScience `v2.0.156`（`Apache-2.0`，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)），完整保留上游版权、第三方署名与知识产权声明（见 [TRADEMARKS.md](TRADEMARKS.md)）。自 `0.1.2` 起默认以自带密钥（BYOK）模式运行，默认隐藏上游账号登录与 Ace 托管入口，需要时可在高级选项中显式开启。
 
 ---
+
+## [0.9.0-rc.2] · 预发布候选（未发布 / Unreleased）
+
+- **Model-Coop `0.17.0` 对齐与默认关闭策略**：多智能体协作默认保持关闭（`coop.enabled: false`），新增的本机 Codex Model-Coop 同步默认关闭（`modelCoopSync: false`），仅在用户于 `preferences.json` 中显式开启时运行（`desktop/src/model-coop-sync.mjs`、`desktop/src/profile.mjs`、`desktop/src/main.mjs`）；新派子体附加 Model-Coop `0.17.0` 首段须知卡（`desktop/src/coop/index.mjs`）。不内置个人模型 ID、白名单或将喜鹊（Magpie）作为默认依赖。
+- **上下文用量与跨模型压缩修复**：`context-usage.mjs` 与 `context-meter.js` 按“上次实际模型”统计用量与预算，展示 **预计触发线**（开启自动压缩时取有效窗口 $90\%$ 与可用输入预算中较低者；关闭时隐藏），并更新中英文提示文案。新增 `desktop/script/context-recovery.patch`（`runtime.py` 支持可选本地覆盖 `.runtime/openscience-responses.exe`），覆盖 Responses API 路由与流失败识别、`context_length_exceeded` / `context_window_exceeded` / `model_context_window_exceeded` 超限识别、按当前渠道模型独立校正的输入估算、超长压缩有界摘录；`relay-plugin.mjs` 拦截 `title`、`summary`、`compaction` 等内部自动请求的静默换模。
+- **附件保存与 PDF 读取**：新增 `desktop/src/coop/attachment-export.mjs`（`scinexus_save_chat_images`，仅在用户明确要求时将当前消息原始图片附件保存至项目内且不覆盖已有文件，单消息最多 `50` 张、单图上限 `32 MiB`）与 `desktop/src/coop/pdf-input.mjs`（`scinexus_pdf_page`，在 `@ai-sdk/openai-compatible` 路由上通过本机 Python + PyMuPDF 按页提取文本与可选扫描页预览，兼容各类 OpenAI 兼容网关）；`models.mjs` 在 `protocol: "responses"` 时声明原生 PDF 输入模态。
+- **后台唤醒与模型切换修复**：`context-recovery.patch` 更新 `wake.ts` 与 `task.ts`，跳过带有 `openscience.wake` 标记或历史 `<task id=` 封套的后台任务唤醒消息，避免其覆盖用户之后切换的新主模型。
+- **回环转写目录回退与忙会话提示**：`zh-voice.mjs` 在回环网关默认 `/models` 未列出转写模型时回退查询 `/models?kind=transcription`；`zh-literals.json` 补充 `Send prompt failed` 与会话繁忙提示（保留草稿，等待或手动停止后再发送）。
+- **构建说明**：默认 `npm run dist` 仍打包上游 `v2.0.156` 预编译后端；如需包含 `context-recovery.patch` 中的跨模型、Responses 与唤醒修复，请按 [desktop/README.md](desktop/README.md) 从干净的上游 `v2.0.156` 源码构建本地覆盖文件。
+- **Model-Coop `0.17.0` alignment & opt-in defaults**: Multi-agent collaboration defaults to off (`coop.enabled: false`), and optional local Codex Model-Coop sync defaults to off (`modelCoopSync: false`, opt-in via `preferences.json`; `desktop/src/model-coop-sync.mjs`, `desktop/src/profile.mjs`, `desktop/src/main.mjs`). New workers receive the Model-Coop `0.17.0` initial instruction card (`desktop/src/coop/index.mjs`). No personal model IDs, allowlists, or Magpie dependencies are required by default.
+- **Context usage & cross-model compaction fixes**: `context-usage.mjs` and `context-meter.js` track the last actual model used, display the **Expected trigger** line (lower of $90\%$ of the effective window and usable input budget when auto-compaction is on; hidden when off), and refine bilingual meter labels. Adds `desktop/script/context-recovery.patch` (loaded via optional `.runtime/openscience-responses.exe` override in `runtime.py`) for Responses API routing and stream failure detection, `context_length_exceeded` / `context_window_exceeded` / `model_context_window_exceeded` overflow detection, per-route input estimation, and bounded excerpted history for oversized compaction; `relay-plugin.mjs` blocks silent model substitution on automatic `title`, `summary`, and `compaction` requests.
+- **Attachment archiving & PDF input**: Adds `desktop/src/coop/attachment-export.mjs` (`scinexus_save_chat_images`, saves current message original image attachments into the project without overwriting, up to `50` images / `32 MiB` each when explicitly requested) and `desktop/src/coop/pdf-input.mjs` (`scinexus_pdf_page`, uses local Python + PyMuPDF to extract page-labelled text and optional scan previews on `@ai-sdk/openai-compatible` routes, not limited to Magpie); `models.mjs` declares native PDF input modalities for `protocol: "responses"`.
+- **Background wake & model-switch fixes**: `context-recovery.patch` updates `wake.ts` and `task.ts` to skip detached background task wake messages (`openscience.wake` marker or legacy `<task id=` envelope) when inheriting the user-selected model, keeping the captured lead model only as fallback for empty legacy sessions.
+- **Loopback transcription catalog fallback & busy-session copy**: `zh-voice.mjs` falls back to `/models?kind=transcription` on loopback gateways when a transcription model is absent from `/models`; `zh-literals.json` translates `Send prompt failed` and active-run busy errors (draft preserved until finished or stopped).
+- **Build note**: Stock `npm run dist` bundles the prebuilt upstream `v2.0.156` backend; build `.runtime/openscience-responses.exe` with `desktop/script/context-recovery.patch` per [desktop/README.md](desktop/README.md) to include the backend context, Responses, and wake fixes.
 
 ## [0.9.0-rc.1](https://github.com/Lenin19171107/scinexus-desktop/releases/tag/v0.9.0-rc.1) · 预发布 / Pre-release
 
@@ -50,7 +65,7 @@
 
 - **喜鹊 Agent 插件本地接入（插件 `0.1.0`，本地待发布）**：支持通过喜鹊 Agent 页开关管理本机回环网关接入与目录同步（尚未上架插件市场，用户可手动本地添加插件）。网关专用凭据仅保存在用户本机 `~/.config/openscience-enhanced/magpie.json`（内部提供商 ID `ose-magpie`，不向外上传；隔离 `--user-data-dir` 实例不读取该文件）。关闭开关仅判定为断开，不会删除已有手工模型配置与校准；不承诺第三方模型的全部能力。
 - **纯教学模式收紧工具与 `plan` 加载**：在纯教学模式中禁止工具调用，并减少重复加载 `plan`。
-- **同步 Model-Coop `0.16.0` 协作规则文档**：更新计时说明公式（首次检查取 `min(eta, 15)` 分钟、未知 `15` 分钟，`1.25×/1.5×/2×` 阶段提醒，`60` 秒合并最多 `12` 项与峰值 `≥ 3` 剩余 `≤ 1/3` 尾段分流），补充 `help` / `ready` / `released` / `handoff` 四种信号、按独立交付拆分（单写权与 `from` 来源标记）、空闲不等于验收，以及用户当轮精确指令 `[MC model=完整模型ID effort=档位 count=数量]`（单独首行、下行须有正文、`effort=default` 仅限无档位模型、绑定本轮数量且不绕过 `maxParallel`/`maxTasks` 上限）；明确桌面仅适配原生能力，不包含 Codex R4 与个人白名单。
+- **（历史记录，已由 `v0.9.0-rc.2` 的 `0.17.0` 取代）同步 Model-Coop `0.16.0` 协作规则文档**：更新计时说明公式（首次检查取 `min(eta, 15)` 分钟、未知 `15` 分钟，`1.25×/1.5×/2×` 阶段提醒，`60` 秒合并最多 `12` 项与峰值 `≥ 3` 剩余 `≤ 1/3` 尾段分流），补充 `help` / `ready` / `released` / `handoff` 四种信号、按独立交付拆分（单写权与 `from` 来源标记）、空闲不等于验收，以及用户当轮精确指令 `[MC model=完整模型ID effort=档位 count=数量]`（单独首行、下行须有正文、`effort=default` 仅限无档位模型、绑定本轮数量且不绕过 `maxParallel`/`maxTasks` 上限）；明确桌面仅适配原生能力，不包含 Codex R4 与个人白名单。
 
 ## [0.2.3] - 未发布
 
@@ -149,7 +164,7 @@
 
 # Changelog (SciNexus · 科研枢纽)
 
-This file tracks changes in **SciNexus · 科研枢纽** (formerly **OpenScience Enhanced** / **OpenScience 科研增强版**) for **Windows 11 x64**. Current version is **`0.4.1`** (2026-12-26, unsigned); historical records for `0.4.0`, `0.4.0-rc.1`, and `0.1.0`–`0.3.0` are preserved below.
+This file tracks changes in **SciNexus · 科研枢纽** (formerly **OpenScience Enhanced** / **OpenScience 科研增强版**) for **Windows 11 x64**. Current stable version is **`0.4.1`** (2026-12-26, unsigned), and the current source candidate is **`0.9.0-rc.2`** (local pre-release candidate, unpublished, unsigned); historical records for `0.4.0`, `0.4.0-rc.1`, and `0.1.0`–`0.3.0` are preserved below.
 
 Derived from Synthetic Sciences' OpenScience `v2.0.156` under `Apache-2.0` (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), this edition preserves upstream copyright notices, third-party attributions, and trademark/IP notices (see [TRADEMARKS.md](TRADEMARKS.md)). Since `0.1.2`, it runs in BYOK mode by default with upstream sign-in and Ace hosted entries hidden unless explicitly enabled in advanced settings.
 
@@ -179,7 +194,7 @@ Derived from Synthetic Sciences' OpenScience `v2.0.156` under `Apache-2.0` (see 
 
 - **Local Magpie Agent plugin integration (plugin `0.1.0`, local / unreleased)**: Adds switch-managed loopback gateway connection and catalog sync from Magpie's Agent page (not yet listed in the marketplace; users can add the plugin locally). Gateway-dedicated credentials live only on the user's machine at `~/.config/openscience-enhanced/magpie.json` (internal provider ID `ose-magpie`, never uploaded externally; ignored by isolated `--user-data-dir` instances). Turning the switch off disconnects without deleting manual model configurations or calibrations; full third-party model capability parity is not guaranteed.
 - **Pure teaching mode restricts tools and `plan` loading**: Disables tool calls in pure teaching mode and reduces repeated `plan` loading.
-- **Sync Model-Coop `0.16.0` collaboration rules in docs**: Updates the timing formula (first check at `min(eta, 15)` min or `15` min when unknown, `1.25×/1.5×/2×` staged review, `60` s merge up to `12` items, and tail-triage hint at peak `≥ 3` with remaining `≤ 1/3`); documents `help`, `ready`, `released`, and `handoff` signals, splitting by independent deliverables (one writer per file, `from` lineage), idle ≠ accepted, and the per-turn exact directive `[MC model=<full model ID> effort=<level> count=<number>]` (own first line, task body on next line, `effort=default` only for models without effort levels, bound to turn count without bypassing `maxParallel`/`maxTasks` limits); states that desktop adapts native capabilities only, without Codex R4 or personal allowlists.
+- **(Historical, superseded by `0.17.0` in `v0.9.0-rc.2`) Sync Model-Coop `0.16.0` collaboration rules in docs**: Updates the timing formula (first check at `min(eta, 15)` min or `15` min when unknown, `1.25×/1.5×/2×` staged review, `60` s merge up to `12` items, and tail-triage hint at peak `≥ 3` with remaining `≤ 1/3`); documents `help`, `ready`, `released`, and `handoff` signals, splitting by independent deliverables (one writer per file, `from` lineage), idle ≠ accepted, and the per-turn exact directive `[MC model=<full model ID> effort=<level> count=<number>]` (own first line, task body on next line, `effort=default` only for models without effort levels, bound to turn count without bypassing `maxParallel`/`maxTasks` limits); states that desktop adapts native capabilities only, without Codex R4 or personal allowlists.
 
 ## [0.2.3] - Unreleased
 

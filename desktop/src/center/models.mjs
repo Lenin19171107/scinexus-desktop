@@ -21,7 +21,8 @@ const CACHE_FILE = "models.json"
 const META_FILE = "models-meta.json"
 const MAGPIE_PROVIDER_ID = "ose-magpie"
 const MAGPIE_STATE_FILE = "magpie-sync-state.json"
-const MAGPIE_NPM = "@ai-sdk/openai-compatible"
+const MAGPIE_NPM = "@ai-sdk/openai"
+const MAGPIE_COMPATIBLE_NPM = "@ai-sdk/openai-compatible"
 const MAX_MAGPIE_BYTES = 2 * 1024 * 1024
 const PLACEHOLDER_KEY = "not-needed"
 const MAX_SECRET_LENGTH = 8192
@@ -2163,12 +2164,22 @@ function normalizeMagpieModel(id, item) {
       ? outputValue
       : null
   const efforts = validCatalogEfforts(item.efforts)
+  const modalityInput = isRecord(item.modalities) && Array.isArray(item.modalities.input)
+    ? item.modalities.input
+    : Array.isArray(item.input_modalities)
+      ? item.input_modalities
+      : []
+  const pdf = item.pdf === true ||
+    item.capabilities?.input?.pdf === true ||
+    modalityInput.some((name) =>
+      typeof name === "string" && ["pdf", "application/pdf"].includes(name.trim().toLowerCase()))
   return {
     id,
     name: displayText(item.name, 160) || id,
     context,
     output,
     vision: item.images === true,
+    pdf,
     tools: typeof item.tools === "boolean" ? item.tools : null,
     toolsKnown: typeof item.tools === "boolean",
     reasoning: efforts.length > 0,
@@ -2216,6 +2227,7 @@ async function readMagpieInput(ctx) {
   }
   if (!apiKey) return { kind: "disconnected" }
   if (raw.version !== 1) return { kind: "invalid" }
+  if (raw.protocol !== undefined && raw.protocol !== "responses" && raw.protocol !== "chat") return { kind: "invalid" }
   if (typeof raw.baseUrl !== "string" || !raw.baseUrl.trim()) return { kind: "invalid" }
   let service
   try {
@@ -2243,14 +2255,15 @@ async function readMagpieInput(ctx) {
     models.push(normalizeMagpieModel(id, item))
   }
   if (models.length === 0) return { kind: "invalid" }
-  return { kind: "ok", url: service.url, apiKey, models, raw }
+  return { kind: "ok", url: service.url, apiKey, models, raw, protocol: raw.protocol === "responses" ? "responses" : "chat" }
 }
 
 function magpieSourceHash(input) {
   return createHash("sha256")
     .update(
       JSON.stringify({
-        version: 1,
+        version: 2,
+        protocol: input.protocol === "responses" ? "responses" : "chat",
         url: input.url,
         apiKey: input.apiKey,
         models: input.models,
@@ -2563,12 +2576,19 @@ function reconcileMagpieModels(inputModels, entries, state, data, ctx) {
   return { reconciled, baselines: nextBaselines, manualModels: nextManualModels, manualProviderName: captured.providerName }
 }
 
-function magpieModelPatch(model) {
+function magpieModelPatch(model, protocol) {
+  const responses = protocol === "responses"
+  const npm = responses ? MAGPIE_NPM : MAGPIE_COMPATIBLE_NPM
+  const input = ["text"]
+  if (model.vision) input.push("image")
+  if (responses && model.pdf) input.push("pdf")
   const patch = {
     name: model.name,
+    provider: { npm },
+    options: { api: responses ? "responses" : "chat" },
     attachment: model.vision,
     modalities: {
-      input: model.vision ? ["text", "image"] : ["text"],
+      input,
       output: ["text"],
     },
     tool_call: model.tools,
@@ -2576,7 +2596,7 @@ function magpieModelPatch(model) {
     limit: { context: model.context, output: model.output },
   }
   if (model.efforts.length > 0) {
-    patch.variants = variantsPatchForEfforts(model.efforts, MAGPIE_NPM)
+    patch.variants = variantsPatchForEfforts(model.efforts, npm)
   }
   if (model.cost) patch.cost = model.cost
   return patch
@@ -2755,11 +2775,17 @@ export async function syncMagpie(ctx) {
         return magpieErrorStatus("failed", true)
       }
       const modelPatches = Object.fromEntries(
-        reconciled.reconciled.map((item) => [item.source.id, magpieModelPatch(item.config)]),
+        reconciled.reconciled.map((item) => [
+          item.source.id,
+          magpieModelPatch(item.config, input.protocol),
+        ]),
       )
+      const responses = input.protocol === "responses"
       const patched = await upstreamRequest(ctx, "PATCH", "/global/config", {
         provider: {
           [MAGPIE_PROVIDER_ID]: {
+            npm: responses ? MAGPIE_NPM : MAGPIE_COMPATIBLE_NPM,
+            options: { api: responses ? "responses" : "chat" },
             models: modelPatches,
           },
         },

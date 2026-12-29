@@ -6,9 +6,9 @@
 
 **Making AI research agents accessible to every researcher!**
 
-[**Download 0.9 RC · Windows 11 x64**](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.9.0-rc.1/SciNexus-0.9.0-rc.1-Windows-x64.exe)　·　[Stable 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[All releases](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[简体中文](README.md)
+[**All releases & pre-releases**](https://github.com/Lenin19171107/scinexus-desktop/releases)　·　[Stable 0.4.1](https://github.com/Lenin19171107/scinexus-desktop/releases/download/v0.4.1/SciNexus-0.4.1-Windows-x64.exe)　·　[Build 0.9.0-rc.2](desktop/README.md)　·　[简体中文](README.md)
 
-[Get started](docs/en/guide.md)　/　[Research workbench](docs/en/workbench.md)　/　[Work with AI](docs/en/relay.md)　/　[Magpie plugin](https://github.com/Lenin19171107/magpie-agent-scinexus)
+[Get started](docs/en/guide.md)　/　[Research workbench](docs/en/workbench.md)　/　[Work with AI](docs/en/relay.md)　/　[Optional Magpie plugin](https://github.com/Lenin19171107/magpie-agent-scinexus)
 
 </div>
 
@@ -16,7 +16,7 @@ Which dataset supported last week's finding? Does it still hold after removing d
 
 ![Work with AI: describe a goal, inspect context and set permissions. Synthetic project, Chinese UI.](docs/images/rc/collaboration.png)
 
-> **Choose your build.** The screenshot shows **0.9.0-rc.1**. Download just one `.exe`. Save your work and quit from the tray before upgrading. These installers are unsigned; check the repository and filename. The older stable 0.4.1 does not include the new workbench.
+> **Choose your build.** Current source targets the unpublished release candidate **`v0.9.0-rc.2`** (planned installer `SciNexus-0.9.0-rc.2-Windows-x64.exe`, unsigned; screenshot still shows `0.9.0-rc.1` with a synthetic project). Download just one `.exe`. Save your work and quit from the tray before upgrading. The published stable release 0.4.1 does not include the new workbench.
 >
 > Independently maintained community edition based on [OpenScience 2.0.156 by Synthetic Sciences](https://github.com/synthetic-sciences/openscience/tree/v2.0.156). Not an official upstream release or affiliated with similarly named projects. [Provenance](TRADEMARKS.md) · [Privacy and costs](docs/en/privacy.md)
 
@@ -51,6 +51,13 @@ Open a project and press **`Ctrl+Shift+J`**. The first workflow needs no model.
 ![Roll back one file or one run](docs/images/rc/versions.png)
 
 </details>
+
+## Highlights in v0.9.0-rc.2 (unpublished candidate)
+
+- **Model-Coop `0.17.0` and default-off collaboration**: Multi-agent collaboration (`coop.enabled`) and local Codex Model-Coop sync (`modelCoopSync`) are **off by default**. Role import uses a manual read-only preview that never applies automatically. No personal model IDs, allowlists, or Magpie dependencies are required by default.
+- **Context meter and cross-model compaction**: Tracks the last actual model used, displays the expected trigger line (lower of $90\%$ of the effective window and usable input budget when auto-compaction is on), and blocks silent model substitution on automatic `title`, `summary`, and `compaction` requests.
+- **Attachments, PDF input, and wake fixes**: Explicitly archive original image attachments from the current message into the project (`scinexus_save_chat_images`, never overwrites). OpenAI-compatible routes read PDFs page-by-page via local Python + PyMuPDF (`scinexus_pdf_page`), and `responses` routes declare native PDF input modalities. The optional backend patch [context-recovery.patch](desktop/script/context-recovery.patch) fixes Responses stream failure detection, bounded excerpted compaction, and background-wake model inheritance (build steps in [desktop/README.md](desktop/README.md)).
+- **Transcription fallback and busy-session copy**: Loopback gateways fall back to `/models?kind=transcription` when a transcription model is absent from `/models`; busy sessions keep your draft intact and explain why sending was skipped.
 
 ## Bring a model or start offline
 
@@ -93,7 +100,7 @@ These demos use synthetic data only and do not show real accounts, projects, or 
 
 - **What is free**: The SciNexus desktop app, all offline lessons, fabricated examples, Research record, environment helper, and companion Magpie plugin are free and open source under `Apache-2.0`, with no subscription fees, markups, or telemetry. Third-party model APIs, subscriptions (which may exclude API usage), transcription services, and manually enabled Ace follow their providers' billing terms.
 - **Upgrade & compatibility**: Fresh installs target folder leaf `SciNexus`, while preserving `appId` (`org.openscienceenhanced.desktop`), internal npm name `openscience-enhanced`, data root `%APPDATA%\OpenScience Enhanced`, Magpie file `~/.config/openscience-enhanced/magpie.json` (`ose-magpie`), and upstream `openscience.exe` command names. Upgrades keep existing data, uninstall leaves user data untouched, and Windows auto-startup is off.
-- **Checks:** The 0.9 candidate was installed over 0.8 and launched on Windows 11. Isolated tests with the real backend and a simulated model covered draft adoption, project isolation, request limits and rollback. Third-party model compatibility and billing vary.
+- **Checks:** Earlier `0.9.0-rc.1` was installed over `0.8` and launched on Windows 11, with isolated backend tests covering draft adoption, project isolation, request limits, and rollback. This `0.9.0-rc.2` prep pass covers static docs, link, JSON, and package-version checks only; the new installer build and live end-to-end checks are still pending before release. Third-party model compatibility and billing vary.
 - **Runtime & privacy notes**: If commands are refused due to a missing sandbox backend, check workspace isolation and approval settings (dedicated POSIX jobs still require Git Bash). Update checks leave owner/repo blank by default and never auto-download installers. If you enable upstream sign-in, review **Customize → Permissions → Data & privacy → Share session traces** before working with unpublished research.
 
 ## Documentation, History & Contribute

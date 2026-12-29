@@ -1,7 +1,7 @@
 {
   "name": "openscience-enhanced",
   "productName": "SciNexus",
-  "version": "0.9.0-rc.1",
+  "version": "0.9.0-rc.2",
   "description": "SciNexus · 科研枢纽 — a Windows 11 research workspace derived from OpenScience.",
   "author": "Lenin19171107 and SciNexus contributors",
   "license": "Apache-2.0",
@@ -11,6 +11,8 @@
   "scripts": {
     "start": "electron .",
     "prepare-app": "python script/runtime.py && node script/build-visual-libs.mjs --if-missing && node script/build-shell.mjs && node script/bridges.mjs && node script/installer-license.mjs && node script/build-setup.mjs",
+    "runtime:official": "python script/runtime.py --official",
+    "runtime:rebuild": "python script/runtime.py --rebuild --strict",
     "predist": "install-electron && npm run prepare-app",
     "dist": "electron-builder --win nsis --x64 --config electron-builder.mjs --publish never",
     "preview-setup": "node script/build-setup.mjs --preview",

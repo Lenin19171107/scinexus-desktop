@@ -1,6 +1,44 @@
 # SciNexus · 科研枢纽 桌面版：构建与调试 / Desktop: Build and Debugging
 
-> **当前源码 / Current source** · `0.9.0-rc.1` · `npm run dist` → `dist/SciNexus-0.9.0-rc.1-Windows-x64.exe`（未签名 / unsigned）。下文的 0.4.1 是稳定版历史说明。For the stable build, check out `v0.4.1`.
+> **当前源码 / Current source** · `0.9.0-rc.2` · `npm run dist` → `dist/SciNexus-0.9.0-rc.2-Windows-x64.exe`（未签名 / unsigned）。下文的 0.4.1 是稳定版历史说明。For the stable build, check out `v0.4.1`.
+
+### 构建带跨模型压缩的运行时 / Build the runtime with cross-model compaction
+
+**中文**
+
+本轮的上下文恢复改动位于 [context-recovery.patch](script/context-recovery.patch)（覆盖后端上下文压缩、重试、唤醒、提供商错误/Responses 处理、前端 `session-context` 及相关测试，不含用户配置）。`npm run prepare-app`、`npm start` 与 `npm run dist` 默认调用 [`script/runtime.py`](script/runtime.py)，自动完成以下步骤：
+
+- **固定上游源码与校验**：下载 OpenScience **`v2.0.156`** 源码包（`openscience-2.0.156.tar.gz`，<https://github.com/synthetic-sciences/openscience/archive/refs/tags/v2.0.156.tar.gz>），校验 SHA-256 `f81017eece8d760cd249fcc0dcbaa380072f815d0bd653d9c3baa42684880d4e` 后缓存到 `.runtime/`。解压到临时目录时校验条目路径均位于 `openscience-2.0.156/` 下且不含 `..`。
+- **Bun `1.3.14` 校验与准备**：依次检查缓存的 `.runtime\bun-1.3.14\bun.exe` 与 `PATH` 中的 `bun`（均校验 `--version` 为 `1.3.14`）；Windows 上未找到时自动下载 `bun-windows-x64.zip`（<https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-windows-x64.zip>），校验 SHA-256 `0a0620930b6675d7ba440e81f4e0e00d3cfbe096c4b140d3fff02205e9e18922` 并复核版本号（非 Windows 需在 `PATH` 预装 Bun `1.3.14`）。
+- **补丁应用与构建**：需要 `PATH` 中的 `git`。在临时源码目录依次执行 `git apply --check` 与 `git apply` 应用 `script/context-recovery.patch`，设置 `OPENSCIENCE_CHANNEL=local`、`OPENSCIENCE_VERSION=2.0.156`，执行 `bun install --frozen-lockfile`，按需运行补丁测试，然后执行 `bun run --cwd backend/cli build --target=windows-x64`，原子替换 `.runtime\openscience.exe` 并写入溯源记录 `.runtime\runtime-build.json`（含 `version`、`mode`、`binary_sha256`；`patched` 模式另含 `patch_sha256`、`source_sha256`、`bun_version` 与 `checks`）。
+- **缓存复用**：当 `.runtime\runtime-build.json` 的 `mode` 为 `patched`，且 `version`、`source_sha256`、`bun_version`、`patch_sha256` 与 `.runtime\openscience.exe` 的 `binary_sha256` 均匹配时，直接复用缓存。
+- **默认回退与严格/CI 模式**：非严格模式下若补丁构建失败，`runtime.py` 会打印警告并回退下载官方预编译运行时（`openscience-windows-x64.zip`，SHA-256 `7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`，记录 `mode: "official"`），**不含 `context-recovery.patch`**。传入 `--strict` 或设置 `OPENSCIENCE_RUNTIME_STRICT`（真值：`1`、`true`、`yes`、`on`）时直接失败、不回退。Windows CI（`../.github/workflows/windows-ci.yml`）默认设置 `OPENSCIENCE_RUNTIME_STRICT=1` 与 `OPENSCIENCE_RUNTIME_TESTS=1`，预装 Bun `1.3.14`，并校验 `.runtime/runtime-build.json` 的 `mode: "patched"`、`version`、`checks: true`、`patch_sha256` 与 `binary_sha256`。
+- **测试与官方回退命令**：设置 `OPENSCIENCE_RUNTIME_TESTS`（真值同上）时，会运行 5 个后端测试（`./test/session/responses-overflow.test.ts`、`./test/session/wake.test.ts`、`./test/session/compaction.test.ts`、`./test/session/retry.test.ts`、`./test/session/compaction-edge.test.ts`）和 1 个前端测试（`./src/pages/session-context.test.ts`）。`OPENSCIENCE_RUNTIME` 可设为 `patched`（默认）或 `official`。
+
+**English**
+
+The context-recovery changes live in [context-recovery.patch](script/context-recovery.patch) (covering backend compaction, retry, wake, provider error/Responses handling, frontend `session-context`, and related tests, with no user profiles or private config). `npm run prepare-app`, `npm start`, and `npm run dist` run [`script/runtime.py`](script/runtime.py) by default:
+
+- **Pinned upstream source & verification**: Downloads the OpenScience **`v2.0.156`** source archive (`openscience-2.0.156.tar.gz`, <https://github.com/synthetic-sciences/openscience/archive/refs/tags/v2.0.156.tar.gz>), verifies SHA-256 `f81017eece8d760cd249fcc0dcbaa380072f815d0bd653d9c3baa42684880d4e`, caches it in `.runtime/`, and extracts it into a temporary directory while enforcing that every member stays under `openscience-2.0.156/` with no `..` segments.
+- **Pinned Bun `1.3.14` verification**: Checks cached `.runtime\bun-1.3.14\bun.exe`, then `bun` on `PATH` (requiring `--version` to equal `1.3.14`). On Windows, if missing, it downloads `bun-windows-x64.zip` (<https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-windows-x64.zip>), verifies SHA-256 `0a0620930b6675d7ba440e81f4e0e00d3cfbe096c4b140d3fff02205e9e18922`, and re-checks the reported version (on non-Windows, Bun `1.3.14` must be on `PATH`).
+- **Patching & build**: Requires `git` on `PATH`. Runs `git apply --check` and `git apply` with `script/context-recovery.patch` in the temporary source tree, sets `OPENSCIENCE_CHANNEL=local` and `OPENSCIENCE_VERSION=2.0.156`, runs `bun install --frozen-lockfile`, optionally runs the patch tests, builds `backend/cli` with `--target=windows-x64`, atomically installs `.runtime\openscience.exe`, and writes provenance to `.runtime\runtime-build.json` (`version`, `mode`, `binary_sha256`, plus `patch_sha256`, `source_sha256`, `bun_version`, and `checks` in `patched` mode).
+- **Cache reuse**: Reuses the cached binary when `.runtime\runtime-build.json` reports `mode: "patched"` and `version`, `source_sha256`, `bun_version`, `patch_sha256`, and the `.runtime\openscience.exe` `binary_sha256` all match.
+- **Fallback & strict/CI behavior**: Without strict mode, if the patched build fails, `runtime.py` warns and falls back to the official prebuilt runtime (`openscience-windows-x64.zip`, SHA-256 `7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`, stamped `mode: "official"`), **without** `context-recovery.patch`. Pass `--strict` or set `OPENSCIENCE_RUNTIME_STRICT` (truthy: `1`, `true`, `yes`, `on`) to fail instead of falling back. Windows CI (`../.github/workflows/windows-ci.yml`) sets `OPENSCIENCE_RUNTIME_STRICT=1` and `OPENSCIENCE_RUNTIME_TESTS=1`, installs Bun `1.3.14`, and verifies `.runtime/runtime-build.json` (`mode: "patched"`, `version`, `checks: true`, `patch_sha256`, and `binary_sha256`).
+- **Tests & official runtime option**: Setting `OPENSCIENCE_RUNTIME_TESTS` (same truthy values) runs five backend tests (`./test/session/responses-overflow.test.ts`, `./test/session/wake.test.ts`, `./test/session/compaction.test.ts`, `./test/session/retry.test.ts`, `./test/session/compaction-edge.test.ts`) and one frontend test (`./src/pages/session-context.test.ts`). `OPENSCIENCE_RUNTIME` accepts `patched` (default) or `official`.
+
+```powershell
+# 忽略缓存并严格重建带补丁的运行时 / Force strict rebuild of the patched runtime
+npm run runtime:rebuild
+
+# 严格构建并同时运行补丁测试 / Strict rebuild with patch tests
+$env:OPENSCIENCE_RUNTIME_TESTS = '1'
+npm run runtime:rebuild
+
+# 直接切换为官方预编译运行时（不含补丁） / Switch to the official prebuilt runtime (no patch)
+npm run runtime:official
+```
+
+`npm run runtime:rebuild` 对应 `python script/runtime.py --rebuild --strict`；`npm run runtime:official` 对应 `python script/runtime.py --official`。 / `npm run runtime:rebuild` runs `python script/runtime.py --rebuild --strict`; `npm run runtime:official` runs `python script/runtime.py --official`.
 
 ## 1. 产品与来源 / Product and Provenance
 
@@ -14,19 +52,19 @@
 
 **中文**
 
-- 在 Windows 11 x64 上使用 Node.js 24 与 npm，Python 3.11 或更高版本（命令 `python`），以及系统自带的 .NET Framework `v4.0.30319` C# 编译器 `csc.exe`。构建以 Node.js 24 和 Python 3.13 验证。
-- 在 `desktop` 目录执行 `npm ci`。首次执行可能需要联网下载 npm 依赖与官方运行时。
+- 在 Windows 11 x64 上使用 Node.js 24 与 npm、Python 3.11 或更高版本（命令 `python`）、`git`（用于应用 `context-recovery.patch`）、系统自带的 .NET Framework `v4.0.30319` C# 编译器 `csc.exe`，以及 Bun `1.3.14`（可在 `PATH` 预装，Windows 上缺失时由 `script/runtime.py` 自动下载并校验）。构建以 Node.js 24、Python 3.13 和 Bun `1.3.14` 验证。
+- 在 `desktop` 目录执行 `npm ci`。首次执行可能需要联网下载 npm 依赖、固定上游源码、Bun `1.3.14`（或回退时的官方运行时）。
 - 运行时依赖：`electron-updater 6.8.9`、`zod 4.1.8`。
 - 开发与视觉库依赖：`electron 44.5.1`、`electron-builder 26.15.3`、`d3 7.9.2`、`katex 0.19.1`、`mermaid 12.4.1`、`molstar 5.13.1`、`plotly.js-dist-min 4.3.1`、`three 0.187.0`。
-- `script/runtime.py` 从上游官方 Release 下载 `openscience-windows-x64.zip`（`v2.0.156`，<https://github.com/synthetic-sciences/openscience/releases/download/v2.0.156/openscience-windows-x64.zip>），校验 SHA-256 `7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`，缓存压缩包到 `.runtime/`，并提取 `desktop\.runtime\openscience.exe`。
+- `script/runtime.py` 默认下载固定上游源码 `openscience-2.0.156.tar.gz`（SHA-256 `f81017eece8d760cd249fcc0dcbaa380072f815d0bd653d9c3baa42684880d4e`），校验 Bun `1.3.14`（Windows 下载包 `bun-windows-x64.zip`，SHA-256 `0a0620930b6675d7ba440e81f4e0e00d3cfbe096c4b140d3fff02205e9e18922`），应用 `script/context-recovery.patch` 构建 `desktop\.runtime\openscience.exe` 并写入 `.runtime\runtime-build.json`。非严格模式构建失败或显式指定 `--official` / `OPENSCIENCE_RUNTIME=official` 时，下载并校验官方预编译包 `openscience-windows-x64.zip`（`v2.0.156`，SHA-256 `7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`）缓存到 `.runtime/`。
 
 **English**
 
-- Use Windows 11 x64, Node.js 24 with npm, Python 3.11 or later (the `python` command), and the built-in .NET Framework `v4.0.30319` C# compiler `csc.exe`. The build environment uses Node.js 24 and Python 3.13.
-- Run `npm ci` in `desktop`. The first run may need network access for npm packages and the official runtime.
+- Use Windows 11 x64, Node.js 24 with npm, Python 3.11 or later (the `python` command), `git` (to apply `context-recovery.patch`), the built-in .NET Framework `v4.0.30319` C# compiler `csc.exe`, and Bun `1.3.14` (either on `PATH` or auto-downloaded and verified on Windows by `script/runtime.py`). The build environment uses Node.js 24, Python 3.13, and Bun `1.3.14`.
+- Run `npm ci` in `desktop`. The first run may need network access for npm packages, the pinned upstream source, and Bun `1.3.14` (or the official fallback runtime).
 - Runtime dependencies: `electron-updater 6.8.9`, `zod 4.1.8`.
 - Development and visual-library dependencies: `electron 44.5.1`, `electron-builder 26.15.3`, `d3 7.9.2`, `katex 0.19.1`, `mermaid 12.4.1`, `molstar 5.13.1`, `plotly.js-dist-min 4.3.1`, `three 0.187.0`.
-- `script/runtime.py` downloads `openscience-windows-x64.zip` (`v2.0.156`) from the official upstream release at <https://github.com/synthetic-sciences/openscience/releases/download/v2.0.156/openscience-windows-x64.zip>, verifies SHA-256 `7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`, caches the archive in `.runtime/`, and extracts `desktop\.runtime\openscience.exe`.
+- By default, `script/runtime.py` downloads the pinned upstream source `openscience-2.0.156.tar.gz` (SHA-256 `f81017eece8d760cd249fcc0dcbaa380072f815d0bd653d9c3baa42684880d4e`), verifies Bun `1.3.14` (Windows archive `bun-windows-x64.zip`, SHA-256 `0a0620930b6675d7ba440e81f4e0e00d3cfbe096c4b140d3fff02205e9e18922`), applies `script/context-recovery.patch`, builds `desktop\.runtime\openscience.exe`, and records `.runtime\runtime-build.json`. When a non-strict patched build fails or `--official` / `OPENSCIENCE_RUNTIME=official` is set, it downloads and verifies the official prebuilt archive `openscience-windows-x64.zip` (`v2.0.156`, SHA-256 `7f8834215399c1d5655588983788457ac4da8871e1469de197d7ccf155ea70e8`) into `.runtime/`.
 
 ## 3. PowerShell 7 与内置终端 / PowerShell 7 and the Built-in Terminal
 
@@ -50,10 +88,10 @@ npm start
 ```
 
 **中文**  
-`prestart` 会自动执行 `npm run prepare-app`：`python script/runtime.py` 准备官方运行时；`node script/build-visual-libs.mjs --if-missing` 在 `src/visual/lib` 缺少 `manifest.json` 或 `licenses/` 时从 `node_modules` 生成离线视觉库与清单；`node script/build-shell.mjs` 构建终端启动器；`node script/bridges.mjs` 生成并语法检查 `src/workspace-preload.cjs`；`node script/installer-license.mjs` 根据仓库根目录的 `LICENSE` 与社区版声明生成 `build/installer-license.txt` 与 `build/installer-license-utf16le.txt`；`node script/build-setup.mjs` 使用 Windows 自带的 .NET Framework 4.8 和 C# 编译器编译 `build/setup` 中的安装窗口（无需另装 SDK）。也可单独运行 `npm run prepare-app`、`npm run preview-setup`（离屏输出安装窗口各页 PNG，不弹窗），或运行 `npm run visual-libs` 强制重建视觉库。`npm start` 启动 Electron，从 `desktop\.runtime\openscience.exe` 在随机本机回环端口启动 sidecar（`serve --port <port> --print-logs`），通过 `/global/health` 健康检查后加载工作区。
+`prestart` 会自动执行 `npm run prepare-app`：`python script/runtime.py` 默认基于固定上游源码与 `context-recovery.patch` 构建或复用带补丁的运行时（非严格模式下失败会回退到官方预编译运行时；可改用 `npm run runtime:rebuild` 强制严格重建，或 `npm run runtime:official` 切换官方运行时）；`node script/build-visual-libs.mjs --if-missing` 在 `src/visual/lib` 缺少 `manifest.json` 或 `licenses/` 时从 `node_modules` 生成离线视觉库与清单；`node script/build-shell.mjs` 构建终端启动器；`node script/bridges.mjs` 生成并语法检查 `src/workspace-preload.cjs`；`node script/installer-license.mjs` 根据仓库根目录的 `LICENSE` 与社区版声明生成 `build/installer-license.txt` 与 `build/installer-license-utf16le.txt`；`node script/build-setup.mjs` 使用 Windows 自带的 .NET Framework 4.8 和 C# 编译器编译 `build/setup` 中的安装窗口（无需另装 SDK）。也可单独运行 `npm run prepare-app`、`npm run preview-setup`（离屏输出安装窗口各页 PNG，不弹窗），或运行 `npm run visual-libs` 强制重建视觉库。`npm start` 启动 Electron，从 `desktop\.runtime\openscience.exe` 在随机本机回环端口启动 sidecar（`serve --port <port> --print-logs`），通过 `/global/health` 健康检查后加载工作区。
 
 **English**  
-`prestart` runs `npm run prepare-app` automatically: `python script/runtime.py` prepares the official runtime; `node script/build-visual-libs.mjs --if-missing` builds the offline visual libraries and manifest from `node_modules` when `manifest.json` or `licenses/` is missing under `src/visual/lib`; `node script/build-shell.mjs` builds the terminal launcher; `node script/bridges.mjs` generates and syntax-checks `src/workspace-preload.cjs`; `node script/installer-license.mjs` writes `build/installer-license.txt` and `build/installer-license-utf16le.txt` from the repository-root `LICENSE` and community-edition notices; and `node script/build-setup.mjs` compiles the setup window under `build/setup` using the .NET Framework 4.8 and C# compiler shipped with Windows (no extra SDK required). You can also run `npm run prepare-app` alone, `npm run preview-setup` to render off-screen PNG previews of each setup page without opening a window, or `npm run visual-libs` to force a rebuild of the visual libraries. `npm start` launches Electron, which starts the sidecar from `desktop\.runtime\openscience.exe` on a random loopback port (`serve --port <port> --print-logs`) and loads the workspace after the `/global/health` check passes.
+`prestart` runs `npm run prepare-app` automatically: `python script/runtime.py` builds or reuses the patched OpenScience runtime from the pinned upstream source and `context-recovery.patch` by default (falling back to the official prebuilt runtime unless strict mode is set; use `npm run runtime:rebuild` for a forced strict rebuild or `npm run runtime:official` for the official prebuilt runtime); `node script/build-visual-libs.mjs --if-missing` builds the offline visual libraries and manifest from `node_modules` when `manifest.json` or `licenses/` is missing under `src/visual/lib`; `node script/build-shell.mjs` builds the terminal launcher; `node script/bridges.mjs` generates and syntax-checks `src/workspace-preload.cjs`; `node script/installer-license.mjs` writes `build/installer-license.txt` and `build/installer-license-utf16le.txt` from the repository-root `LICENSE` and community-edition notices; and `node script/build-setup.mjs` compiles the setup window under `build/setup` using the .NET Framework 4.8 and C# compiler shipped with Windows (no extra SDK required). You can also run `npm run prepare-app` alone, `npm run preview-setup` to render off-screen PNG previews of each setup page without opening a window, or `npm run visual-libs` to force a rebuild of the visual libraries. `npm start` launches Electron, which starts the sidecar from `desktop\.runtime\openscience.exe` on a random loopback port (`serve --port <port> --print-logs`) and loads the workspace after the `/global/health` check passes.
 
 ## 5. 调试与日志 / Debugging and Logs
 

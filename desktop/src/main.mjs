@@ -1,7 +1,7 @@
 // Modified by OpenScience Enhanced contributors: connect local setup, the tutorial and research settings to the workspace.
 // First: a packaged build refuses debugger switches before anything else runs.
 import "./launch-guard.mjs"
-import { initialize, configDir, profile, settings, stateDir, isZh, prepareWorkspace } from "./profile.mjs"
+import { initialize, configDir, profile, settings, stateDir, isZh, prepareWorkspace, syncCurrentModelCoop } from "./profile.mjs"
 import { providerEnvironment } from "./provider-env.mjs"
 import { center } from "./center/window.mjs"
 import {connectRelay} from "./lab/bridge.mjs"
@@ -428,6 +428,7 @@ async function acknowledgeUpdateFailure(error, safeToTerminate = false) {
 }
 
 async function start() {
+  await syncCurrentModelCoop(log)
   const executable = binary()
   if (!existsSync(executable)) throw new Error(`SciNexus runtime is missing: ${executable}`)
   const context = { profile, configDir, stateDir, settings }

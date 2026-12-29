@@ -275,13 +275,14 @@ export async function probeVoice(options = {}) {
   const headers = { Accept: "application/json" }
   if (keyResult.key) headers.Authorization = `Bearer ${keyResult.key}`
   const target = `${parsedUrl.url}/models`
+  const signal = AbortSignal.timeout(timeoutMs)
   let response
   try {
     response = await fetchImpl(target, {
       method: "GET",
       headers,
       redirect: "error",
-      signal: AbortSignal.timeout(timeoutMs),
+      signal,
     })
   } catch (error) {
     return failure(fetchFailure(error))
@@ -300,8 +301,20 @@ export async function probeVoice(options = {}) {
   }
   const ids = extractModelIds(payload)
   if (!ids) return { ok: true, code: "unlisted", model }
-  if (!ids.has(model)) return failure("model")
-  return { ok: true, code: "ready", model }
+  if (ids.has(model)) return { ok: true, code: "ready", model }
+  // Magpie separates transcription models from the default chat catalog.
+  if (!LOOPBACK_HOSTS.has(new URL(target).hostname.replace(/^\[|\]$/g, ""))) return failure("model")
+  try {
+    const catalog = await fetchImpl(target + "?kind=transcription", { headers, redirect: "error", signal })
+    if (!catalog?.ok) {
+      await discardBody(catalog)
+      return catalog?.status === 401 || catalog?.status === 403 ? failure("auth", {status:catalog.status}) : failure("model")
+    }
+    const speech = extractModelIds(await catalog.json().catch(() => null))
+    return speech?.has(model) ? { ok: true, code: "ready", model } : failure("model")
+  } catch (error) {
+    return failure(fetchFailure(error))
+  }
 }
 
 export async function transcribeVoice(options = {}) {

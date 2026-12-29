@@ -1863,6 +1863,7 @@
     "Send command": "发送命令",
     "Send message": "发送消息",
     "Send prompt": "发送指令",
+    "Send prompt failed": "指令未能发送",
     "Send relevant excerpts from completed conversations to the model with the first message. Review excerpts and sources in the task.": "发送第一条消息时，把已完成对话中的相关摘录一并发送给模型。可在任务中查看摘录和来源。",
     "Send shell command": "发送 shell 命令",
     "Send side chat message": "发送侧边对话消息",
@@ -4663,6 +4664,10 @@
     "API key for tracing, evaluation, and observability.": "用于追踪、评估和可观测性的 API 密钥。"
   },
   "patterns": [
+    [
+      "Session {0} already has an active runtime run",
+      "当前对话正忙，这条消息没有发送。草稿已保留；请等待任务结束，或手动停止后再发送。"
+    ],
     [
       "OpenScience did not start {0}: the sandbox is on, this machine has no sandbox backend ({1}), and Fallback behavior is set to Refuse. To run it without isolation, open Customize → Sandbox and set Fallback behavior to Warn & run, or turn off Sandbox agent commands (sandbox.onUnavailable or sandbox.enabled in the global config).",
       "科研枢纽未启动 {0}：安全隔离环境已开启，但本机没有可用的隔离后端（{1}），且“回退方式”设为“禁止”。如需在无隔离状态下运行，请打开“自定义 → 安全隔离环境”，将“回退方式”设为“警告并运行”，或关闭“AI 助手命令使用安全隔离环境”（也可在全局配置中修改 sandbox.onUnavailable 或 sandbox.enabled）。"

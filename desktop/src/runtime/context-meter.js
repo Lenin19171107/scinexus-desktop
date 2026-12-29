@@ -40,16 +40,15 @@
       triggerPending: '上下文用量正在读取。',
       triggerUnavailable: '上下文用量暂时不可用。点击查看详情。',
       triggerUnknown: '上下文用量未知。点击查看详情。',
-      usedLabel: '已用',
+      usedLabel: '上次请求用量',
       tokens: 'tokens',
       percentUnknown: '—',
-      basisUsable: value => `占有效预算 ${value}`,
       basisContext: value => `占窗口 ${value}`,
-      basisUnknown: '等待可用的用量与预算',
-      headroomLeft: value => `可用余量 ${value}`,
-      headroomOver: value => `已超有效预算 ${value}`,
+      basisUnknown: '等待可用的用量与窗口',
+      headroomLeft: value => `窗口余量 ${value}`,
+      headroomOver: value => `已超窗口 ${value}`,
       remaining: '剩余窗口',
-      usable: '有效预算',
+      usable: '可用输入预算',
       outputReserve: '输出预留',
       model: '上次实际模型',
       modelEmpty: '尚无实际模型调用',
@@ -60,9 +59,12 @@
       autoCompactingManual: '正在手动压缩…',
       autoCompactingUnknown: '正在压缩…',
       autoUnknown: '未知',
+      compactLine: (tokens, percent, capped) =>
+        `预计触发线 ${tokens} tokens（窗口的 ${percent}%${capped ? '，受可用输入预算限制' : ''}）`,
       compactions: count => `最近 200 条消息内压缩 ${count} 次`,
       compactionsUnknown: '压缩次数未知',
-      hint: '已用取最近一次实际调用的计数。有效预算由模型窗口扣除输出预留，自动压缩以它为阈值。标为“估算”的数字不是厂商账单；校准窗口可让后续判断更准确。',
+      hint: '按上次实际使用的模型显示，换模型后会在发送时重新计算。用量校正或服务商提前报超限时，可能提前压缩。估算不代表账单。',
+      hintAutoOff: '按上次实际使用的模型显示。自动压缩已关闭，服务商仍可能拒绝超长请求。估算不代表账单。',
       sourcePrefix: '预算来源：',
       sourceLabels: {
         manual: '手工校准',
@@ -100,16 +102,15 @@
       triggerPending: 'Context usage is loading.',
       triggerUnavailable: 'Context usage is temporarily unavailable. Click for details.',
       triggerUnknown: 'Context usage is unknown. Click for details.',
-      usedLabel: 'Used',
+      usedLabel: 'Last request usage',
       tokens: 'tokens',
       percentUnknown: '—',
-      basisUsable: value => `of usable budget ${value}`,
       basisContext: value => `of window ${value}`,
-      basisUnknown: 'Waiting for usage and budget',
-      headroomLeft: value => `${value} left in budget`,
-      headroomOver: value => `${value} over budget`,
+      basisUnknown: 'Waiting for usage and window',
+      headroomLeft: value => `${value} left in window`,
+      headroomOver: value => `${value} over window`,
       remaining: 'Window left',
-      usable: 'Usable budget',
+      usable: 'Usable input budget',
       outputReserve: 'Output reserve',
       model: 'Last actual model',
       modelEmpty: 'No actual model call yet',
@@ -120,9 +121,12 @@
       autoCompactingManual: 'Compacting manually…',
       autoCompactingUnknown: 'Compacting…',
       autoUnknown: 'Unknown',
+      compactLine: (tokens, percent, capped) =>
+        `Expected trigger ${tokens} tokens (${percent}% of window${capped ? ', capped by usable input budget' : ''})`,
       compactions: count => `Compacted ${count} time${count === 1 ? '' : 's'} within the last 200 messages`,
       compactionsUnknown: 'Compaction count unknown',
-      hint: 'Used counts the latest actual call. Usable budget is the window minus output reserve, and auto-compaction triggers at that budget. Values marked Estimated are not provider billing; calibrating the window improves future checks.',
+      hint: 'Shows the last model used. Switching models recalculates the budget on send. Usage corrections or provider rejections can trigger earlier compaction. Estimates are not bills.',
+      hintAutoOff: 'Shows the last model used. Auto-compaction is off; the provider may reject long requests. Estimates are not bills.',
       sourcePrefix: 'Budget source: ',
       sourceLabels: {
         manual: 'Manual calibration',
@@ -238,6 +242,7 @@
       context: finiteNumber(result.context, { positive: true }),
       usable: finiteNumber(result.usable, { positive: true }),
       output: finiteNumber(result.output),
+      trigger: finiteNumber(result.trigger, { positive: true }),
       auto: typeof result.auto === 'boolean' ? result.auto : null,
       compacting: typeof result.compacting === 'boolean' ? result.compacting : null,
       compactions: finiteNumber(result.compactions) === null ? null : Math.floor(finiteNumber(result.compactions)),
@@ -255,6 +260,7 @@
       record.context !== null ||
       record.usable !== null ||
       record.output !== null ||
+      record.trigger !== null ||
       record.auto !== null ||
       record.compacting !== null ||
       record.compactions !== null
@@ -353,6 +359,7 @@
             <dt class="os-context-meter__row-label" data-os-context-auto-label></dt>
             <dd class="os-context-meter__row-content">
               <span class="os-context-meter__row-value" data-os-context-auto></span>
+              <span class="os-context-meter__row-note" data-os-context-compact-line hidden></span>
               <span class="os-context-meter__row-note" data-os-context-compactions></span>
             </dd>
           </div>
@@ -408,6 +415,7 @@
       provider: find('[data-os-context-provider]'),
       autoLabel: find('[data-os-context-auto-label]'),
       auto: find('[data-os-context-auto]'),
+      compactLine: find('[data-os-context-compact-line]'),
       compactions: find('[data-os-context-compactions]'),
       hint: find('[data-os-context-hint]'),
       source: find('[data-os-context-source]'),
@@ -446,11 +454,7 @@
     const context = record ? record.context : null
     const usable = record ? record.usable : null
     const output = record ? record.output : null
-    const basis = usable !== null
-      ? { key: 'usable', value: usable }
-      : context !== null
-        ? { key: 'context', value: context }
-        : null
+    const basis = context !== null ? { key: 'context', value: context } : null
     const percent = used !== null && basis ? (used / basis.value) * 100 : null
     const visual = percent === null ? 0 : clamp(percent, 0, 100)
     const level = percent === null
@@ -462,7 +466,28 @@
           : 'normal'
     const remaining = context !== null && used !== null ? Math.max(0, context - used) : null
     const headroom = used !== null && basis ? basis.value - used : null
-    return { record, used, context, usable, output, basis, percent, visual, level, remaining, headroom }
+    const trigger = record && record.auto !== false ? record.trigger : null
+    const triggerPercent = trigger !== null && context !== null && context > 0
+      ? (trigger / context) * 100
+      : null
+    const windowTrigger = context !== null ? Math.floor(context * 0.9) : null
+    const triggerCapped = trigger !== null && usable !== null && windowTrigger !== null && usable < windowTrigger
+    return {
+      record,
+      used,
+      context,
+      usable,
+      output,
+      basis,
+      percent,
+      visual,
+      level,
+      remaining,
+      headroom,
+      trigger,
+      triggerPercent,
+      triggerCapped,
+    }
   }
 
   function autoState(record) {
@@ -520,8 +545,7 @@
 
     let basisText = COPY.basisUnknown
     if (hasData && view.basis) {
-      const basisValue = formatTokens(view.basis.value)
-      basisText = view.basis.key === 'usable' ? COPY.basisUsable(basisValue) : COPY.basisContext(basisValue)
+      basisText = COPY.basisContext(formatTokens(view.basis.value))
     }
     setText(refs.basis, basisText)
     if (hasData && view.headroom !== null) {
@@ -557,8 +581,19 @@
     const automatic = autoState(hasData ? record : null)
     setText(refs.auto, automatic.text)
     root.dataset.autoState = automatic.key
+    if (hasData && view.trigger !== null && view.triggerPercent !== null) {
+      setHidden(refs.compactLine, false)
+      setText(
+        refs.compactLine,
+        COPY.compactLine(formatTokens(view.trigger), Math.round(view.triggerPercent), view.triggerCapped),
+      )
+    } else {
+      setHidden(refs.compactLine, true)
+      setText(refs.compactLine, '')
+    }
     if (hasData && record.compactions !== null) setText(refs.compactions, COPY.compactions(record.compactions))
     else setText(refs.compactions, COPY.compactionsUnknown)
+    setText(refs.hint, hasData && record.auto === false ? COPY.hintAutoOff : COPY.hint)
 
     if (hasData && record.source) {
       setHidden(refs.source, false)

@@ -1,4 +1,7 @@
 import { createHash } from "node:crypto"
+import { statSync } from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { policy, preferences, projectPolicy } from "./policy.mjs"
 import { roster } from "./roster.mjs"
 import { isActualUserMessage, isUserAuthoredPart } from "./intent.mjs"
@@ -11,6 +14,103 @@ const modelOf = item => ({ providerID: item.provider, modelID: item.model })
 const metadata = (item, prior) => ({
   ...prior, model: modelOf(item), variant: item.effort, reasoningEffort: item.effort,
 })
+const bundledCoopDir = path.dirname(fileURLToPath(import.meta.url))
+
+function absoluteCandidates(values) {
+  return [...new Set(values.filter(value => typeof value === "string" && path.isAbsolute(value)))]
+}
+
+function isExistingFile(filePath) {
+  if (typeof filePath !== "string" || !filePath || !path.isAbsolute(filePath)) return false
+  try {
+    return statSync(filePath).isFile()
+  } catch {
+    return false
+  }
+}
+
+function isExistingDir(dirPath) {
+  if (typeof dirPath !== "string" || !dirPath || !path.isAbsolute(dirPath)) return false
+  try {
+    return statSync(dirPath).isDirectory()
+  } catch {
+    return false
+  }
+}
+
+function resolveCoopPluginDir() {
+  const configured = typeof process.env.OSE_COOP_DIR === "string" ? process.env.OSE_COOP_DIR.trim() : ""
+  if (configured) {
+    return isExistingDir(configured) && isExistingFile(path.join(configured, "index.mjs")) ? configured : ""
+  }
+  return isExistingDir(bundledCoopDir) && isExistingFile(path.join(bundledCoopDir, "index.mjs")) ? bundledCoopDir : ""
+}
+
+function childInstructionCard(context, paths, job, initial, prefs) {
+  if (!initial) return ""
+  const syncEnabled = prefs?.modelCoopSync === true
+  const globalRules = typeof paths?.configDir === "string" && path.isAbsolute(paths.configDir)
+    ? path.join(paths.configDir, "AGENTS.md")
+    : ""
+  const hasGlobalRules = isExistingFile(globalRules)
+  const dataDir = typeof paths?.profile === "string" && path.isAbsolute(paths.profile)
+    ? path.join(paths.profile, "data")
+    : ""
+  const modelCoopSkill = syncEnabled && dataDir
+    ? path.join(dataDir, "installed-skills", "model-coop", "SKILL.md")
+    : ""
+  const hasModelCoopSkill = isExistingFile(modelCoopSkill)
+  const childCard = syncEnabled && dataDir
+    ? path.join(dataDir, "installed-skills", "model-coop", "references", "child-card.md")
+    : ""
+  const hasChildCard = isExistingFile(childCard)
+  const syncedModelCoopDir = syncEnabled && dataDir
+    ? path.join(dataDir, "model-coop", "0.17.0")
+    : ""
+  const hasSyncedModelCoopDir = isExistingDir(syncedModelCoopDir)
+  const coopPluginDir = resolveCoopPluginDir()
+  const projectRules = absoluteCandidates([
+    context?.directory && path.join(context.directory, "AGENTS.md"),
+    context?.worktree && path.join(context.worktree, "AGENTS.md"),
+    context?.project?.worktree && path.join(context.project.worktree, "AGENTS.md"),
+  ]).filter(isExistingFile)
+  const materials = []
+  if (hasGlobalRules) materials.push("全局规则：" + globalRules)
+  if (hasModelCoopSkill) materials.push("Model-Coop 技能：" + modelCoopSkill)
+  if (hasChildCard) materials.push("子体须知卡：" + childCard)
+  if (projectRules.length) materials.push("当前项目规则：" + projectRules.join("；"))
+  const notes = []
+  if (!hasGlobalRules) notes.push("未检测到可用的全局 AGENTS.md，请以当前用户指令和适用项目规则为准。")
+  if (!hasModelCoopSkill && !hasChildCard) {
+    notes.push(syncEnabled
+      ? "已启用 Model-Coop 同步但未检测到本地 SKILL.md 或 child-card.md，请按本须知卡和任务要求执行，不要假设缺失文件存在。"
+      : "未启用本机 Model-Coop 同步，未附加本机技能或子体须知卡路径；请按本须知卡和通用协作约束执行。")
+  }
+  if (!projectRules.length) {
+    notes.push("未在传入工作目录检测到 AGENTS.md；请从任务工作目录向上查找并读取适用的 AGENTS.md，找不到时明确回报。")
+  }
+  const lines = [
+    "【子体首段须知卡 · SciNexus / Model-Coop 0.17.0】",
+    "你是子体，不得继续委派或创建其他子体；发现额外工作必须交回主体。",
+    "当前用户指令和适用项目规则优先。开始实际工作前，请遵守以下前提：",
+  ]
+  if (materials.length) {
+    lines.push("可直接读取的已存在材料：")
+    materials.forEach((item, index) => lines.push((index + 1) + ". " + item))
+  } else {
+    lines.push("当前未检测到可预列的全局规则、项目 AGENTS.md 或已同步协作说明文件。")
+  }
+  if (coopPluginDir) lines.push("SciNexus 协作插件目录（运行时）：" + coopPluginDir)
+  if (hasSyncedModelCoopDir) lines.push("已同步的 Model-Coop 插件副本：" + syncedModelCoopDir)
+  if (notes.length) lines.push(...notes)
+  lines.push(
+    "只读取本任务实际需要的技能和插件，不要无差别读取全部技能。任务提示中点名的文件、共享简报和材料也必须先核对。",
+    "你的固定任务参数：model=" + job.provider + "/" + job.model + "；reasoning_effort=" + job.effort + "；task=" + (job.taskDescription || job.role || "未命名任务") + "。",
+    "开始前确认任务目标、允许写入路径、禁止修改范围、交付内容和验收条件；没有明确写权不得修改文件。完成后只回报结论、产物路径、必要检查和未决事项；长内容写入指定进度文件。",
+    "",
+  )
+  return lines.join("\n")
+}
 
 export default async function initialize(context, paths) {
   const prefs = preferences(paths.profile, paths.configDir)
@@ -149,11 +249,12 @@ export default async function initialize(context, paths) {
       message.delegationSettings?.workerModelOverride
     if (locked && (job.provider !== message.model.providerID || job.model !== message.model.modelID)) throw conflict()
     const role = [job.role, job.brief].filter(Boolean).join(" — ")
+    const initialCard = childInstructionCard(context, paths, job, !job.resume, prefs)
     part.text = translate("你的角色为 ", "Your role is ") + role +
       translate("。禁止继续委派，额外工作交回主体。", ". Do not delegate. Return additional work to the lead.") +
       translate(" 先读适用的项目规则和任务必需材料，只在分配的范围内工作。做最小充分验证，回报结果、位置和未决事项。可用 agents_signal 报告求援、局部就绪、释放写权或提前交还；信号本身不转交权限。",
         " Read applicable project instructions and necessary inputs only. Stay in scope. Check your work and return results, paths and open issues. Use agents_signal for help, readiness, release or handoff; a signal does not transfer authority.") +
-      "\n\n" + part.text.slice(marker[0].length)
+      "\n\n" + initialCard + part.text.slice(marker[0].length)
     const source = message.model.providerID === job.provider ? message.inference?.source : undefined
     message.model = modelOf(job)
     message.variant = job.effort || undefined
