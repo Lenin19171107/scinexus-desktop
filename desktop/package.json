@@ -25,9 +25,9 @@
     "electron-builder": "26.15.3",
     "katex": "0.19.1",
     "mermaid": "12.4.1",
-    "molstar": "5.13.1",
-    "plotly.js-dist-min": "4.3.1",
-    "three": "0.187.0"
+    "molstar": "5.14.0",
+    "plotly.js-dist-min": "4.4.0",
+    "three": "0.188.0"
   },
   "dependencies": {
     "electron-updater": "6.8.9",
